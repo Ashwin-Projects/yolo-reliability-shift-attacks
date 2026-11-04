@@ -1,0 +1,9 @@
+{
+  "decision": "Phase 2 must use a fisheye-specific detector (RAPiD)",
+  "n_frames": 200,
+  "run_label": "FEASIBILITY",
+  "recall_iou_030": {
+    "640": 0.11261730969760167,
+    "1024": 0.18613138686131386
+  }
+}

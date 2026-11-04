@@ -1,0 +1,48 @@
+WEPDTOF: 200 frames, 14 available scenes, CPU only
+imgsz=640: 10/200 frames, 11.34 inference seconds
+imgsz=640: 20/200 frames, 14.36 inference seconds
+imgsz=640: 30/200 frames, 16.94 inference seconds
+imgsz=640: 40/200 frames, 19.45 inference seconds
+imgsz=640: 50/200 frames, 21.86 inference seconds
+imgsz=640: 60/200 frames, 24.73 inference seconds
+imgsz=640: 70/200 frames, 27.16 inference seconds
+imgsz=640: 80/200 frames, 29.83 inference seconds
+imgsz=640: 90/200 frames, 33.09 inference seconds
+imgsz=640: 100/200 frames, 35.88 inference seconds
+imgsz=640: 110/200 frames, 38.63 inference seconds
+imgsz=640: 120/200 frames, 40.98 inference seconds
+imgsz=640: 130/200 frames, 43.61 inference seconds
+imgsz=640: 140/200 frames, 45.99 inference seconds
+imgsz=640: 150/200 frames, 48.45 inference seconds
+imgsz=640: 160/200 frames, 50.69 inference seconds
+imgsz=640: 170/200 frames, 53.77 inference seconds
+imgsz=640: 180/200 frames, 56.34 inference seconds
+imgsz=640: 190/200 frames, 58.39 inference seconds
+imgsz=640: 200/200 frames, 60.67 inference seconds
+imgsz=1024: 10/200 frames, 7.43 inference seconds
+imgsz=1024: 20/200 frames, 15.57 inference seconds
+imgsz=1024: 30/200 frames, 22.95 inference seconds
+imgsz=1024: 40/200 frames, 29.72 inference seconds
+imgsz=1024: 50/200 frames, 36.78 inference seconds
+imgsz=1024: 60/200 frames, 43.79 inference seconds
+imgsz=1024: 70/200 frames, 50.06 inference seconds
+imgsz=1024: 80/200 frames, 55.76 inference seconds
+imgsz=1024: 90/200 frames, 60.77 inference seconds
+imgsz=1024: 100/200 frames, 65.98 inference seconds
+imgsz=1024: 110/200 frames, 71.86 inference seconds
+imgsz=1024: 120/200 frames, 77.76 inference seconds
+imgsz=1024: 130/200 frames, 82.82 inference seconds
+imgsz=1024: 140/200 frames, 88.16 inference seconds
+imgsz=1024: 150/200 frames, 93.06 inference seconds
+imgsz=1024: 160/200 frames, 98.50 inference seconds
+imgsz=1024: 170/200 frames, 103.78 inference seconds
+imgsz=1024: 180/200 frames, 109.00 inference seconds
+imgsz=1024: 190/200 frames, 114.38 inference seconds
+imgsz=1024: 200/200 frames, 119.57 inference seconds
+ imgsz  iou_threshold  conf_threshold  ap_conf_min ap_name  n_frames   run_label  n_gt  n_tp  n_fp   recall  precision       ap  n_tp_ap  n_fp_ap  n_ignored_roi_gt  n_ignored_roi_pred_025  n_ignored_roi_pred_001
+   640            0.5            0.25        0.001    AP50       200 FEASIBILITY  1918   182    56 0.094891   0.764706 0.241542     1222    26210                 0                       0                    2335
+   640            0.3            0.25        0.001    AP30       200 FEASIBILITY  1918   216    22 0.112617   0.907563 0.376337     1520    25912                 0                       0                    2335
+  1024            0.5            0.25        0.001    AP50       200 FEASIBILITY  1918   290   112 0.151199   0.721393 0.292311     1343    24836                 0                      43                    3096
+  1024            0.3            0.25        0.001    AP30       200 FEASIBILITY  1918   357    45 0.186131   0.888060 0.443014     1614    24565                 0                      43                    3096
+Decision: Phase 2 must use a fisheye-specific detector (RAPiD)
+Total wall time: 236.407 seconds; outputs: C:\research\results\phase2

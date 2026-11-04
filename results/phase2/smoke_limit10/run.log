@@ -1,0 +1,10 @@
+WEPDTOF: 10 frames, 14 available scenes, CPU only
+imgsz=640: 10/10 frames, 13.30 inference seconds
+imgsz=1024: 10/10 frames, 5.72 inference seconds
+ imgsz  iou_threshold  conf_threshold  ap_conf_min ap_name  n_frames  run_label  n_gt  n_tp  n_fp   recall  precision       ap  n_tp_ap  n_fp_ap  n_ignored_roi_gt  n_ignored_roi_pred_025  n_ignored_roi_pred_001
+   640            0.5            0.25        0.001    AP50        10 SMOKE ONLY    99     8     2 0.080808   0.800000 0.228456       72     1291                 0                       0                     131
+   640            0.3            0.25        0.001    AP30        10 SMOKE ONLY    99     9     1 0.090909   0.900000 0.372843       88     1275                 0                       0                     131
+  1024            0.5            0.25        0.001    AP50        10 SMOKE ONLY    99    13     8 0.131313   0.619048 0.283958       76     1362                 0                       4                     189
+  1024            0.3            0.25        0.001    AP30        10 SMOKE ONLY    99    18     3 0.181818   0.857143 0.453297       90     1348                 0                       4                     189
+Decision: SMOKE ONLY: no feasibility decision
+Total wall time: 49.243 seconds; outputs: C:\research\results\phase2\smoke_limit10

@@ -652,7 +652,7 @@ def main():
     parser = argparse.ArgumentParser(description="detconf experiments")
     parser.add_argument("--stage", required=True,
                         choices=["baseline", "shift", "reliability", "attack", "phase1", "phase1b", "probe",
-                                 "confirmatory"])
+                                 "confirmatory", "phase2_feasibility"])
     parser.add_argument("--limit", type=int, default=None, help="use only the first N subset images")
     parser.add_argument("--force", action="store_true", help="recompute cached predictions")
     parser.add_argument("--only", choices=list(config.SHIFT_CONDITIONS),
@@ -667,6 +667,8 @@ def main():
                         help="confirmatory code test only (requires --limit): manifest other than "
                              "docs/EXECUTION_MANIFEST.json")
     args = parser.parse_args()
+    if args.stage == "phase2_feasibility" and args.limit is not None and not 0 < args.limit <= 200:
+        parser.error("--stage phase2_feasibility requires --limit between 1 and 200")
     if args.manifest is not None and (args.stage != "confirmatory" or args.limit is None):
         parser.error("--manifest is only for testing --stage confirmatory with --limit")
     if args.device == "cuda" and args.stage not in GPU_STAGES:
@@ -714,6 +716,12 @@ def main():
         if args.only:
             parser.error("--only is not supported for --stage confirmatory")
         run_confirmatory(limit=args.limit, force=args.force, manifest=args.manifest)
+    elif args.stage == "phase2_feasibility":
+        if args.only:
+            parser.error("--only is not supported for --stage phase2_feasibility")
+        import phase2_feasibility
+
+        phase2_feasibility.run(limit=args.limit, force=args.force)
 
 
 if __name__ == "__main__":

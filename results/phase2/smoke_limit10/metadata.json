@@ -1,0 +1,211 @@
+{
+  "run_label": "SMOKE ONLY",
+  "dataset": "WEPDTOF",
+  "archive_sha256": "21ab06344133d079ffae9b98b5836d9cdd7f01161ead533367b8986dc7f0c048",
+  "sample_seed": 0,
+  "n_frames": 10,
+  "available_frames": 10463,
+  "input_hashes": {
+    "annotations/call_center.json": "9378653da369934dfbb88b813dcc40c2264339dcf00f51c51fe6f3c7d408523a",
+    "ROI_maps/call_center.png": "43620e361e83f303d6e2b6dfe350921828682108a2736c10c4003d596fbe7071",
+    "annotations/convenience_store.json": "6e615551e38804eb54e75ddbac24b5c4ff9b2e68b5d35245d1dcff2e5705ca6b",
+    "ROI_maps/convenience_store.png": "a8ac4da0676f2715c321d538aa6d5ec6d947c1a8386e287e2f994fd0fffd9e4d",
+    "annotations/empty_store.json": "e0a8a5e77d9ea4310a0ba4fc60f492abbd8b0e0615e734759e68a054bc65f90a",
+    "ROI_maps/empty_store.png": "12b5c93523ade3a77fe5bcce4862d3a093c712bc84fd35882f694170e68902fd",
+    "annotations/exhibition.json": "658ed8f11b1ab41f04a0362505f9d127fbd7a737e4e50fa3f680fddddb6a6d75",
+    "ROI_maps/exhibition.png": "fd8ad032623db01a014f643f1406afef9d8d1493706500cd1bf37e0c4e228840",
+    "annotations/exhibition_setup.json": "4a0abc47868ceda6f3cd86f0ea37ab8e998f4efeb610ac58701f469b7a124f9b",
+    "ROI_maps/exhibition_setup.png": "f4995707cf187f4979d38fa030f941a39ae2b3a2828c4cdb611b3664cc23e9aa",
+    "annotations/it_office.json": "a4bdafa567c1afe94fe60bebcd9397e73c5242b8593bb34803f65082788d3aaa",
+    "ROI_maps/it_office.png": "f002b74a2fe97df6a8220e582d31db87fbf1529760042bf48a527ff9fc6a4909",
+    "annotations/jewelry_store.json": "026223f9e60106001e407e603f8fedbc10024f09de2f5232b7e4e9219a11d26f",
+    "ROI_maps/jewelry_store.png": "85e4b92dc6fa7a1cae3539f0602ad6ce91d96e369514eb975e6575034934ae53",
+    "annotations/jewelry_store_2.json": "a065772d0ae6b55ffc456a8be9fb53749c2239f46fafd672d4c2c2cc4a103e8e",
+    "ROI_maps/jewelry_store_2.png": "85e4b92dc6fa7a1cae3539f0602ad6ce91d96e369514eb975e6575034934ae53",
+    "annotations/kindergarten.json": "b5164db81b0cb12171e7edb50e4016316418a02cd6093f4ac10caa76436ea8a3",
+    "ROI_maps/kindergarten.png": "17dbccb03421878a418ed190c5423e9c6a13808dd32eb19617a1ca9705587bb0",
+    "annotations/large_office.json": "43efe59faeb474adb3386bc841f87a911722ccb33caa594704108ba14a87530c",
+    "ROI_maps/large_office.png": "a0154c9bc74ce004b41258a249a78aadae099ff040f13fee8b76cfa7f8d1519f",
+    "annotations/large_office_2.json": "5e212f4bd2b136740afb31116be2f88b19a77b9499d74d4992bc84ad7fba6ad8",
+    "ROI_maps/large_office_2.png": "a0154c9bc74ce004b41258a249a78aadae099ff040f13fee8b76cfa7f8d1519f",
+    "annotations/printing_store.json": "39c758db14ce0c182674a32d055b6fef322d2ee61c00d1c827f23cb887bdb262",
+    "ROI_maps/printing_store.png": "9136e899680bde020b0a77dbff07ce92da5cd0c4bfa0a9dc0c91f3edb113bbd8",
+    "annotations/repair_store.json": "be24c330a65092868600a9a5c295324ed44ffc071a2273af21bfcafa049905fc",
+    "ROI_maps/repair_store.png": "5274167ebf0b1e475f7ac9569d0f9b19389f5e2e8d3236edcc318613afbe0ed4",
+    "annotations/street_grocery.json": "8ff443dc6768fb572db02bac0191274dd79ba82ed07848052fc9261e10725cf7",
+    "ROI_maps/street_grocery.png": "a579ab8c8000d09c20c7782c5c3e535a08ee058f1023b7d5def5343f4b6fe5c5",
+    "annotations/tech_store.json": "71ffb35a6a0d739d4c284b3d6bbe1ecb32d9ff4724b66b8596717055d1bf77e0",
+    "ROI_maps/tech_store.png": "ca1a8128c880c6059f45e3cdcff98df8a63820febef20572f4d7a25658785d16",
+    "annotations/warehouse.json": "cd9a141e7e63db7088b050784d2a95fa5f33a389d29960bddd3d090f409364a9",
+    "ROI_maps/warehouse.png": "5d77a43457743885da370bed6858cae2bd56f4c418d0d09c2df20c3c5056a2b1"
+  },
+  "clip_frame_counts": {
+    "call_center": 610,
+    "convenience_store": 1075,
+    "empty_store": 358,
+    "exhibition": 690,
+    "exhibition_setup": 1800,
+    "it_office": 419,
+    "jewelry_store": 450,
+    "jewelry_store_2": 450,
+    "kindergarten": 549,
+    "large_office": 350,
+    "large_office_2": 350,
+    "printing_store": 1055,
+    "repair_store": 947,
+    "street_grocery": 231,
+    "tech_store": 633,
+    "warehouse": 496
+  },
+  "scene_clips": {
+    "call_center": [
+      "call_center"
+    ],
+    "convenience_store": [
+      "convenience_store"
+    ],
+    "empty_store": [
+      "empty_store"
+    ],
+    "exhibition": [
+      "exhibition"
+    ],
+    "exhibition_setup": [
+      "exhibition_setup"
+    ],
+    "it_office": [
+      "it_office"
+    ],
+    "jewelry_store": [
+      "jewelry_store",
+      "jewelry_store_2"
+    ],
+    "kindergarten": [
+      "kindergarten"
+    ],
+    "large_office": [
+      "large_office",
+      "large_office_2"
+    ],
+    "printing_store": [
+      "printing_store"
+    ],
+    "repair_store": [
+      "repair_store"
+    ],
+    "street_grocery": [
+      "street_grocery"
+    ],
+    "tech_store": [
+      "tech_store"
+    ],
+    "warehouse": [
+      "warehouse"
+    ]
+  },
+  "weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "torch": "2.15.0",
+    "ultralytics": "8.4.200",
+    "opencv-python": "5.0.0.93"
+  },
+  "cpu_threads": 8,
+  "settings": {
+    "device": "cpu",
+    "half": false,
+    "conf": 0.0009999999310821295,
+    "iou": 0.7,
+    "max_det": 300,
+    "augment": false,
+    "rect": true,
+    "classes": [
+      0
+    ],
+    "batch": 1
+  },
+  "radius_center": "image center",
+  "radius_normalization": "image half-diagonal",
+  "design_sha256": "151461ca7566e68b208e1158d0dd7fa0aa1a70d8602516a1cdacc2862b276508",
+  "scene_sample_counts": {
+    "call_center": 1,
+    "convenience_store": 1,
+    "empty_store": 1,
+    "exhibition": 1,
+    "exhibition_setup": 1,
+    "it_office": 1,
+    "jewelry_store": 2,
+    "kindergarten": 1,
+    "large_office": 1
+  },
+  "clip_sample_counts": {
+    "call_center": 1,
+    "convenience_store": 1,
+    "empty_store": 1,
+    "exhibition": 1,
+    "exhibition_setup": 1,
+    "it_office": 1,
+    "jewelry_store": 1,
+    "jewelry_store_2": 1,
+    "kindergarten": 1,
+    "large_office": 1
+  },
+  "python": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+  "sample_sha256": "38d7bfd2a2693b5109cebedc3cd46673b506930b011f613b6514d52e9e6773e0",
+  "visualizations": [
+    {
+      "path": "vis/center_1_convenience_store_000033.jpg",
+      "group": "center",
+      "sample_id": 2,
+      "image_id": "convenience_store_000033",
+      "min_gt_radius": 0.027174965841233797,
+      "max_gt_radius": 0.4772221091396484
+    },
+    {
+      "path": "vis/center_2_empty_store_000024.jpg",
+      "group": "center",
+      "sample_id": 3,
+      "image_id": "empty_store_000024",
+      "min_gt_radius": 0.12265412823846683,
+      "max_gt_radius": 0.12265412823846683
+    },
+    {
+      "path": "vis/center_3_kindergarten_000025.jpg",
+      "group": "center",
+      "sample_id": 9,
+      "image_id": "kindergarten_000025",
+      "min_gt_radius": 0.14208725622984922,
+      "max_gt_radius": 0.483461104183372
+    },
+    {
+      "path": "vis/edge_1_exhibition_setup_001242.jpg",
+      "group": "edge",
+      "sample_id": 5,
+      "image_id": "exhibition_setup_001242",
+      "min_gt_radius": 0.49809538253137514,
+      "max_gt_radius": 0.7388671595539191
+    },
+    {
+      "path": "vis/edge_2_exhibition_000039.jpg",
+      "group": "edge",
+      "sample_id": 4,
+      "image_id": "exhibition_000039",
+      "min_gt_radius": 0.25355759746005513,
+      "max_gt_radius": 0.5665716447554493
+    },
+    {
+      "path": "vis/edge_3_call_center_000017.jpg",
+      "group": "edge",
+      "sample_id": 1,
+      "image_id": "call_center_000017",
+      "min_gt_radius": 0.2430978540729292,
+      "max_gt_radius": 0.5281634811735544
+    }
+  ],
+  "inference_seconds": {
+    "640": 13.29676159999508,
+    "1024": 5.72440690001531
+  },
+  "total_wall_seconds": 49.24260980001418
+}

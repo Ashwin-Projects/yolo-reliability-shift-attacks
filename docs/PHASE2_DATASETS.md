@@ -108,6 +108,9 @@ The other candidates fall short as follows:
   93,364 person annotations; the JSON boxes are `[cx,cy,w,h,clockwise_degrees]`.
   This release has one more annotation than the published comparison-table count (93,363);
   feasibility uses the annotations as released, without deleting any to match the paper.
+  The annotation `images` lists contain 10,463 frames: 81 of the 500 `it_office` JPEGs
+  are absent from its JSON image list (419 listed). These unlisted frames are not treated
+  as empty annotated images and are not sampled. All 16 clips still enter sampling.
 - **Scene grouping fixed before inference:** 14 scenes. `jewelry_store` and
   `jewelry_store_2` form one scene; `large_office` and `large_office_2` form one scene.
   The other clips (`call_center`, `convenience_store`, `empty_store`, `exhibition`,

@@ -1,0 +1,74 @@
+{
+  "all_checks_passed": true,
+  "method": "Independent pycocotools matching and overall AP; independent 101-point radial recomputation",
+  "checked_numeric_fields": 128,
+  "n_frames": 10,
+  "n_gt": 99,
+  "largest_ap_error": 3.3306690738754696e-16,
+  "decision": "SMOKE ONLY: no feasibility decision",
+  "overall_checks": [
+    {
+      "imgsz": 640,
+      "iou_threshold": 0.3,
+      "pycocotools_ap": 0.37284332963590605,
+      "n_gt": 99,
+      "n_tp": 9,
+      "n_fp": 1,
+      "n_tp_ap": 88,
+      "n_fp_ap": 1275,
+      "recall": 0.09090909090909091,
+      "precision": 0.9,
+      "ap": 0.37284332963590605
+    },
+    {
+      "imgsz": 640,
+      "iou_threshold": 0.5,
+      "pycocotools_ap": 0.22845604086905802,
+      "n_gt": 99,
+      "n_tp": 8,
+      "n_fp": 2,
+      "n_tp_ap": 72,
+      "n_fp_ap": 1291,
+      "recall": 0.08080808080808081,
+      "precision": 0.8,
+      "ap": 0.22845604086905802
+    },
+    {
+      "imgsz": 1024,
+      "iou_threshold": 0.3,
+      "pycocotools_ap": 0.45329684543504783,
+      "n_gt": 99,
+      "n_tp": 18,
+      "n_fp": 3,
+      "n_tp_ap": 90,
+      "n_fp_ap": 1348,
+      "recall": 0.18181818181818182,
+      "precision": 0.8571428571428571,
+      "ap": 0.45329684543504783
+    },
+    {
+      "imgsz": 1024,
+      "iou_threshold": 0.5,
+      "pycocotools_ap": 0.28395841670048816,
+      "n_gt": 99,
+      "n_tp": 13,
+      "n_fp": 8,
+      "n_tp_ap": 76,
+      "n_fp_ap": 1362,
+      "recall": 0.13131313131313133,
+      "precision": 0.6190476190476191,
+      "ap": 0.28395841670048816
+    }
+  ],
+  "sha256": {
+    "decision.json": "1d905183d03f808d509f356b1a0ea655448512dc600aad2fe260542d9574d721",
+    "feasibility.csv": "14ff78e2f6b0d530394e105a00021bdd3360de95ff18d463cb48cb59e2f34929",
+    "feasibility_by_radius.csv": "8db834f32815f723a20700dd1342f8e251d225595498aa0897f6b5b1c15395f2",
+    "ground_truth.json": "38d7bfd2a2693b5109cebedc3cd46673b506930b011f613b6514d52e9e6773e0",
+    "metadata.json": "5553f4a073b0598936c8e3cd2455777258ac89d2debb67e90f8c953fbb6c399e",
+    "predictions_1024.json": "8e068be4a7ffcf88255171e01e9ea0382383ae34f10ffc9f4c46f1d4ac280ce0",
+    "predictions_640.json": "8ee7025d745b036f9107c47c909f40b07a6baae9716e084a2c553b120d859e7f",
+    "run.log": "6633edd2b7807fdccbb24b69053414b324bf02652f07632fbc0e3beacb47467a",
+    "selected_frames.csv": "4bf3e729dd204b1f52b3ebd0904fa35eca90a147c0c1daefc442b0a2c40e6280"
+  }
+}

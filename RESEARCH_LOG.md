@@ -593,3 +593,21 @@ fix or decision.
 - **What went wrong:** The initial local-release record repeated the published table's 93,363 annotations, but counting all 16 extracted JSON files gives 93,364.
 - **Fix:** Corrected the local-release record to 93,364, retained the separately sourced comparison-table value, and documented the one-annotation discrepancy. Evaluation uses all released annotations subject only to the fixed ROI rule.
 - **Impact:** Documentation only; found before feasibility inference. No annotation or saved result was changed.
+
+### Test-first feasibility checks exposed missing implementation
+- **Date:** 2026-11-05
+- **What went wrong:** The intentional pre-implementation test run failed because `phase2_feasibility.py` did not exist; after the geometry/scoring implementation, the new dataset fixture exposed the still-missing `load_dataset` API.
+- **Fix:** Implemented the CPU feasibility module and ROI-aware loader. The full suite then passed all 36 tests, including hand-checked geometry, scene-balanced temporal sampling, exact cutoffs, AP interpolation, cross-bin matching and real temporary dataset files.
+- **Impact:** None on saved results. These were expected test-first failures before the smoke or full feasibility run.
+
+### Smoke preflight confused released JPEGs with annotated frames
+- **Date:** 2026-11-05
+- **What went wrong:** The first `--limit 10` attempt stopped before inference because the release-count guard expected 10,544 annotation-listed frames. There are 10,544 JPEGs, but the JSON image lists contain 10,463 frames: 81 `it_office` JPEGs are unlisted.
+- **Fix:** Corrected the annotated-frame guard to 10,463 and documented the distinction in PHASE2_DATASETS.md. Sampling already uses only the annotation image lists, so no sampling/scoring rule changed.
+- **Impact:** No predictions or feasibility results were produced by the failed attempt. The 200-frame seed-0 sample remains spread across all 14 scenes and 16 clips; unlisted images are not falsely treated as negative examples.
+
+### Ultralytics strict confidence cutoff could drop the inclusive AP boundary
+- **Date:** 2026-11-05
+- **What went wrong:** Code review and inspection of the installed Ultralytics NMS confirmed a strict `score > conf` comparison. Passing `conf=0.001` could therefore discard scores exactly equal to the float32 representation of 0.001, despite the required inclusive AP cutoff. The new boundary regression test first failed because the settings helper was absent.
+- **Fix:** Pass the immediately smaller float32 value as the predictor's internal cutoff, explicitly retain saved scores >= 0.001, and test that the boundary survives while the predecessor does not count toward AP. Record the effective internal cutoff in metadata and retain AP's nominal 0.001 threshold in the tables.
+- **Impact:** Fixed before successful smoke/full inference; no saved predictions or results needed replacement. Confidence >= 0.25 scoring was already inclusive.

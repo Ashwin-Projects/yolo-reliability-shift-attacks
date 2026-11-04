@@ -1,0 +1,74 @@
+{
+  "all_checks_passed": true,
+  "method": "Independent pycocotools matching and overall AP; independent 101-point radial recomputation",
+  "checked_numeric_fields": 128,
+  "n_frames": 200,
+  "n_gt": 1918,
+  "largest_ap_error": 3.3306690738754696e-16,
+  "decision": "Phase 2 must use a fisheye-specific detector (RAPiD)",
+  "overall_checks": [
+    {
+      "imgsz": 640,
+      "iou_threshold": 0.3,
+      "pycocotools_ap": 0.3763368904809566,
+      "n_gt": 1918,
+      "n_tp": 216,
+      "n_fp": 22,
+      "n_tp_ap": 1520,
+      "n_fp_ap": 25912,
+      "recall": 0.11261730969760167,
+      "precision": 0.907563025210084,
+      "ap": 0.3763368904809566
+    },
+    {
+      "imgsz": 640,
+      "iou_threshold": 0.5,
+      "pycocotools_ap": 0.2415417565631319,
+      "n_gt": 1918,
+      "n_tp": 182,
+      "n_fp": 56,
+      "n_tp_ap": 1222,
+      "n_fp_ap": 26210,
+      "recall": 0.0948905109489051,
+      "precision": 0.7647058823529411,
+      "ap": 0.2415417565631319
+    },
+    {
+      "imgsz": 1024,
+      "iou_threshold": 0.3,
+      "pycocotools_ap": 0.4430141038262679,
+      "n_gt": 1918,
+      "n_tp": 357,
+      "n_fp": 45,
+      "n_tp_ap": 1614,
+      "n_fp_ap": 24565,
+      "recall": 0.18613138686131386,
+      "precision": 0.8880597014925373,
+      "ap": 0.4430141038262679
+    },
+    {
+      "imgsz": 1024,
+      "iou_threshold": 0.5,
+      "pycocotools_ap": 0.2923105178831401,
+      "n_gt": 1918,
+      "n_tp": 290,
+      "n_fp": 112,
+      "n_tp_ap": 1343,
+      "n_fp_ap": 24836,
+      "recall": 0.15119916579770595,
+      "precision": 0.7213930348258707,
+      "ap": 0.2923105178831401
+    }
+  ],
+  "sha256": {
+    "decision.json": "96d766aaa398a9855a02137defc5980bb4e7f284b73098f64d97be372309fa0c",
+    "feasibility.csv": "6a4f01fabbdb874b253a4c7d6837cf0c2cd25938952d159af84d1d3f90fedcba",
+    "feasibility_by_radius.csv": "47731886bbf9ea98bf679bb508372ac28c79cfbe21662f00b770e25df3af903e",
+    "ground_truth.json": "5cedf1b110cab3cf411969bab07892e57692dce9fcbf9a5f78619e13fcc7c867",
+    "metadata.json": "c2f20444f67172de3cb0c8f5f75d1d3aad3f7cef85080cb6fd6f2074f6375981",
+    "predictions_1024.json": "f89501dcbe8a497a2cf171eff23275d811b2a7f21b3d220b5eb94db03c22f1f6",
+    "predictions_640.json": "5802a4e9a76f642dda51c2766b765376001d6248f2a360cefb6ecbb25232812c",
+    "run.log": "75d81549eb2937f7c2ca11f666cc8e9557a5075ebcc65f1eb54cd163f71a8ea0",
+    "selected_frames.csv": "27d0d496033dd66b5f2550d3b9b52c7c2a3e3b2ef4758f0944c34bf5d7576f0e"
+  }
+}
