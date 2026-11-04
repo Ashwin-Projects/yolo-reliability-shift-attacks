@@ -23,7 +23,7 @@ Radius is measured from the image center and divided by the half-diagonal; no ca
 | 1024 | 0.50 | 1918 | 290 | 112 | 15.1199 | 72.1393 | AP50 | 29.2311 |
 | 1024 | 0.30 | 1918 | 357 | 45 | 18.6131 | 88.8060 | AP30 | 44.3014 |
 
-**AP detection cap (`max_det` = 300, as fixed in the design):** at conf >= 0.001 the detector returned exactly 300 boxes on 29 of the 198 frames with predictions at 640, and on 23 of 200 frames at 1024. On those frames the lowest-scoring boxes are cut. This can only lower AP, never raise it; the size of the effect was not measured. Recall and precision at conf >= 0.25, and the decision, are unaffected.
+The max_det = 300 cap truncated low-score boxes on 29 frames (640) and 23 frames (1024). Truncation can raise or lower AP, and its effect on AP was not measured; recall at confidence >= 0.25 and the decision are unaffected.
 
 ## By normalized radial distance (half-diagonal normalisation, as pre-registered)
 
@@ -61,6 +61,8 @@ This section was added after the Codex audit. It is descriptive only, was not pr
 The thresholds in steps 3-4 were set after visual inspection of all 16 fits. All fits are drawn in [vis/circle_fits.jpg](../results/phase2/vis/circle_fits.jpg), and the parameters are in [circle_by_clip.csv](../results/phase2/circle_by_clip.csv).
 
 **Circles:** 12 clips use the robust fit and 2 the fallback (repair_store, warehouse). 2 clips have no estimable circle (exhibition_setup, street_grocery): the frame is a crop inside a larger image circle. They are excluded here, leaving 172 frames, 14 clips and 1757 GT (161 GT excluded). Within the included clips, 0 GT and 0 predictions with conf >= 0.25 lie outside their circle (r > 1).
+
+**Coverage:** the circle-radius table covers 1,757 of the 1,918 non-crowd people. The other 161 belong to the 2 excluded clips (exhibition_setup, street_grocery), whose frames are crops inside a larger fisheye circle, so no valid image circle can be determined from these frames. Full-sample coverage is therefore not possible with this normalisation. This is a documented exclusion, not missing data.
 
 Matching, metrics and bin attribution are the same as in the pre-registered analysis (`phase2_feasibility.evaluate`, unchanged), applied to the saved predictions. Values are percentages. The "all" rows cover the included clips only, so they differ from the pre-registered overall rows, which remain the basis of the decision.
 

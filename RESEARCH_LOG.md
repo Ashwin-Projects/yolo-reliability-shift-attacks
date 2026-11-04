@@ -663,11 +663,11 @@ fix or decision.
 ### Codex audit: max_det = 300 truncates the AP detection list on some frames
 - **Date:** 2026-11-05
 - **File and line:** phase2_feasibility.py:158 (`max_det=300`, as fixed in the design).
-- **What is wrong:** At conf ≥ 0.001, 29 of 198 frames with predictions (imgsz 640) and 23 of 200 (imgsz 1024) return exactly 300 boxes, so lower-scoring boxes are cut. This can only lower AP slightly; recall and precision at conf ≥ 0.25 are unaffected.
+- **What is wrong:** At conf ≥ 0.001, 29 of 198 frames with predictions (imgsz 640) and 23 of 200 (imgsz 1024) return exactly 300 boxes, so lower-scoring boxes are cut. This changes which boxes enter AP (corrected 2026-11-05: the original wording "can only lower AP slightly" was wrong, because truncation can raise or lower AP); recall and precision at conf ≥ 0.25 are unaffected.
 - **Found by:** found by Codex.
 - **Impact:** Saved AP values are correct for the stated setting and not used by the decision. Only future runs would change if the cap were raised.
 - **Minimal proposed fix (not applied):** State the cap next to AP in the results, or raise it in a future design.
-- **Fix (applied 2026-11-05):** docs/PHASE2_FEASIBILITY_RESULTS.md (below the overall table) states the cap, the frame counts (29 of 198 at 640, 23 of 200 at 1024), that it can only lower AP (magnitude not measured), and that recall, precision and the decision are unaffected.
+- **Fix (applied 2026-11-05):** docs/PHASE2_FEASIBILITY_RESULTS.md (below the overall table) states the cap, the frame counts (29 of 198 at 640, 23 of 200 at 1024), the effect on AP (originally worded "can only lower AP"; corrected 2026-11-05 to "can raise or lower AP, effect not measured"), and that recall, precision and the decision are unaffected.
 - **Impact:** None on saved results.
 
 ### Codex audit: WEPDTOF-derived files committed without a licence/attribution note
@@ -691,3 +691,34 @@ fix or decision.
   - Twice, an inline script (the earlier audit script and the circle-section generator) used `df.clip` for the `clip` column. That returned the DataFrame method, and the script failed with `AttributeError: 'function' object has no attribute ...`.
 - **Fix:** Created the test file and reran the tests (5 pass); used `df['clip']` and reran the scripts.
 - **Impact:** None on results. The failures happened before any output was written, and the feasibility outputs were hash-checked unchanged.
+
+### Latest-fixes re-check: circle bins do not cover the requested 1,918 GT (P2)
+- **Date:** 2026-11-05
+- **File and line:** results/phase2/feasibility_radius_circle.csv:2-5; docs/PHASE2_FEASIBILITY_RESULTS.md:63.
+- **Found by:** found by Codex.
+- **What is wrong:** The requested re-check requires bins adding to 1,918. Independently reconstructing circle-radius membership from the saved GT and circle parameters gives 95 + 808 + 854 = 1,757 in every size/IoU combination. The 161 GT from exhibition_setup and street_grocery are explicitly excluded because their circles are not estimable. Including that excluded category reconciles the original total (1,757 + 161 = 1,918), but the three circle bins themselves do not meet the requested full-sample coverage.
+- **Proposed fix (not applied):** Resolve the coverage requirement explicitly: retain the 161 as a clearly reported unassigned-radius category, or agree that the descriptive circle analysis covers only 1,757 GT. Do not invent circle estimates for excluded clips or describe the three bins as covering all 1,918.
+- **Impact:** Coverage of the new descriptive table only; its reported counts are internally consistent. The original pre-registered table and feasibility decision are unchanged. No code or result was edited during this re-check.
+- **Fix (applied 2026-11-05):** docs/PHASE2_FEASIBILITY_RESULTS.md ("Circle-radius normalisation", Coverage paragraph) now states:
+  - the circle table covers 1,757 of 1,918 non-crowd people;
+  - the other 161 belong to exhibition_setup and street_grocery, whose frames are crops inside a larger fisheye circle, so no valid image circle can be determined;
+  - full-sample coverage is not possible with this normalisation, and this is a documented exclusion, not missing data.
+  No circle was invented for the excluded clips. No result file changed.
+
+### Latest-fixes re-check: AP-cap direction claim is incorrect (P2)
+- **Date:** 2026-11-05
+- **File and line:** docs/PHASE2_FEASIBILITY_RESULTS.md:26; RESEARCH_LOG.md:666.
+- **Found by:** found by Codex.
+- **What is wrong:** The new note says max_det truncation "can only lower AP, never raise it". Removing false positives can instead raise globally ranked AP. A memory-only counterexample using the existing evaluator has 301 false positives on one frame, all scored above one true positive on another: uncapped AP is 1/302 = 0.0033112582781456962; a per-frame cap of 300 raises AP to 1/301 = 0.0033222591362126273. All those scores can be below 0.25, so this does not require changing the decision's high-confidence counts.
+- **Proposed fix (not applied):** State that AP was computed with the fixed max_det=300 cap and that the direction and magnitude of its effect relative to an uncapped run were not measured; remove the monotonicity claim from the report and its corresponding earlier log description.
+- **Impact:** Documentation only. The saved AP values remain valid for the stated cap, and the saved recall/precision and decision were not changed.
+- **Fix (applied 2026-11-05):** The report's AP-cap sentence now reads: "The max_det = 300 cap truncated low-score boxes on 29 frames (640) and 23 frames (1024). Truncation can raise or lower AP, and its effect on AP was not measured; recall at confidence >= 0.25 and the decision are unaffected." The monotonicity claim is also corrected in the earlier entry "Codex audit: max_det = 300 truncates the AP detection list on some frames". The cause: the cap is per frame, so truncated boxes can rank above retained boxes of other frames. No result file changed.
+
+### Latest-fixes re-check: README visualization count is stale (P3)
+- **Date:** 2026-11-05
+- **File and line:** README.md:308.
+- **Found by:** found by Codex.
+- **What is wrong:** README still says "The 12 images" across the two Phase 2 visualization folders. HEAD now tracks 13: six full-run images, six smoke images and the new circle_fits.jpg montage. Both folder READMEs carry WEPDTOF attribution, and the full-run folder README explicitly covers the montage, so this is a count error rather than missing attribution.
+- **Proposed fix (not applied):** Update the count to 13, or describe the 12 detection visualizations and the additional circle-fit montage separately.
+- **Impact:** Documentation only; no image, code or saved result changed.
+- **Fix (applied 2026-11-05):** README.md now says "The 13 images" (6 full-run and 6 smoke detection visualizations, plus `results/phase2/vis/circle_fits.jpg`) next to the WEPDTOF attribution sentence. Checked: both folder READMEs carry the attribution, and the full-run one covers circle_fits.jpg.
