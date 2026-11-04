@@ -639,6 +639,13 @@ fix or decision.
 - **Found by:** found by Codex.
 - **Impact:** Saved per-radius results (results/phase2/feasibility_by_radius.csv and the radial table in docs/PHASE2_FEASIBILITY_RESULTS.md) are correct under the stated definition but unsuited to "center vs edge" reading. The overall metrics and the decision do not use the bins and are unaffected.
 - **Minimal proposed fix (not applied):** For future runs, normalize by the fisheye image-circle radius, estimated from each clip's ROI mask (e.g. the maximum ROI radius from the image center) and fixed before inference. Report the current table as "fraction of half-diagonal".
+- **Fix (applied 2026-11-05):**
+  - New `phase2_circle.py` (`python run.py --stage phase2_circle`), with 5 synthetic unit tests in tests/test_phase2_circle.py, writes a descriptive, post hoc table normalised by each clip's image-circle radius: results/phase2/feasibility_radius_circle.csv, plus circle_by_clip.csv and vis/circle_fits.jpg.
+  - The ROI masks are not circles (boundary RMS from a circle up to 77 px), so the circle comes from the non-black region of about 20 stacked frames per clip. Method: robust circle fit, accepted if the inlier RMS is <= 5 px; else image centre + median boundary radius, accepted if IQR <= 0.16 r; else excluded. The thresholds were set after visual inspection, and this is stated.
+  - Result: 12 clips use the robust fit and 2 the fallback (repair_store, warehouse). exhibition_setup and street_grocery (crops inside a larger circle) are excluded, which removes 161 GT and leaves 1757. Circle bins hold 95 / 808 / 854 GT, against 365 / 1534 / 19 with the half-diagonal; no GT or prediction has r > 1.
+  - The original table is unchanged and labelled "half-diagonal normalisation, as pre-registered" in docs/PHASE2_FEASIBILITY_RESULTS.md. A note states that it does not represent center vs edge and that future Phase 2 work uses circle-radius normalisation.
+  - SHA-256 of every earlier results/phase2 output was checked before and after the new stage and is identical.
+- **Impact:** No saved result changed; the decision is unaffected. Only new descriptive files were added.
 
 ### Codex audit: visualizations cannot show predictions aligned with people, and the edge set covers one clip
 - **Date:** 2026-11-05
@@ -672,3 +679,11 @@ fix or decision.
   - Predictions, selected_frames.csv (file names, sizes, hashes) and metadata.json are not annotation copies and stay tracked.
 - **Still open:** commits 4f93794 to 2a3633b on this unpushed branch still contain the two ground_truth.json files. They must be removed from history (e.g. `git filter-repo --path results/phase2/ground_truth.json --path results/phase2/smoke_limit10/ground_truth.json --invert-paths`) before the branch is ever pushed.
 - **Impact:** None on saved numbers; documentation and tracking only.
+
+### Circle-normalisation step: test module import failed and two generator scripts hit a pandas name clash
+- **Date:** 2026-11-05
+- **What went wrong:**
+  - The first `unittest tests.test_phase2_circle` run failed with `ModuleNotFoundError`, because the editor hook had blocked creating the test file in the same batch.
+  - Twice, an inline script (the earlier audit script and the circle-section generator) used `df.clip` for the `clip` column. That returned the DataFrame method, and the script failed with `AttributeError: 'function' object has no attribute ...`.
+- **Fix:** Created the test file and reran the tests (5 pass); used `df['clip']` and reran the scripts.
+- **Impact:** None on results. The failures happened before any output was written, and the feasibility outputs were hash-checked unchanged.

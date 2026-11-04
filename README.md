@@ -320,6 +320,11 @@ separate `smoke_limitN/` folders and cannot decide feasibility. Use `--force` to
 matching prediction caches. The scoring and sampling protocol was committed before
 implementation: [docs/PHASE2_FEASIBILITY_DESIGN.md](docs/PHASE2_FEASIBILITY_DESIGN.md).
 
+`python run.py --stage phase2_circle` writes a descriptive (post hoc, not pre-registered)
+per-radius table normalised by each clip's fisheye image-circle radius
+(`results/phase2/feasibility_radius_circle.csv`, `circle_by_clip.csv`, `vis/circle_fits.jpg`).
+It uses the saved predictions and does not change the feasibility outputs or decision.
+
 ## Layout
 
 ```

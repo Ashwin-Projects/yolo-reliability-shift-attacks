@@ -652,7 +652,7 @@ def main():
     parser = argparse.ArgumentParser(description="detconf experiments")
     parser.add_argument("--stage", required=True,
                         choices=["baseline", "shift", "reliability", "attack", "phase1", "phase1b", "probe",
-                                 "confirmatory", "phase2_feasibility"])
+                                 "confirmatory", "phase2_feasibility", "phase2_circle"])
     parser.add_argument("--limit", type=int, default=None, help="use only the first N subset images")
     parser.add_argument("--force", action="store_true", help="recompute cached predictions")
     parser.add_argument("--only", choices=list(config.SHIFT_CONDITIONS),
@@ -722,6 +722,12 @@ def main():
         import phase2_feasibility
 
         phase2_feasibility.run(limit=args.limit, force=args.force)
+    elif args.stage == "phase2_circle":
+        if args.only or args.limit is not None or args.force:
+            parser.error("--stage phase2_circle takes no --only, --limit or --force")
+        import phase2_circle
+
+        phase2_circle.run()
 
 
 if __name__ == "__main__":

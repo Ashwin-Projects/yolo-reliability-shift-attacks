@@ -23,7 +23,9 @@ Radius is measured from the image center and divided by the half-diagonal; no ca
 | 1024 | 0.50 | 1918 | 290 | 112 | 15.1199 | 72.1393 | AP50 | 29.2311 |
 | 1024 | 0.30 | 1918 | 357 | 45 | 18.6131 | 88.8060 | AP30 | 44.3014 |
 
-## By normalized radial distance
+## By normalized radial distance (half-diagonal normalisation, as pre-registered)
+
+**Note (added after the Codex audit):** these bins divide the distance from the image centre by the image half-diagonal, as pre-registered. On WEPDTOF's mostly non-square frames the fisheye rim lies at about 0.5-0.7 of the half-diagonal, so these bins do not represent center vs edge: [0.66,1] holds only 19 of 1918 people, and the periphery of the image circle falls in [0.33,0.66). The table is unchanged. A descriptive circle-radius table follows, and all future Phase 2 work uses circle-radius normalisation. The decision does not use any radial bin and is unaffected.
 
 | Input size | IoU | Radius bin | GT | TP | FP | Recall (%) | Precision (%) | AP metric | AP (%) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -39,6 +41,48 @@ Radius is measured from the image center and divided by the half-diagonal; no ca
 | 1024 | 0.30 | [0,0.33) | 365 | 142 | 30 | 38.9041 | 82.5581 | AP30 | 70.7499 |
 | 1024 | 0.30 | [0.33,0.66) | 1534 | 215 | 15 | 14.0156 | 93.4783 | AP30 | 38.1827 |
 | 1024 | 0.30 | [0.66,1] | 19 | 0 | 0 | 0.0000 | undefined | AP30 | 12.9988 |
+
+## Circle-radius normalisation (descriptive, post hoc; not pre-registered)
+
+This section was added after the Codex audit. It is descriptive only, was not pre-registered, and does not enter the decision. All future Phase 2 work uses circle-radius normalisation.
+
+**Why:** the pre-registered bins divide the distance from the image centre by the half-diagonal. Most WEPDTOF frames are non-square, with the fisheye image circle inside the frame, so the circle rim lies at about 0.5-0.7 of the half-diagonal. The pre-registered [0.66,1] bin therefore holds only 19 of 1918 people, and those bins do not represent center vs edge.
+
+**How the circle is found** (`phase2_circle.py`, `python run.py --stage phase2_circle`; constants fixed in the module):
+
+1. The WEPDTOF ROI masks are not used for the circle: they trace annotation exclusions, and their boundaries deviate from a circle by up to 77 px RMS.
+2. **Non-black region:** the pixel-wise maximum of about 20 evenly spaced annotation-listed frames per clip, in grayscale, thresholded at > 25 and opened with a 5 x 5 kernel. The outer boundary of its largest component is used, without points on the image border.
+3. **Robust fit:** a least-squares circle fit, iteratively refitted on boundary points with residual <= max(3 px, 2.5 x median). It is accepted if the inlier RMS is <= 5 px.
+4. **Fallback:** the centre is the image centre and the radius is the median boundary-point distance. It is accepted if the interquartile range is <= 0.16 x radius.
+5. **Otherwise** the clip is excluded.
+
+The thresholds in steps 3-4 were set after visual inspection of all 16 fits. All fits are drawn in [vis/circle_fits.jpg](../results/phase2/vis/circle_fits.jpg), and the parameters are in [circle_by_clip.csv](../results/phase2/circle_by_clip.csv).
+
+**Circles:** 12 clips use the robust fit and 2 the fallback (repair_store, warehouse). 2 clips have no estimable circle (exhibition_setup, street_grocery): the frame is a crop inside a larger image circle. They are excluded here, leaving 172 frames, 14 clips and 1757 GT (161 GT excluded). Within the included clips, 0 GT and 0 predictions with conf >= 0.25 lie outside their circle (r > 1).
+
+Matching, metrics and bin attribution are the same as in the pre-registered analysis (`phase2_feasibility.evaluate`, unchanged), applied to the saved predictions. Values are percentages. The "all" rows cover the included clips only, so they differ from the pre-registered overall rows, which remain the basis of the decision.
+
+| Input size | IoU | Radius bin (circle) | GT | TP | FP | Recall (%) | Precision (%) | AP metric | AP (%) |
+|---|---|---|---|---|---|---|---|---|---|
+| 640 | 0.50 | all (included clips) | 1757 | 181 | 56 | 10.3017 | 76.3713 | AP50 | 25.5475 |
+| 640 | 0.50 | [0,0.33) | 95 | 40 | 6 | 42.1053 | 86.9565 | AP50 | 62.5513 |
+| 640 | 0.50 | [0.33,0.66) | 808 | 97 | 39 | 12.0050 | 71.3235 | AP50 | 33.1824 |
+| 640 | 0.50 | [0.66,1] | 854 | 44 | 11 | 5.1522 | 80.0000 | AP50 | 14.2594 |
+| 640 | 0.30 | all (included clips) | 1757 | 215 | 22 | 12.2368 | 90.7173 | AP30 | 39.5169 |
+| 640 | 0.30 | [0,0.33) | 95 | 43 | 3 | 45.2632 | 93.4783 | AP30 | 73.3329 |
+| 640 | 0.30 | [0.33,0.66) | 808 | 121 | 12 | 14.9752 | 90.9774 | AP30 | 52.3321 |
+| 640 | 0.30 | [0.66,1] | 854 | 51 | 7 | 5.9719 | 87.9310 | AP30 | 23.0118 |
+| 1024 | 0.50 | all (included clips) | 1757 | 276 | 109 | 15.7086 | 71.6883 | AP50 | 29.6727 |
+| 1024 | 0.50 | [0,0.33) | 95 | 47 | 5 | 49.4737 | 90.3846 | AP50 | 69.6188 |
+| 1024 | 0.50 | [0.33,0.66) | 808 | 160 | 86 | 19.8020 | 65.0407 | AP50 | 36.6258 |
+| 1024 | 0.50 | [0.66,1] | 854 | 69 | 18 | 8.0796 | 79.3103 | AP50 | 17.5846 |
+| 1024 | 0.30 | all (included clips) | 1757 | 341 | 44 | 19.4081 | 88.5714 | AP30 | 45.3753 |
+| 1024 | 0.30 | [0,0.33) | 95 | 49 | 3 | 51.5789 | 94.2308 | AP30 | 79.7581 |
+| 1024 | 0.30 | [0.33,0.66) | 808 | 216 | 40 | 26.7327 | 84.3750 | AP30 | 58.4518 |
+| 1024 | 0.30 | [0.66,1] | 854 | 76 | 1 | 8.8993 | 98.7013 | AP30 | 27.8449 |
+
+Full precision: [feasibility_radius_circle.csv](../results/phase2/feasibility_radius_circle.csv).
+
 
 ## Decision under the fixed rule
 
