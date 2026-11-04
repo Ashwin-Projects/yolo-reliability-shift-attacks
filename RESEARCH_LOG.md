@@ -549,3 +549,7 @@ fix or decision.
 - **What went wrong:** The zip was built with `git archive`, which applies `core.autocrlf=true` on this machine and wrote every text file with CRLF line endings. Found while checking the rebuilt zip that now includes docs/EXECUTION_MANIFEST.json: the manifest in the zip (1200 bytes, 51 CR) differed from the committed blob (1149 bytes, LF); all 22 files in the zip had CRLF. Every earlier zip, including the one used for the Kaggle probe, was built the same way, so the earlier report that the zip carries the committed files was wrong about line endings. Python, JSON and the requirements parser read CRLF and LF identically, so the code that ran and the probe's recorded values are unaffected. The confirmatory run's provenance hash of the manifest would have been taken over the CRLF copy instead of the committed, downloaded file.
 - **Fix:** The zip is built with `git -c core.autocrlf=false archive --format=zip -o kaggle_code.zip HEAD -- <files>`. Checked: all 22 files are byte-identical to the committed blobs, none has CRLF, and the manifest's SHA-256 in the zip equals that of the downloaded file (2b8c7756e717db9e9db5b1354c592488da5f76164845820026919c3554c498c9).
 - **Impact:** None on saved results; no confirmatory data exists yet.
+
+### Codex audit of confirmatory results
+- **Date:** 2026-11-04
+- Codex audit of confirmatory results: trustworthy, no P1/P2/P3 issues; statistics recomputed independently; 4,592 PNGs checked for eps bounds and mask confinement.
