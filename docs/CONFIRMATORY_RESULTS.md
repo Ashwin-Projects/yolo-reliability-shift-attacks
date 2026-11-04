@@ -7,7 +7,7 @@ Every number below is copied programmatically from the CSVs in `results_confirma
 - **Run label:** PRODUCTION
 - **Manifest SHA-256:** `2b8c7756e717db9e9db5b1354c592488da5f76164845820026919c3554c498c9` (equals the SHA-256 of the committed `docs/EXECUTION_MANIFEST.json`)
 - **GPU:** Tesla T4 (cuda:0, 1 GPU), float32, deterministic algorithms; recorded in every per-target cache and in the manifest
-- **Runtime:** the wall-clock time of the run is not recorded in the outputs. The probe's pre-run estimate in the manifest was 3.28 h for 852 targets (limit 10 h), so the binding range was targets 101-952.
+- **Runtime:** Kaggle run wall-clock time: 10,545.2 s (about 2.93 h), reported by the Kaggle version log (not recorded in the output files); per-target runtimes summed to 10,442.4 s in the run log. The probe's pre-run estimate in the manifest was 3.28 h for 852 targets (limit 10 h), so the binding range was targets 101-952.
 
 ## Selection
 
