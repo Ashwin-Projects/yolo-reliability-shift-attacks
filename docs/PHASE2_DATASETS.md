@@ -1,8 +1,8 @@
 # Phase 2 datasets: real overhead fisheye images of people
 
 Goal of Phase 2: decide whether YOLO11n can be used on real overhead fisheye images of people,
-before any attack work. This document compares five candidate datasets. Nothing has been
-downloaded yet.
+before any attack work. This document compares five candidate datasets. WEPDTOF was downloaded
+on 2026-11-05 as recorded below; the other candidates have not been downloaded.
 
 All sources were accessed on 2026-11-04. Where sources disagree, both values are given with
 their source.
@@ -90,3 +90,37 @@ The other candidates fall short as follows:
 - All scenes are indoor.
 - Frames within a clip are strongly correlated, so 16 clips is the effective scene-level sample size.
 - The videos come from YouTube, so they may have been re-encoded and their resolution varies.
+
+## WEPDTOF download and local release record
+
+- **Download date:** 2026-11-05 (Asia/Calcutta).
+- **Official download page:** https://vip.bu.edu/projects/vsns/cossy/datasets/wepdtof/download/
+- **Archive source:** https://www.bu.edu/vip/files/WEPDTOF.zip (HTTP 200).
+- **Local archive:** `data/WEPDTOF/WEPDTOF.zip`; the entire `data/WEPDTOF/` directory is gitignored.
+- **Archive bytes:** 5,435,073,011.
+- **SHA-256:** `21ab06344133d079ffae9b98b5836d9cdd7f01161ead533367b8986dc7f0c048`.
+- **Transfer:** 465.0 seconds. No registration form or personal information was submitted;
+  the official download page exposes the archive link directly.
+- **Extraction:** the `WEPDTOF/` archive prefix is removed, giving `frames/`, `annotations/`
+  and `ROI_maps/` directly below `data/WEPDTOF/`. macOS resource forks and hidden metadata
+  are omitted; ZIP member CRCs are checked while extracting.
+- **Release content:** 10,544 JPEG frames, 16 annotation JSON files, 16 PNG ROI masks,
+  93,364 person annotations; the JSON boxes are `[cx,cy,w,h,clockwise_degrees]`.
+  This release has one more annotation than the published comparison-table count (93,363);
+  feasibility uses the annotations as released, without deleting any to match the paper.
+- **Scene grouping fixed before inference:** 14 scenes. `jewelry_store` and
+  `jewelry_store_2` form one scene; `large_office` and `large_office_2` form one scene.
+  The other clips (`call_center`, `convenience_store`, `empty_store`, `exhibition`,
+  `exhibition_setup`, `it_office`, `kindergarten`, `printing_store`, `repair_store`,
+  `street_grocery`, `tech_store`, `warehouse`) each form one scene. Clip identities
+  remain separate during sampling and reporting.
+- **ROI/calibration:** all 16 clips supply ROI masks matching their image dimensions.
+  The masks define annotated regions, not a calibrated fisheye circle; no calibrated
+  circle center/radius is supplied. The feasibility design therefore uses image centers
+  and half-diagonal normalization. ROI validity is nonzero mask intensity, as fixed in
+  the design (the warehouse mask includes antialiased/intermediate values).
+
+Source format references: the official
+[WEPDTOF page](https://vip.bu.edu/projects/vsns/cossy/datasets/wepdtof/) describes excluded
+peripheral regions, and the linked
+[CEPDOF toolkit](https://github.com/duanzhiihao/CEPDOF_tools) specifies rotated boxes.

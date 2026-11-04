@@ -575,3 +575,21 @@ fix or decision.
   - Did not use the guessed arXiv ID, the survey's frame counts or arXiv:2503.14228.
   - docs/PHASE2_DATASETS.md records the Mirror Worlds site as unreachable and takes MW-R's resolution from the WEPDTOF and LOAF papers.
 - **Impact:** None on results; no data was downloaded. MW-R's video availability and terms remain unverified.
+
+### Phase 2 preflight searches and archive fetch
+- **Date:** 2026-11-05
+- **What went wrong:** A preflight `rg` command searched the not-yet-created `results/phase2` directory and passed `docs/PHASE2*` as a literal Windows path; both produced path errors. The web reader cannot fetch the ZIP archive (unsupported `application/zip`), and the first shell download was blocked by the sandbox's local network proxy (curl error 7).
+- **Fix:** Read the existing `docs/PHASE2_DATASETS.md` directly, verified absent Phase 2 outputs from the directory listing, used the official archive URL with curl, and retried the download with network permission.
+- **Impact:** None on results. These were inspection/download errors before any feasibility inference; no experiment ran on an incomplete archive.
+
+### Existing CPU tests failed under sandbox temporary-directory permissions
+- **Date:** 2026-11-05
+- **What went wrong:** The baseline `unittest discover -s tests -v` run had seven permission errors: three probe-eligibility tests and four empty-output/provenance tests could not access or clean Python's private temporary directories under the sandbox token.
+- **Fix:** Reran the unchanged suite with execution permission outside the sandbox; all 20 tests passed. No experiment code was changed for this environment restriction.
+- **Impact:** None on saved results; these tests use mocked inference and temporary files. Subsequent complete-suite runs use the same permitted execution context.
+
+### Published WEPDTOF annotation total differs from the downloaded release
+- **Date:** 2026-11-05
+- **What went wrong:** The initial local-release record repeated the published table's 93,363 annotations, but counting all 16 extracted JSON files gives 93,364.
+- **Fix:** Corrected the local-release record to 93,364, retained the separately sourced comparison-table value, and documented the one-annotation discrepancy. Evaluation uses all released annotations subject only to the fixed ROI rule.
+- **Impact:** Documentation only; found before feasibility inference. No annotation or saved result was changed.
