@@ -99,8 +99,11 @@ The other candidates fall short as follows:
 - **Local archive:** `data/WEPDTOF/WEPDTOF.zip`; the entire `data/WEPDTOF/` directory is gitignored.
 - **Archive bytes:** 5,435,073,011.
 - **SHA-256:** `21ab06344133d079ffae9b98b5836d9cdd7f01161ead533367b8986dc7f0c048`.
-- **Transfer:** 465.0 seconds. No registration form or personal information was submitted;
-  the official download page exposes the archive link directly.
+- **Transfer:** 465.0 seconds.
+- **Registration:** the user submitted the WEPDTOF registration form on the official dataset
+  page on 2026-11-05. The archive had already been downloaded earlier that day through the
+  direct link on the download page, before the form was submitted. It is the same official file:
+  the SHA-256 above is unchanged, and no file was downloaded again.
 - **Extraction:** the `WEPDTOF/` archive prefix is removed, giving `frames/`, `annotations/`
   and `ROI_maps/` directly below `data/WEPDTOF/`. macOS resource forks and hidden metadata
   are omitted; ZIP member CRCs are checked while extracting.

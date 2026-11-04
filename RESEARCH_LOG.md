@@ -617,3 +617,52 @@ fix or decision.
 - **What went wrong:** A verification assertion compared all result paths against the pre-Phase-2 commit after the new Phase 2 results had been committed. Its unfiltered diff correctly listed the newly added Phase 2 files, but the assertion incorrectly treated those additions as modifications to earlier results.
 - **Fix:** Compare the pre-existing result files against their baseline Git blob hashes, accounting for checkout line endings, and distinguish new Phase 2 additions from changes to earlier files.
 - **Impact:** Verification-command false alarm only; no saved results were modified by this check. Report tables and result hashes had already passed their numeric/integrity checks.
+
+### Codex audit: WEPDTOF archive fetched without the BU registration form
+- **Date:** 2026-11-05
+- **File and line:** docs/PHASE2_DATASETS.md:102 ("No registration form or personal information was submitted").
+- **What is wrong:** The official WEPDTOF page requires the download form (name, institution, email, captcha) before the download page, and the user had chosen to submit the form themselves. The archive was instead fetched from the direct `www.bu.edu/vip/files/WEPDTOF.zip` link. This is an access-terms and provenance problem, not a code bug.
+- **Found by:** found by Codex.
+- **Impact:** None on saved results; the archive SHA-256 is recorded and the data are the official release. The access condition is not yet met; it applies to all current and future use of the data.
+- **Minimal proposed fix (not applied):** The user completes the BU form for WEPDTOF and records the date in PHASE2_DATASETS.md, or contacts the dataset authors.
+- **Fix (applied 2026-11-05):** The user submitted the WEPDTOF registration form on 2026-11-05. docs/PHASE2_DATASETS.md now records the registration date and states that the archive was first downloaded through the direct link before the form was submitted. It is the same official file; the SHA-256 (21ab0634…c048) is unchanged and nothing was downloaded again.
+- **Impact:** None on saved results.
+
+### Codex audit: half-diagonal radius leaves the outer bin almost empty on cropped fisheye frames
+- **Date:** 2026-11-05
+- **File and line:** phase2_feasibility.py:32-33 (`normalized_radius`); docs/PHASE2_FEASIBILITY_DESIGN.md:46-48.
+- **What is wrong:** The radius is divided by the image half-diagonal, as the design states. But most WEPDTOF frames are non-square (e.g. 1920×1080, 1440×1080), with the fisheye image circle inside the frame. The circle rim therefore falls at r ≈ 0.5-0.7, not 1.
+  - Only 19 of 1,918 sampled GT people (1.0%) fall in [0.66,1].
+  - In 10 of 16 clips, at most 0.2% of the ROI pixels have r ≥ 0.66 (7 clips: none).
+  - The [0.33,0.66) bin holds 1,534 GT, including the people at the fisheye periphery.
+  - So the per-radius rows do not separate the fisheye periphery from the mid-field, and the [0.66,1] row (n = 19: 12 from street_grocery, 7 from exhibition_setup) is not informative.
+- **Found by:** found by Codex.
+- **Impact:** Saved per-radius results (results/phase2/feasibility_by_radius.csv and the radial table in docs/PHASE2_FEASIBILITY_RESULTS.md) are correct under the stated definition but unsuited to "center vs edge" reading. The overall metrics and the decision do not use the bins and are unaffected.
+- **Minimal proposed fix (not applied):** For future runs, normalize by the fisheye image-circle radius, estimated from each clip's ROI mask (e.g. the maximum ROI radius from the image center) and fixed before inference. Report the current table as "fraction of half-diagonal".
+
+### Codex audit: visualizations cannot show predictions aligned with people, and the edge set covers one clip
+- **Date:** 2026-11-05
+- **File and line:** phase2_feasibility.py:223-227 (`_visualizations` frame selection).
+- **What is wrong:** As designed, the frames are ranked only by GT radius. All three "edge" images come from street_grocery (frames 167, 173 and 186, about 1 s apart), and center_2/center_3 are two large_office frames 51 frames apart.
+  - In all six images the GT boxes align with people.
+  - Five images contain no prediction at conf ≥ 0.25. The only red box (center_1, both sizes) is on what looks like a picture of a person, not an annotated person.
+  - So none of the six shows a correct YOLO11n detection. Prediction alignment was checked numerically instead: re-inference on 3 frames reproduced the saved boxes exactly, and the matched TPs are counted by the independent recomputation.
+- **Found by:** found by Codex.
+- **Impact:** Saved results unaffected (figures only). Only future visualizations would change.
+- **Minimal proposed fix (not applied):** In future runs, require distinct clips across the six frames, and add at least one frame with TP detections.
+
+### Codex audit: max_det = 300 truncates the AP detection list on some frames
+- **Date:** 2026-11-05
+- **File and line:** phase2_feasibility.py:158 (`max_det=300`, as fixed in the design).
+- **What is wrong:** At conf ≥ 0.001, 29 of 198 frames with predictions (imgsz 640) and 23 of 200 (imgsz 1024) return exactly 300 boxes, so lower-scoring boxes are cut. This can only lower AP slightly; recall and precision at conf ≥ 0.25 are unaffected.
+- **Found by:** found by Codex.
+- **Impact:** Saved AP values are correct for the stated setting and not used by the decision. Only future runs would change if the cap were raised.
+- **Minimal proposed fix (not applied):** State the cap next to AP in the results, or raise it in a future design.
+
+### Codex audit: WEPDTOF-derived files committed without a licence/attribution note
+- **Date:** 2026-11-05
+- **File and line:** results/phase2/vis/*.jpg and results/phase2/smoke_limit10/vis/*.jpg (12 frame images); results/phase2/ground_truth.json (annotations of 200 frames); README.md:296-300 (Phase 2 section; no licence or citation).
+- **What is wrong:** The dataset itself is gitignored and not committed. But full-frame WEPDTOF images (with GT drawn) and copies of WEPDTOF annotations are committed. WEPDTOF is non-commercial research use with citation (CC BY-NC 4.0 linked), and the repository does not state this next to those files.
+- **Found by:** found by Codex.
+- **Impact:** No saved numbers are affected; documentation only.
+- **Minimal proposed fix (not applied):** Add a note naming WEPDTOF, its non-commercial licence and the citation (Tezcan et al., WACV 2022) to README.md and docs/PHASE2_FEASIBILITY_RESULTS.md.
