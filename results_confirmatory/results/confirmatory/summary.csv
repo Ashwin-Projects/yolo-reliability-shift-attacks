@@ -1,0 +1,160 @@
+metric_or_section,name,statistic,value
+overall,targets,n,772
+steps_to_suppress,center,mean,9.463730569948186
+steps_to_suppress,center,median,7.0
+steps_to_suppress,edge,mean,7.198186528497409
+steps_to_suppress,edge,median,4.0
+steps_to_suppress,center_shrunk,mean,8.466321243523316
+steps_to_suppress,center_shrunk,median,5.0
+steps_to_suppress,center,frac_censored,0.019430051813471502
+steps_to_suppress,edge,frac_censored,0.010362694300518135
+steps_to_suppress,center_shrunk,frac_censored,0.019430051813471502
+steps_to_suppress,edge - center,n,772
+steps_to_suppress,edge - center,n_nonzero,653
+steps_to_suppress,edge - center,median_diff,-1.0
+steps_to_suppress,edge - center,ci_low,-1.0
+steps_to_suppress,edge - center,ci_high,-1.0
+steps_to_suppress,edge - center,wilcoxon_stat,67016.5
+steps_to_suppress,edge - center,wilcoxon_p,1.4728876312236893e-16
+steps_to_suppress,edge - center,n_edge_more,225
+steps_to_suppress,edge - center,n_edge_less,428
+steps_to_suppress,edge - center,n_equal,119
+steps_to_suppress,edge - center,interpretation,edge more vulnerable than center
+steps_to_suppress,edge - center_shrunk,n,772
+steps_to_suppress,edge - center_shrunk,n_nonzero,611
+steps_to_suppress,edge - center_shrunk,median_diff,0.0
+steps_to_suppress,edge - center_shrunk,ci_low,-1.0
+steps_to_suppress,edge - center_shrunk,ci_high,0.0
+steps_to_suppress,edge - center_shrunk,wilcoxon_stat,70982.0
+steps_to_suppress,edge - center_shrunk,wilcoxon_p,2.3207853382025074e-07
+steps_to_suppress,edge - center_shrunk,n_edge_more,242
+steps_to_suppress,edge - center_shrunk,n_edge_less,369
+steps_to_suppress,edge - center_shrunk,n_equal,161
+steps_to_suppress,edge - center_shrunk,interpretation,edge ~ center_shrunk
+steps_to_suppress,center_shrunk - center,n,772
+steps_to_suppress,center_shrunk - center,n_nonzero,644
+steps_to_suppress,center_shrunk - center,median_diff,-0.5
+steps_to_suppress,center_shrunk - center,ci_low,-1.0
+steps_to_suppress,center_shrunk - center,ci_high,0.0
+steps_to_suppress,center_shrunk - center,wilcoxon_stat,85552.0
+steps_to_suppress,center_shrunk - center,wilcoxon_p,0.00010327837782227495
+steps_to_suppress,center_shrunk - center,n_center_shrunk_more,258
+steps_to_suppress,center_shrunk - center,n_center_shrunk_less,386
+steps_to_suppress,center_shrunk - center,n_equal,128
+steps_to_suppress,center_shrunk - center,interpretation,center_shrunk ~ center
+auc,center,mean,0.14380772320783777
+auc,center,median,0.10657987649319693
+auc,edge,mean,0.10684980350083893
+auc,edge,median,0.06464081774698571
+auc,center_shrunk,mean,0.1248345430568464
+auc,center_shrunk,median,0.08195027565700003
+auc,edge - center,n,772
+auc,edge - center,n_nonzero,772
+auc,edge - center,median_diff,-0.019031334472820162
+auc,edge - center,ci_low,-0.02562824681401253
+auc,edge - center,ci_high,-0.014667239971458912
+auc,edge - center,wilcoxon_stat,84729.0
+auc,edge - center,wilcoxon_p,2.4793670226649765e-25
+auc,edge - center,n_edge_more,242
+auc,edge - center,n_edge_less,530
+auc,edge - center,n_equal,0
+auc,edge - center,interpretation,edge more vulnerable than center
+auc,edge - center_shrunk,n,772
+auc,edge - center_shrunk,n_nonzero,772
+auc,edge - center_shrunk,median_diff,-0.009186824300559237
+auc,edge - center_shrunk,ci_low,-0.011514062136411669
+auc,edge - center_shrunk,ci_high,-0.005183009112952278
+auc,edge - center_shrunk,wilcoxon_stat,107919.0
+auc,edge - center_shrunk,wilcoxon_p,2.766060937597709e-11
+auc,edge - center_shrunk,n_edge_more,291
+auc,edge - center_shrunk,n_edge_less,481
+auc,edge - center_shrunk,n_equal,0
+auc,edge - center_shrunk,interpretation,edge more vulnerable than center_shrunk
+auc,center_shrunk - center,n,772
+auc,center_shrunk - center,n_nonzero,772
+auc,center_shrunk - center,median_diff,-0.012287661330774427
+auc,center_shrunk - center,ci_low,-0.014902229944709688
+auc,center_shrunk - center,ci_high,-0.008205905188806352
+auc,center_shrunk - center,wilcoxon_stat,114534.0
+auc,center_shrunk - center,wilcoxon_p,2.2544114803015206e-08
+auc,center_shrunk - center,n_center_shrunk_more,288
+auc,center_shrunk - center,n_center_shrunk_less,484
+auc,center_shrunk - center,n_equal,0
+auc,center_shrunk - center,interpretation,center_shrunk more vulnerable than center
+local_eps_min_255,center,mean,2.1904145077720205
+local_eps_min_255,center,median,2.0
+local_eps_min_255,edge,mean,1.883419689119171
+local_eps_min_255,edge,median,1.0
+local_eps_min_255,center_shrunk,mean,2.13860103626943
+local_eps_min_255,center_shrunk,median,1.0
+local_eps_min_255,center,frac_censored,0.0012953367875647669
+local_eps_min_255,edge,frac_censored,0.0012953367875647669
+local_eps_min_255,center_shrunk,frac_censored,0.0
+local_eps_min_255,edge - center,n,772
+local_eps_min_255,edge - center,n_nonzero,315
+local_eps_min_255,edge - center,median_diff,0.0
+local_eps_min_255,edge - center,ci_low,0.0
+local_eps_min_255,edge - center,ci_high,0.0
+local_eps_min_255,edge - center,wilcoxon_stat,17639.0
+local_eps_min_255,edge - center,wilcoxon_p,5.152075457589406e-06
+local_eps_min_255,edge - center,n_edge_more,102
+local_eps_min_255,edge - center,n_edge_less,213
+local_eps_min_255,edge - center,n_equal,457
+local_eps_min_255,edge - center,interpretation,edge ~ center
+local_eps_min_255,edge - center_shrunk,n,772
+local_eps_min_255,edge - center_shrunk,n_nonzero,269
+local_eps_min_255,edge - center_shrunk,median_diff,0.0
+local_eps_min_255,edge - center_shrunk,ci_low,0.0
+local_eps_min_255,edge - center_shrunk,ci_high,0.0
+local_eps_min_255,edge - center_shrunk,wilcoxon_stat,11824.5
+local_eps_min_255,edge - center_shrunk,wilcoxon_p,4.6024391477841386e-07
+local_eps_min_255,edge - center_shrunk,n_edge_more,83
+local_eps_min_255,edge - center_shrunk,n_edge_less,186
+local_eps_min_255,edge - center_shrunk,n_equal,503
+local_eps_min_255,edge - center_shrunk,interpretation,edge ~ center_shrunk
+local_eps_min_255,center_shrunk - center,n,772
+local_eps_min_255,center_shrunk - center,n_nonzero,309
+local_eps_min_255,center_shrunk - center,median_diff,0.0
+local_eps_min_255,center_shrunk - center,ci_low,0.0
+local_eps_min_255,center_shrunk - center,ci_high,0.0
+local_eps_min_255,center_shrunk - center,wilcoxon_stat,23831.5
+local_eps_min_255,center_shrunk - center,wilcoxon_p,0.9402317573951299
+local_eps_min_255,center_shrunk - center,n_center_shrunk_more,148
+local_eps_min_255,center_shrunk - center,n_center_shrunk_less,161
+local_eps_min_255,center_shrunk - center,n_equal,463
+local_eps_min_255,center_shrunk - center,interpretation,center_shrunk ~ center
+steps_to_suppress,edge - center,wilcoxon_p_holm,4.4186628936710675e-16
+steps_to_suppress,edge - center_shrunk,wilcoxon_p_holm,4.641570676405015e-07
+steps_to_suppress,center_shrunk - center,wilcoxon_p_holm,0.00010327837782227495
+auc,edge - center,wilcoxon_p_holm,7.43810106799493e-25
+auc,edge - center_shrunk,wilcoxon_p_holm,5.532121875195418e-11
+auc,center_shrunk - center,wilcoxon_p_holm,2.2544114803015206e-08
+local_eps_min_255,edge - center,wilcoxon_p_holm,1.0304150915178812e-05
+local_eps_min_255,edge - center_shrunk,wilcoxon_p_holm,1.3807317443352416e-06
+local_eps_min_255,center_shrunk - center,wilcoxon_p_holm,0.9402317573951299
+overall,targets,n_selected,852
+overall,targets,n_eligible,772
+steps_to_suppress,center,n_censored,15
+local_eps_min_255,center,n_censored,1
+local_eps_min_255,center,n_eps_1,381
+local_eps_min_255,center,n_eps_2,243
+local_eps_min_255,center,n_eps_4,112
+local_eps_min_255,center,n_eps_8,27
+local_eps_min_255,center,n_eps_16,8
+steps_to_suppress,edge,n_censored,8
+local_eps_min_255,edge,n_censored,1
+local_eps_min_255,edge,n_eps_1,484
+local_eps_min_255,edge,n_eps_2,175
+local_eps_min_255,edge,n_eps_4,85
+local_eps_min_255,edge,n_eps_8,23
+local_eps_min_255,edge,n_eps_16,4
+steps_to_suppress,center_shrunk,n_censored,15
+local_eps_min_255,center_shrunk,n_censored,0
+local_eps_min_255,center_shrunk,n_eps_1,407
+local_eps_min_255,center_shrunk,n_eps_2,212
+local_eps_min_255,center_shrunk,n_eps_4,113
+local_eps_min_255,center_shrunk,n_eps_8,34
+local_eps_min_255,center_shrunk,n_eps_16,6
+provenance,run,run_label,PRODUCTION
+provenance,run,manifest_path,/kaggle/working/code/docs/EXECUTION_MANIFEST.json
+provenance,run,manifest_sha256,2b8c7756e717db9e9db5b1354c592488da5f76164845820026919c3554c498c9

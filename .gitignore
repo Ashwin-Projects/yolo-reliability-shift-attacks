@@ -49,3 +49,6 @@ kaggle_code.zip
 # Confirmatory code-test outputs (--manifest test option); never committed
 results/confirmatory/*_test_only*
 results/confirmatory/*_test_only*/
+
+# Confirmatory GPU run (Kaggle T4): 4,592 attack PNGs, 1.6 GB, audited, not committed
+results_confirmatory/results/confirmatory/adv/

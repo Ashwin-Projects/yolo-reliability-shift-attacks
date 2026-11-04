@@ -263,6 +263,18 @@ starting loss and the number of persons does not increase.
 
 `report/build_report.py` builds `report/report.md`, `report/report.html` and `report/report.pdf` from the result CSVs, `config.py` and the runtime table above; every number in the report is read from these files. It needs `pip install -r report/requirements.txt` (markdown) and prints the PDF with headless Microsoft Edge or Chrome.
 
+## Confirmatory GPU results files
+
+`results_confirmatory/results/confirmatory/` holds the outputs of the confirmatory run
+(Kaggle Tesla T4, targets 101-952): `selected.csv`, `targets.csv`, `summary.csv`,
+`summary_confidence_control.csv`, `decision.csv`, the two figures and the 852 per-target
+cache files (`cache/*.json`, with the environment and manifest record).
+
+The attack images are not committed: `adv/` holds 4,592 PNGs (1.6 GB; steps: 757 center,
+764 edge, 757 center_shrunk; local: 771 center, 771 edge, 772 center_shrunk). They are
+listed in `.gitignore`. All 4,592 were audited (eps bounds and mask confinement); see
+RESEARCH_LOG.md, section "Confirmatory".
+
 ## Layout
 
 ```
