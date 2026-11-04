@@ -301,6 +301,12 @@ fisheye-specific detector (RAPiD), which will be designed separately. Full overa
 radial tables, runtime and six visualizations are in
 [docs/PHASE2_FEASIBILITY_RESULTS.md](docs/PHASE2_FEASIBILITY_RESULTS.md).
 
+**Dataset licence and citation.** WEPDTOF is licensed CC BY-NC 4.0 for non-commercial research use.
+Cite: M. O. Tezcan, Z. Duan, M. Cokbas, P. Ishwar and J. Konrad, "WEPDTOF: A Dataset and
+Benchmark Algorithms for In-the-Wild People Detection and Tracking from Overhead Fisheye
+Cameras", WACV 2022. The dataset and copies of its annotations are not committed.
+The 12 images in `results/phase2/vis/` and `results/phase2/smoke_limit10/vis/`: Frames from WEPDTOF (Tezcan et al., WACV 2022), CC BY-NC 4.0, used for non-commercial research.
+
 After downloading/extracting the dataset as recorded in
 [docs/PHASE2_DATASETS.md](docs/PHASE2_DATASETS.md):
 

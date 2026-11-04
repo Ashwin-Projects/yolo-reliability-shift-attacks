@@ -57,3 +57,6 @@ results_confirmatory/results/confirmatory/adv/
 # Copies of the code and target lists used on Kaggle (the run used the dataset zip built from commit c1825cf)
 results_confirmatory/code/
 results_confirmatory/data/
+
+# Copies of WEPDTOF annotations written by --stage phase2_feasibility (kept on disk, not committed)
+results/phase2/**/ground_truth.json

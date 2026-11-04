@@ -666,3 +666,9 @@ fix or decision.
 - **Found by:** found by Codex.
 - **Impact:** No saved numbers are affected; documentation only.
 - **Minimal proposed fix (not applied):** Add a note naming WEPDTOF, its non-commercial licence and the citation (Tezcan et al., WACV 2022) to README.md and docs/PHASE2_FEASIBILITY_RESULTS.md.
+- **Fix (applied 2026-11-05):**
+  - `results/phase2/ground_truth.json` and `results/phase2/smoke_limit10/ground_truth.json` (the only committed copies of WEPDTOF annotations) are untracked with `git rm --cached`, kept on disk and ignored via `results/phase2/**/ground_truth.json`.
+  - README.md has the WEPDTOF licence and citation. README.md, a README.md in each of the two vis folders and docs/PHASE2_FEASIBILITY_RESULTS.md state next to the 12 images: "Frames from WEPDTOF (Tezcan et al., WACV 2022), CC BY-NC 4.0, used for non-commercial research". The images therefore stay tracked.
+  - Predictions, selected_frames.csv (file names, sizes, hashes) and metadata.json are not annotation copies and stay tracked.
+- **Still open:** commits 4f93794 to 2a3633b on this unpushed branch still contain the two ground_truth.json files. They must be removed from history (e.g. `git filter-repo --path results/phase2/ground_truth.json --path results/phase2/smoke_limit10/ground_truth.json --invert-paths`) before the branch is ever pushed.
+- **Impact:** None on saved numbers; documentation and tracking only.

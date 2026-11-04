@@ -63,9 +63,11 @@ Both commands completed successfully after the logged preflight fixes. The smoke
 
 Weights SHA-256: `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1`. Archive SHA-256: `21ab06344133d079ffae9b98b5836d9cdd7f01161ead533367b8986dc7f0c048`. Package versions, exact prediction settings (including the float32 predecessor used for Ultralytics' strict internal cutoff), sample/input hashes, per-size timing and visualization selection are in [metadata.json](../results/phase2/metadata.json).
 
-Raw ROI-tagged predictions, rotated and axis-aligned GT, selected frame paths and hashes are committed under `results/phase2/`; dataset images and the archive remain gitignored. Full precision tables: [overall CSV](../results/phase2/feasibility.csv), [radial CSV](../results/phase2/feasibility_by_radius.csv). Earlier CPU and confirmatory results are unchanged.
+Raw ROI-tagged predictions, selected frame paths and hashes are committed under `results/phase2/`. The rotated and axis-aligned GT (`ground_truth.json`, a copy of WEPDTOF annotations) is written by the stage but not committed, and dataset images and the archive remain gitignored. Full precision tables: [overall CSV](../results/phase2/feasibility.csv), [radial CSV](../results/phase2/feasibility_by_radius.csv). Earlier CPU and confirmatory results are unchanged.
 
 ## Six visualizations
+
+Frames from WEPDTOF (Tezcan et al., WACV 2022), CC BY-NC 4.0, used for non-commercial research.
 
 Each image shows 640 on the left and 1024 on the right, with GT enclosing boxes green and ROI-valid predictions at confidence >= 0.25 red. Image geometry is unchanged; labels occupy a separate strip. The three center frames are ranked by minimum GT radius, and three further edge frames by maximum GT radius, as fixed in the design.
 
