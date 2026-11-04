@@ -559,3 +559,19 @@ fix or decision.
 - **What went wrong:** While confirming that no CSV changed, a byte comparison (`git hash-object --no-filters` against the HEAD blobs) reported all 111 tracked CSVs under results/ as different. A second check also reported all 116 as different, because `git rev-parse --stdin` does not accept `HEAD:path` lines and returned no hashes. Neither was a real change: with `core.autocrlf=true` the CSVs under results/ are checked out with CRLF (e.g. results/phase1b/summary.csv: 125 CR bytes on disk, 0 in the blob). `git status` was clean, and none of these files was touched by any commit in this task.
 - **Fix:** Compared with line-ending conversion applied (`git hash-object` per file against `HEAD:<path>`, and `git diff HEAD -- results results_confirmatory`): 0 of 116 tracked CSVs differ. The confirmatory files were committed from LF copies, so the earlier `--no-filters` check of those was valid.
 - **Impact:** None on results; no file was changed.
+
+## Phase 2
+
+### Source fetches failed or returned unusable data during the dataset research
+- **Date:** 2026-11-04
+- **What went wrong:**
+  - The WEPDTOF paper PDF and its supplement on openaccess.thecvf.com returned HTTP 403 to the web-fetch tool.
+  - The Mirror Worlds data page (www2.icat.vt.edu/mirrorworlds/challenge/data.html) refused connections over HTTPS and HTTP.
+  - A guessed arXiv ID for the WEPDTOF paper (2111.11679) pointed to an unrelated physics paper.
+  - The text extracted from the survey arXiv:2304.08193 (Table 2) had its frame-count column shifted by one row; e.g. it gave HABBOF 14,040 frames against 5,837 on the BU page.
+  - arXiv:2503.14228 was too large for the web-fetch tool, so its statement that MW-R is not public could not be read.
+- **Fix:**
+  - Downloaded the WEPDTOF paper PDF with curl and a browser user agent, and read its Table 1 with pdftotext. The rows agree with the BU pages, e.g. HABBOF 5,837 frames at 4.2 MP (2,048 × 2,048).
+  - Did not use the guessed arXiv ID, the survey's frame counts or arXiv:2503.14228.
+  - docs/PHASE2_DATASETS.md records the Mirror Worlds site as unreachable and takes MW-R's resolution from the WEPDTOF and LOAF papers.
+- **Impact:** None on results; no data was downloaded. MW-R's video availability and terms remain unverified.
