@@ -553,3 +553,9 @@ fix or decision.
 ### Codex audit of confirmatory results
 - **Date:** 2026-11-04
 - Codex audit of confirmatory results: trustworthy, no P1/P2/P3 issues; statistics recomputed independently; 4,592 PNGs checked for eps bounds and mask confinement.
+
+### Verification check reported CSVs under results/ as changed (false alarm)
+- **Date:** 2026-11-04
+- **What went wrong:** While confirming that no CSV changed, a byte comparison (`git hash-object --no-filters` against the HEAD blobs) reported all 112 tracked CSVs under results/ as different. A second check also reported all 116 as different, because `git rev-parse --stdin` does not accept `HEAD:path` lines and returned no hashes. Neither was a real change: with `core.autocrlf=true` the CSVs under results/ are checked out with CRLF (e.g. results/phase1b/summary.csv: 125 CR bytes on disk, 0 in the blob). `git status` was clean, and none of these files was touched by any commit in this task.
+- **Fix:** Compared with line-ending conversion applied (`git hash-object` per file against `HEAD:<path>`, and `git diff HEAD -- results results_confirmatory`): 0 of 116 tracked CSVs differ. The confirmatory files were committed from LF copies, so the earlier `--no-filters` check of those was valid.
+- **Impact:** None on results; no file was changed.
