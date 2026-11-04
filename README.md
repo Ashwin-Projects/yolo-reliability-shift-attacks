@@ -263,6 +263,20 @@ starting loss and the number of persons does not increase.
 
 `report/build_report.py` builds `report/report.md`, `report/report.html` and `report/report.pdf` from the result CSVs, `config.py` and the runtime table above; every number in the report is read from these files. It needs `pip install -r report/requirements.txt` (markdown) and prints the PDF with headless Microsoft Edge or Chrome.
 
+## Study 2 status
+
+Study 2 asks whether fisheye distortion makes a person at the edge of the frame more
+vulnerable to adversarial attack than a person of the same apparent size at the center.
+The pilot (Phase 1b, targets 1-100, CPU) is exploratory. The confirmatory run (Kaggle
+Tesla T4, targets 101-952, 772 eligible) applied the pre-registered rule in
+[docs/CONFIRMATORY_DESIGN.md](docs/CONFIRMATORY_DESIGN.md).
+
+- **Decision:** "distortion adds vulnerability". All three criteria passed for the primary
+  comparison (AUC, edge - center_shrunk). The effect is small. Full results:
+  [docs/CONFIRMATORY_RESULTS.md](docs/CONFIRMATORY_RESULTS.md).
+- **Scope:** synthetic equidistant fisheye on COCO val2017, YOLO11n only, white-box digital PGD.
+- **Next steps:** real overhead fisheye data; a second detector; an EOT attacker.
+
 ## Confirmatory GPU results files
 
 `results_confirmatory/results/confirmatory/` holds the outputs of the confirmatory run
