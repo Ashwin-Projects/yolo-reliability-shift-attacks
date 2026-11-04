@@ -23,6 +23,8 @@ Radius is measured from the image center and divided by the half-diagonal; no ca
 | 1024 | 0.50 | 1918 | 290 | 112 | 15.1199 | 72.1393 | AP50 | 29.2311 |
 | 1024 | 0.30 | 1918 | 357 | 45 | 18.6131 | 88.8060 | AP30 | 44.3014 |
 
+**AP detection cap (`max_det` = 300, as fixed in the design):** at conf >= 0.001 the detector returned exactly 300 boxes on 29 of the 198 frames with predictions at 640, and on 23 of 200 frames at 1024. On those frames the lowest-scoring boxes are cut. This can only lower AP, never raise it; the size of the effect was not measured. Recall and precision at conf >= 0.25, and the decision, are unaffected.
+
 ## By normalized radial distance (half-diagonal normalisation, as pre-registered)
 
 **Note (added after the Codex audit):** these bins divide the distance from the image centre by the image half-diagonal, as pre-registered. On WEPDTOF's mostly non-square frames the fisheye rim lies at about 0.5-0.7 of the half-diagonal, so these bins do not represent center vs edge: [0.66,1] holds only 19 of 1918 people, and the periphery of the image circle falls in [0.33,0.66). The table is unchanged. A descriptive circle-radius table follows, and all future Phase 2 work uses circle-radius normalisation. The decision does not use any radial bin and is unaffected.
@@ -114,6 +116,12 @@ Raw ROI-tagged predictions, selected frame paths and hashes are committed under 
 Frames from WEPDTOF (Tezcan et al., WACV 2022), CC BY-NC 4.0, used for non-commercial research.
 
 Each image shows 640 on the left and 1024 on the right, with GT enclosing boxes green and ROI-valid predictions at confidence >= 0.25 red. Image geometry is unchanged; labels occupy a separate strip. The three center frames are ranked by minimum GT radius, and three further edge frames by maximum GT radius, as fixed in the design.
+
+**Limitation of this selection (noted after the Codex audit):**
+- All three edge images come from one clip (street_grocery, frames 167, 173 and 186, about 1 s apart), and center_2/center_3 are two large_office frames.
+- The GT boxes align with people in all six images. Five images contain no prediction at conf >= 0.25, and the only red box (center_1, both sizes) lies on what appears to be a picture of a person, not an annotated person. So none of the six shows a correct YOLO11n detection.
+- Prediction alignment was checked numerically instead: re-running YOLO11n on 3 sampled frames reproduced the saved boxes exactly, and the TP counts were recomputed independently.
+- Future visualizations should use distinct clips and include at least one frame with TP detections.
 
 - [vis/center_1_convenience_store_000033.jpg](../results/phase2/vis/center_1_convenience_store_000033.jpg) (center; GT radius range 0.0272-0.4772).
 - [vis/center_2_large_office_000924.jpg](../results/phase2/vis/center_2_large_office_000924.jpg) (center; GT radius range 0.0437-0.4820).

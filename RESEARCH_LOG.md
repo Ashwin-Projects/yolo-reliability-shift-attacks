@@ -657,6 +657,8 @@ fix or decision.
 - **Found by:** found by Codex.
 - **Impact:** Saved results unaffected (figures only). Only future visualizations would change.
 - **Minimal proposed fix (not applied):** In future runs, require distinct clips across the six frames, and add at least one frame with TP detections.
+- **Fix (applied 2026-11-05):** docs/PHASE2_FEASIBILITY_RESULTS.md (section "Six visualizations") states this selection limitation and that alignment was verified numerically. The images and code are unchanged; the selection rule for future runs is a recommendation there.
+- **Impact:** None on saved results.
 
 ### Codex audit: max_det = 300 truncates the AP detection list on some frames
 - **Date:** 2026-11-05
@@ -665,6 +667,8 @@ fix or decision.
 - **Found by:** found by Codex.
 - **Impact:** Saved AP values are correct for the stated setting and not used by the decision. Only future runs would change if the cap were raised.
 - **Minimal proposed fix (not applied):** State the cap next to AP in the results, or raise it in a future design.
+- **Fix (applied 2026-11-05):** docs/PHASE2_FEASIBILITY_RESULTS.md (below the overall table) states the cap, the frame counts (29 of 198 at 640, 23 of 200 at 1024), that it can only lower AP (magnitude not measured), and that recall, precision and the decision are unaffected.
+- **Impact:** None on saved results.
 
 ### Codex audit: WEPDTOF-derived files committed without a licence/attribution note
 - **Date:** 2026-11-05
