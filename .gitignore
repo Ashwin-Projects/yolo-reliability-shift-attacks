@@ -52,3 +52,7 @@ results/confirmatory/*_test_only*/
 
 # Confirmatory GPU run (Kaggle T4): 4,592 attack PNGs, 1.6 GB, audited, not committed
 results_confirmatory/results/confirmatory/adv/
+
+# Copies of the code and target lists used on Kaggle (the run used the dataset zip built from commit c1825cf)
+results_confirmatory/code/
+results_confirmatory/data/

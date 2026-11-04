@@ -289,6 +289,10 @@ The attack images are not committed: `adv/` holds 4,592 PNGs (1.6 GB; steps: 757
 listed in `.gitignore`. All 4,592 were audited (eps bounds and mask confinement); see
 RESEARCH_LOG.md, section "Confirmatory".
 
+The Kaggle run used the code in the dataset zip built from commit c1825cf; local copies of that
+code and the target lists (`results_confirmatory/code/`, `results_confirmatory/data/`) are
+not committed.
+
 ## Layout
 
 ```
