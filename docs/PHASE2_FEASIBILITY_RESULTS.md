@@ -1,0 +1,77 @@
+# Phase 2 feasibility results: WEPDTOF and YOLO11n
+
+Date: 2026-11-05. Design: [PHASE2_FEASIBILITY_DESIGN.md](PHASE2_FEASIBILITY_DESIGN.md), committed as `098f903` before implementation or inference. Dataset provenance: [PHASE2_DATASETS.md](PHASE2_DATASETS.md), commit `5329d74`. Implementation and verified runs: `4f93794`.
+
+**Decision: Phase 2 must use a fisheye-specific detector (RAPiD).** RAPiD will be designed separately; it was not run here.
+
+## Sample and scoring
+
+The fixed seed-0 sample contains 200 unique annotated frames across 14 scenes and 16 clips, with 14-15 frames per scene. There are 1918 ROI-valid person boxes. The release contains 10,463 annotation-listed frames; the 81 unlisted JPEGs are not treated as empty annotated frames.
+
+YOLO11n runs on CPU in float32 at input sizes 640 and 1024. Recall and precision use confidence >= 0.25. AP uses scores >= 0.001 and 101-point interpolation. AP50 is evaluated at IoU >= 0.50; the corresponding metric at IoU >= 0.30 is called AP30. All metric values below are percentages, rounded to four decimal places.
+
+GT rotated body boxes are converted to enclosing axis-aligned boxes and clipped to the image. This approximation includes background and is not rotated-IoU evaluation. GT/prediction centers outside the published nonzero ROI masks are excluded. No selected GT was excluded by the ROI rule.
+
+Radius is measured from the image center and divided by the half-diagonal; no calibrated circle center/radius is supplied. Matches are made globally before binning: TP uses matched GT radius, unmatched FP uses prediction-center radius. Undefined precision means there are no ROI-valid predictions at confidence >= 0.25 in that bin.
+
+## Overall
+
+| Input size | IoU | GT | TP | FP | Recall (%) | Precision (%) | AP metric | AP (%) |
+|---|---|---|---|---|---|---|---|---|
+| 640 | 0.50 | 1918 | 182 | 56 | 9.4891 | 76.4706 | AP50 | 24.1542 |
+| 640 | 0.30 | 1918 | 216 | 22 | 11.2617 | 90.7563 | AP30 | 37.6337 |
+| 1024 | 0.50 | 1918 | 290 | 112 | 15.1199 | 72.1393 | AP50 | 29.2311 |
+| 1024 | 0.30 | 1918 | 357 | 45 | 18.6131 | 88.8060 | AP30 | 44.3014 |
+
+## By normalized radial distance
+
+| Input size | IoU | Radius bin | GT | TP | FP | Recall (%) | Precision (%) | AP metric | AP (%) |
+|---|---|---|---|---|---|---|---|---|---|
+| 640 | 0.50 | [0,0.33) | 365 | 84 | 11 | 23.0137 | 88.4211 | AP50 | 52.1537 |
+| 640 | 0.50 | [0.33,0.66) | 1534 | 98 | 45 | 6.3885 | 68.5315 | AP50 | 17.6406 |
+| 640 | 0.50 | [0.66,1] | 19 | 0 | 0 | 0.0000 | undefined | AP50 | 13.0473 |
+| 640 | 0.30 | [0,0.33) | 365 | 93 | 5 | 25.4795 | 94.8980 | AP30 | 67.0300 |
+| 640 | 0.30 | [0.33,0.66) | 1534 | 123 | 17 | 8.0183 | 87.8571 | AP30 | 30.4869 |
+| 640 | 0.30 | [0.66,1] | 19 | 0 | 0 | 0.0000 | undefined | AP30 | 13.0473 |
+| 1024 | 0.50 | [0,0.33) | 365 | 124 | 41 | 33.9726 | 75.1515 | AP50 | 53.6946 |
+| 1024 | 0.50 | [0.33,0.66) | 1534 | 166 | 71 | 10.8214 | 70.0422 | AP50 | 23.5404 |
+| 1024 | 0.50 | [0.66,1] | 19 | 0 | 0 | 0.0000 | undefined | AP50 | 12.6791 |
+| 1024 | 0.30 | [0,0.33) | 365 | 142 | 30 | 38.9041 | 82.5581 | AP30 | 70.7499 |
+| 1024 | 0.30 | [0.33,0.66) | 1534 | 215 | 15 | 14.0156 | 93.4783 | AP30 | 38.1827 |
+| 1024 | 0.30 | [0.66,1] | 19 | 0 | 0 | 0.0000 | undefined | AP30 | 12.9988 |
+
+## Decision under the fixed rule
+
+YOLO11n is usable only if overall recall at confidence >= 0.25 and IoU >= 0.30 is >= 50% at either size.
+- Input 640: 216/1918 = 11.2617% recall; threshold not met.
+- Input 1024: 357/1918 = 18.6131% recall; threshold not met.
+
+Neither size meets the rule. **Phase 2 must use a fisheye-specific detector (RAPiD).** No other metric or subset enters this decision.
+
+## Runtime and reproducibility
+
+Full 200-frame CPU stage wall time: **236.407 s** (3.94 min). This includes archive validation, loading, inference, scoring and visualization, and excludes Python/import startup, the separate download, smoke run and external verification.
+
+Inference time: **60.666 s at 640**, **119.571 s at 1024**. CPU threads: 8. No GPU inference or cached predictions were used in this full run.
+
+```powershell
+python run.py --stage phase2_feasibility --limit 10
+python run.py --stage phase2_feasibility
+```
+
+Both commands completed successfully after the logged preflight fixes. The smoke outputs are separate under `results/phase2/smoke_limit10/` and contain no feasibility decision. All 37 CPU unit tests passed. Independent pycocotools matching and overall AP, followed by independent radial recomputation, verified all 128 numeric fields in the four overall and twelve radial rows; see [verification.json](../results/phase2/verification.json).
+
+Weights SHA-256: `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1`. Archive SHA-256: `21ab06344133d079ffae9b98b5836d9cdd7f01161ead533367b8986dc7f0c048`. Package versions, exact prediction settings (including the float32 predecessor used for Ultralytics' strict internal cutoff), sample/input hashes, per-size timing and visualization selection are in [metadata.json](../results/phase2/metadata.json).
+
+Raw ROI-tagged predictions, rotated and axis-aligned GT, selected frame paths and hashes are committed under `results/phase2/`; dataset images and the archive remain gitignored. Full precision tables: [overall CSV](../results/phase2/feasibility.csv), [radial CSV](../results/phase2/feasibility_by_radius.csv). Earlier CPU and confirmatory results are unchanged.
+
+## Six visualizations
+
+Each image shows 640 on the left and 1024 on the right, with GT enclosing boxes green and ROI-valid predictions at confidence >= 0.25 red. Image geometry is unchanged; labels occupy a separate strip. The three center frames are ranked by minimum GT radius, and three further edge frames by maximum GT radius, as fixed in the design.
+
+- [vis/center_1_convenience_store_000033.jpg](../results/phase2/vis/center_1_convenience_store_000033.jpg) (center; GT radius range 0.0272-0.4772).
+- [vis/center_2_large_office_000924.jpg](../results/phase2/vis/center_2_large_office_000924.jpg) (center; GT radius range 0.0437-0.4820).
+- [vis/center_3_large_office_000873.jpg](../results/phase2/vis/center_3_large_office_000873.jpg) (center; GT radius range 0.0508-0.4820).
+- [vis/edge_1_street_grocery_000167.jpg](../results/phase2/vis/edge_1_street_grocery_000167.jpg) (edge; GT radius range 0.2412-0.7606).
+- [vis/edge_2_street_grocery_000173.jpg](../results/phase2/vis/edge_2_street_grocery_000173.jpg) (edge; GT radius range 0.2412-0.7603).
+- [vis/edge_3_street_grocery_000186.jpg](../results/phase2/vis/edge_3_street_grocery_000186.jpg) (edge; GT radius range 0.2457-0.7603).

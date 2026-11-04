@@ -611,3 +611,9 @@ fix or decision.
 - **What went wrong:** Code review and inspection of the installed Ultralytics NMS confirmed a strict `score > conf` comparison. Passing `conf=0.001` could therefore discard scores exactly equal to the float32 representation of 0.001, despite the required inclusive AP cutoff. The new boundary regression test first failed because the settings helper was absent.
 - **Fix:** Pass the immediately smaller float32 value as the predictor's internal cutoff, explicitly retain saved scores >= 0.001, and test that the boundary survives while the predecessor does not count toward AP. Record the effective internal cutoff in metadata and retain AP's nominal 0.001 threshold in the tables.
 - **Impact:** Fixed before successful smoke/full inference; no saved predictions or results needed replacement. Confidence >= 0.25 scoring was already inclusive.
+
+### Final integrity check initially counted new Phase 2 files as changed old results
+- **Date:** 2026-11-05
+- **What went wrong:** A verification assertion compared all result paths against the pre-Phase-2 commit after the new Phase 2 results had been committed. Its unfiltered diff correctly listed the newly added Phase 2 files, but the assertion incorrectly treated those additions as modifications to earlier results.
+- **Fix:** Compare the pre-existing result files against their baseline Git blob hashes, accounting for checkout line endings, and distinguish new Phase 2 additions from changes to earlier files.
+- **Impact:** Verification-command false alarm only; no saved results were modified by this check. Report tables and result hashes had already passed their numeric/integrity checks.

@@ -293,6 +293,27 @@ The Kaggle run used the code in the dataset zip built from commit c1825cf; local
 code and the target lists (`results_confirmatory/code/`, `results_confirmatory/data/`) are
 not committed.
 
+## Phase 2 feasibility
+
+The WEPDTOF CPU feasibility check is complete: 200 seed-0 frames across 14 scenes and
+16 clips, using YOLO11n at 640 and 1024. Under the fixed rule, Phase 2 must use a
+fisheye-specific detector (RAPiD), which will be designed separately. Full overall and
+radial tables, runtime and six visualizations are in
+[docs/PHASE2_FEASIBILITY_RESULTS.md](docs/PHASE2_FEASIBILITY_RESULTS.md).
+
+After downloading/extracting the dataset as recorded in
+[docs/PHASE2_DATASETS.md](docs/PHASE2_DATASETS.md):
+
+```powershell
+python run.py --stage phase2_feasibility --limit 10
+python run.py --stage phase2_feasibility
+```
+
+The stage uses CPU only. The full run writes to `results/phase2/`; limited runs use
+separate `smoke_limitN/` folders and cannot decide feasibility. Use `--force` to recompute
+matching prediction caches. The scoring and sampling protocol was committed before
+implementation: [docs/PHASE2_FEASIBILITY_DESIGN.md](docs/PHASE2_FEASIBILITY_DESIGN.md).
+
 ## Layout
 
 ```
