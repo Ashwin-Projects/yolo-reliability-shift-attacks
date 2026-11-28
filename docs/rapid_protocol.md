@@ -1,6 +1,6 @@
 # RAPiD versus YOLO11n on WEPDTOF
 
-**Proposed protocol, pending investigator approval.** Baseline revision `e3a42ec`. All model and scoring choices below precede the one-frame readiness check. Do not select settings, examples or models using evaluation outcomes.
+**FROZEN v1, approved 2026-11-28.** Any subsequent protocol change requires a new version and a written reason. Baseline revision `e3a42ec`. The detector settings precede the one-frame readiness check. The interval procedure was specified after readiness and before full inference. Do not select settings, examples or models using evaluation outcomes.
 
 ## Sample and model settings
 
@@ -20,7 +20,15 @@ All reported metrics use the shared feasibility evaluator's clipped **axis-align
 
 Report pooled metrics and counts overall, per scene and per clip. Do not average frame APs. For circle-normalized distance reuse [the fixed circles](../results/phase2/circle_by_clip.csv) on 172 frames, excluding exhibition_setup and street_grocery only from radial reporting. Divide center distance by fitted radius. Match first, attribute TP to original GT center, unmatched FP to clipped prediction midpoint. Use [0,.33), [.33,.66), [.66,1], folding values above one into the outer bin and recording overshoots separately as in the baseline. Include all 200 frames in other reports.
 
-**PROPOSED acceptance threshold, awaiting approval.** RAPiD passes if pooled recall ≥50% at IoU ≥0.30 and confidence ≥0.25 on the complete 200-frame sample. All other metrics are descriptive. No decision from partial runs. Checkpoint-specific permission and possible training/selection overlap with WEPDTOF remain open in the [provenance record](PHASE2_RAPID_PROVENANCE.md). Resolve permission and qualify any independence claim before full evaluation.
+## Confidence intervals and decision
+
+For each reported group, draw 1,000 paired bootstrap samples with replacement from its sorted unique clip IDs, drawing as many clips as the group contains. Reset NumPy PCG64 seed 2026 for each group. Use all frames of each drawn clip with its multiplicity. The radial groups use all circle-eligible clips, including those with zero observations in a bin. Use the same draws for all models and IoUs. Match once per frame, then recompute pooled recall, precision and 101-point AP in each draw using multiplicity weights. Preserve manifest and detector tie order, expanding each identical detection consecutively. Report 2.5th and 97.5th linear percentiles of finite replicates and their count. Zero finite replicates gives an undefined interval. Single-clip groups give degenerate intervals and provide no between-clip uncertainty estimate.
+
+**Acceptance rule.** Accept RAPiD if pooled recall ?50% at IoU ?0.30 and confidence ?0.25 on the complete 200-frame sample. Otherwise reject. Confidence intervals and other metrics are descriptive. Incomplete runs have no decision.
+
+## Known limitations
+
+Checkpoint-specific usage permission remains unresolved. Work stays within non-commercial research, the checkpoint is not redistributed, and licence clearance is not claimed. Resolve permission before full evaluation. Possible overlap between checkpoint training or model-selection imagery and WEPDTOF source videos has not been ruled out. Results do not establish independent evaluation. See the [provenance record](PHASE2_RAPID_PROVENANCE.md).
 
 ## Readiness artifact
 
