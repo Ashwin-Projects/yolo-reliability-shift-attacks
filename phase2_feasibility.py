@@ -16,15 +16,15 @@ BIN_NAMES = ["[0,0.33)", "[0.33,0.66)", "[0.66,1]"]
 ARCHIVE_SHA256 = "21ab06344133d079ffae9b98b5836d9cdd7f01161ead533367b8986dc7f0c048"
 
 
-def rotated_to_aabb(box, width, height):
+def rotated_to_aabb(box, width, height, *, allow_empty=False):
     cx, cy, w, h, degrees = box
     if not all(math.isfinite(v) for v in box) or min(w, h) <= 0:
         raise ValueError(f"Invalid rotated box: {box}")
     c, s = abs(math.cos(math.radians(degrees))), abs(math.sin(math.radians(degrees)))
     bw, bh = w * c + h * s, w * s + h * c
-    x1, y1 = max(0., cx - bw / 2), max(0., cy - bh / 2)
-    x2, y2 = min(float(width), cx + bw / 2), min(float(height), cy + bh / 2)
-    if x2 <= x1 or y2 <= y1:
+    x1, y1 = min(width, max(0., cx - bw / 2)), min(height, max(0., cy - bh / 2))
+    x2, y2 = max(0., min(float(width), cx + bw / 2)), max(0., min(float(height), cy + bh / 2))
+    if not allow_empty and (x2 <= x1 or y2 <= y1):
         raise ValueError(f"Box lies outside image: {box}")
     return [x1, y1, x2 - x1, y2 - y1]
 

@@ -1,0 +1,47 @@
+[
+  {
+    "sample_id": 1,
+    "status": "complete",
+    "requested_frames": 1,
+    "stage": "complete",
+    "image_id": "call_center_000017",
+    "file_name": "frames/call_center/call_center_000017.jpg",
+    "clip": "call_center",
+    "models": {
+      "yolo1024": {
+        "returned": 300,
+        "reached_cap": true,
+        "eligible": 286,
+        "gt_beyond_circle": 0,
+        "predictions_025_beyond_circle": 0,
+        "excluded": {
+          "outside_roi": 14
+        }
+      },
+      "yolo640": {
+        "returned": 300,
+        "reached_cap": true,
+        "eligible": 290,
+        "gt_beyond_circle": 0,
+        "predictions_025_beyond_circle": 0,
+        "excluded": {
+          "outside_roi": 10
+        }
+      },
+      "rapid": {
+        "returned": 99,
+        "reached_cap": false,
+        "eligible": 79,
+        "gt_beyond_circle": 0,
+        "predictions_025_beyond_circle": 0,
+        "excluded": {
+          "outside_image": 9,
+          "outside_roi": 11
+        }
+      }
+    },
+    "eligible_gt": 27,
+    "ignored_roi_gt": 0,
+    "elapsed_seconds": 17.806599000000006
+  }
+]
