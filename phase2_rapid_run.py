@@ -18,7 +18,7 @@ from phase2_rapid_geometry import comparison_rows, scoring_predictions
 from phase2_rapid_readiness import BASE, DATA, GT, MANIFEST, SAVED, checked
 
 
-PROTOCOL = "5ab60c2edd6615a68b39802cbcc97d152d387f03e07cc8826771fc768280c2fd"
+PROTOCOL = "753054bbcea6e38926d152a2340866cab989905e425b4288967e25ce616815ff"
 CACHES = {1024: "f1d9cd6e8057ea8dd5d80e2386dad8f66982f2b5a369f0ce8d02766e50512ffe",
          640: "9ab4040f90ecbba9bb68718673758dd4c69ef743338dc17949bcdbd79513e8cc"}
 CIRCLES = "065dc5f70bb6e46742f999812f31b2b47c6a0db6783bb9a9e0e65c37c965e182"
@@ -35,8 +35,8 @@ def frozen_bytes(path, expected, normalize=False):
 
 
 def load_frames():
-    frozen_bytes(BASE / "docs/rapid_protocol.md", PROTOCOL)
-    checked((BASE / "docs/rapid_protocol.sha256").read_text().split()[0] == PROTOCOL,
+    frozen_bytes(BASE / "docs/rapid_protocol_v1.1.md", PROTOCOL)
+    checked((BASE / "docs/rapid_protocol_v1.1.sha256").read_text().split()[0] == PROTOCOL,
             "Protocol digest record mismatch")
     manifest = frozen_bytes(SAVED / "selected_frames.csv", MANIFEST, True)
     rows = list(csv.DictReader(manifest.decode().splitlines()))

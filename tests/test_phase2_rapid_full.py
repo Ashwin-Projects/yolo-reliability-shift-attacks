@@ -22,12 +22,15 @@ def detection(f, hit):
 
 
 class RunnerTests(unittest.TestCase):
+    def test_frozen_protocol_digest(self):
+        self.assertTrue(run.frozen_bytes(run.BASE / "docs/rapid_protocol_v1.1.md", run.PROTOCOL))
+
     def test_three_frozen_inputs_refused_before_inference(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             docs = root/"docs"
             docs.mkdir()
-            (docs/"rapid_protocol.md").write_bytes(b"wrong")
+            (docs/"rapid_protocol_v1.1.md").write_bytes(b"wrong")
             with patch.object(run,"BASE",root), self.assertRaisesRegex(ValueError,"Hash mismatch"):
                 run.load_frames()
             (root/"selected_frames.csv").write_bytes(b"wrong")
