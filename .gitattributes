@@ -3,3 +3,4 @@
 *.bat text eol=crlf
 
 docs/rapid_protocol.md text eol=lf
+docs/rapid_protocol_v1.1.md text eol=lf
