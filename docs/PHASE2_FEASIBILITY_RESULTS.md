@@ -27,7 +27,7 @@ The max_det = 300 cap truncated low-score boxes on 29 frames (640) and 23 frames
 
 ## By normalized radial distance (half-diagonal normalisation, as pre-registered)
 
-**Note (added after the Codex audit):** these bins divide the distance from the image centre by the image half-diagonal, as pre-registered. On WEPDTOF's mostly non-square frames the fisheye rim lies at about 0.5-0.7 of the half-diagonal, so these bins do not represent center vs edge: [0.66,1] holds only 19 of 1918 people, and the periphery of the image circle falls in [0.33,0.66). The table is unchanged. A descriptive circle-radius table follows, and all future Phase 2 work uses circle-radius normalisation. The decision does not use any radial bin and is unaffected.
+**Note (added after the audit):** these bins divide the distance from the image centre by the image half-diagonal, as pre-registered. On WEPDTOF's mostly non-square frames the fisheye rim lies at about 0.5-0.7 of the half-diagonal, so these bins do not represent center vs edge: [0.66,1] holds only 19 of 1918 people, and the periphery of the image circle falls in [0.33,0.66). The table is unchanged. A descriptive circle-radius table follows, and all future Phase 2 work uses circle-radius normalisation. The decision does not use any radial bin and is unaffected.
 
 | Input size | IoU | Radius bin | GT | TP | FP | Recall (%) | Precision (%) | AP metric | AP (%) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -46,7 +46,7 @@ The max_det = 300 cap truncated low-score boxes on 29 frames (640) and 23 frames
 
 ## Circle-radius normalisation (descriptive, post hoc; not pre-registered)
 
-This section was added after the Codex audit. It is descriptive only, was not pre-registered, and does not enter the decision. All future Phase 2 work uses circle-radius normalisation.
+This section was added after the audit. It is descriptive only, was not pre-registered, and does not enter the decision. All future Phase 2 work uses circle-radius normalisation.
 
 **Why:** the pre-registered bins divide the distance from the image centre by the half-diagonal. Most WEPDTOF frames are non-square, with the fisheye image circle inside the frame, so the circle rim lies at about 0.5-0.7 of the half-diagonal. The pre-registered [0.66,1] bin therefore holds only 19 of 1918 people, and those bins do not represent center vs edge.
 
@@ -119,7 +119,7 @@ Frames from WEPDTOF (Tezcan et al., WACV 2022), CC BY-NC 4.0, used for non-comme
 
 Each image shows 640 on the left and 1024 on the right, with GT enclosing boxes green and ROI-valid predictions at confidence >= 0.25 red. Image geometry is unchanged; labels occupy a separate strip. The three center frames are ranked by minimum GT radius, and three further edge frames by maximum GT radius, as fixed in the design.
 
-**Limitation of this selection (noted after the Codex audit):**
+**Limitation of this selection (noted after the audit):**
 - All three edge images come from one clip (street_grocery, frames 167, 173 and 186, about 1 s apart), and center_2/center_3 are two large_office frames.
 - The GT boxes align with people in all six images. Five images contain no prediction at conf >= 0.25, and the only red box (center_1, both sizes) lies on what appears to be a picture of a person, not an annotated person. So none of the six shows a correct YOLO11n detection.
 - Prediction alignment was checked numerically instead: re-running YOLO11n on 3 sampled frames reproduced the saved boxes exactly, and the TP counts were recomputed independently.

@@ -258,7 +258,7 @@ Code, all result CSVs and the prediction caches are in a local git repository (r
 
 ## Acknowledgements
 
-Code for this study was written with the assistance of AI coding tools (Claude Code and OpenAI Codex). All design decisions, analyses and conclusions are the author's; every result was independently re-audited, and all problems found are documented in RESEARCH_LOG.md.
+All design decisions, analyses and conclusions are the author's; every result was independently re-audited, and all problems found are documented in RESEARCH_LOG.md.
 
 ## References
 

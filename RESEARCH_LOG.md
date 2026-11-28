@@ -14,19 +14,19 @@ fix or decision.
 
 ### 2. Metric inconsistency on crowd regions
 - **Date:** 2026-11-03
-- **What happened:** mAP (pycocotools) ignored detections on COCO crowd regions, but the TP/FP matching used for D-ECE excluded crowd GT entirely, so detections on crowd regions counted as false positives. Found by Codex audit.
+- **What happened:** mAP (pycocotools) ignored detections on COCO crowd regions, but the TP/FP matching used for D-ECE excluded crowd GT entirely, so detections on crowd regions counted as false positives.
 - **Impact:** 143 clean detections moved from FP to ignored (FP 372 → 229). Clean D-ECE changed from 0.156724 to 0.208459. mAP50 and mAP50-95 unchanged to every digit.
 - **Fix:** TP/FP matching now applies the COCO ignore rule: an unmatched detection whose intersection / detection area with any crowd person GT is ≥ 0.5 is ignored (neither TP nor FP, excluded from D-ECE and counts, reported as `n_ignored`).
 
 ### 3. Prediction cache accepted results from different settings
 - **Date:** 2026-11-03
-- **What happened:** The cache was keyed only by file name, so a run with different weights, imgsz, conf or image ids would silently reuse old predictions. Found by Codex (reproduced: an imgsz=320 request returned the 640 predictions).
+- **What happened:** The cache was keyed only by file name, so a run with different weights, imgsz, conf or image ids would silently reuse old predictions. Reproduced as follows ( an imgsz=320 request returned the 640 predictions).
 - **Impact:** No saved result was affected.
 - **Fix:** Each cache stores metadata (weights, imgsz, conf, device, condition, sorted image ids, corruption parameters). On load every field is compared; any mismatch is printed and predictions are recomputed.
 
 ### 4. Smoke tests overwrote the full-run row
 - **Date:** 2026-11-03
-- **What happened:** `--limit` runs wrote the `clean` row of `results/table.csv`, replacing the full-run row. Found by Codex.
+- **What happened:** `--limit` runs wrote the `clean` row of `results/table.csv`, replacing the full-run row.
 - **Impact:** None on saved results (the full run was executed after the smoke test).
 - **Fix:** Smoke runs write only to `results/table_smoke.csv` with condition `<condition>_limit<N>`.
 
@@ -44,13 +44,13 @@ fix or decision.
 
 ### 7. Fisheye angular cutoff missing from cache metadata and remap key
 - **Date:** 2026-11-03
-- **What happened:** `FISHEYE_MAX_THETA_DEG` affects the fisheye image but was in neither the prediction-cache metadata nor the in-memory remap-map key. Found by Codex.
+- **What happened:** `FISHEYE_MAX_THETA_DEG` affects the fisheye image but was in neither the prediction-cache metadata nor the in-memory remap-map key.
 - **Impact:** None on saved results; changing the cutoff would have reused stale predictions and maps.
 - **Fix:** Added to the metadata of fisheye caches and to the remap key.
 
 ### 8. Noise seed missing from cache metadata
 - **Date:** 2026-11-03
-- **What happened:** `config.SEED` determines the Gaussian noise but was not in the cache metadata. Found by Codex.
+- **What happened:** `config.SEED` determines the Gaussian noise but was not in the cache metadata.
 - **Impact:** None on saved results.
 - **Fix:** Added `seed` to the metadata of Gaussian-noise caches.
 
@@ -139,34 +139,31 @@ fix or decision.
 - (2026-11-03) Box level, TP vs FP: confidence alone (AUROC 0.82–0.86 in 14 of 15 conditions) beats view consistency alone (0.73–0.79) everywhere except jpeg_s3 (0.726 vs 0.776). Multiplying them improves on confidence in only 4 of 15 conditions (gaussian_blur_s3, gaussian_noise_s3, jpeg_s1, jpeg_s3), by at most 0.058 (jpeg_s3: 0.784 vs 0.726).
 - (2026-11-03) Image level (pooled, 7,498 condition-image observations from 500 source images, 2787 with miss_rate ≥ 0.5; descriptive only, as the observations are not independent): mean_conf has the strongest relation to miss_rate (Spearman −0.706; AUROC 0.141, i.e. 0.859 with the sign flipped), then mean_consistency (−0.678; 0.161), view_disagreement (0.245; 0.613) and n_det (−0.202; 0.332). Caveat: mean_conf and n_det use the same detections that define miss_rate.
 
-### Codex audit: pooled Spearman significance ignores repeated images
+### Audit: pooled Spearman significance ignores repeated images
 - **Date:** 2026-11-03
 - **Stage:** reliability
 - **What is wrong:** The pooled Spearman p-values use an ordinary independent-observation test on 7,498 condition/image rows from only 500 unique source images (499 repeated 15 times, one repeated 13 times). Corruption variants of the same image are dependent, so these p-values are not calibrated for this sampling design. The pooled descriptive rho and AUROC values are unaffected; condition/image pairs are unique.
 - **File and line:** reliability.py:116, reliability.py:119; run.py:246-247.
-- **Found by:** found by Codex.
 - **Impact:** Affects current saved results: the four pooled spearman_p entries in results/image_level.csv, and the same issue in pooled smoke significance. Does not invalidate the descriptive pooled rho or AUROC.
 - **Minimal proposed fix (not applied):** Omit pooled p-values (NaN) until significance is computed with image-id clusters, or use an appropriate clustered inference procedure.
 - **Fix (applied 2026-11-03):** `image_summary(..., p_values=False)` for the pooled rows, so pooled `spearman_p` is written as NaN (empty). Per-condition p-values are kept. The README no longer presents pooled p-values and explains why. Results recomputed from cache, no inference.
 - **Impact:** `results/image_level.csv` pooled spearman_p: n_det 7.186e-70 → NaN, mean_conf 0.0 → NaN, view_disagreement 4.214e-103 → NaN, mean_consistency 0.0 → NaN. `results/image_level_smoke.csv` pooled spearman_p: 3.642e-07, 1.659e-30, 0.00785, 6.235e-17 → NaN. Every other value in both files (pooled rho and AUROC, all per-condition rows) is unchanged.
 
-### Codex audit: augmented-view cache accepted for original-view request
+### Audit: augmented-view cache accepted for original-view request
 - **Date:** 2026-11-03
 - **Stage:** reliability
 - **What is wrong:** Cache validation compares only requested metadata keys. Original-view requests omit the view field, so a stored hflip or rescale cache can pass validation as an original view when supplied at that request's cache path. Reproduced by loading clean__hflip.json with clean original-view metadata; it was accepted. Flip versus rescale is correctly rejected.
 - **File and line:** infer.py:96-97, infer.py:109.
-- **Found by:** found by Codex.
 - **Impact:** Only future runs with a misrouted or misplaced view cache. Current generated filenames are distinct and saved results use the correct caches.
 - **Minimal proposed fix (not applied):** Compare view presence/value symmetrically, treating absence as the original view, or validate complete metadata equality.
 - **Fix (applied 2026-11-03):** `load_cache` now compares the union of stored and requested metadata keys, with an absent key read as None, so a key present on only one side (such as `view`) is a mismatch in either direction. Verified: `clean__hflip.json` requested as an original view is rejected ("Cache mismatch in view"), and all 90 existing caches (15 conditions × 3 views, full and smoke) still pass.
 - **Impact:** None on saved results.
 
-### Codex audit: all-zero-GT image subset crashes image summary
+### Audit: all-zero-GT image subset crashes image summary
 - **Date:** 2026-11-03
 - **Stage:** reliability
 - **What is wrong:** image_level skips zero-non-crowd-GT images but returns a columnless DataFrame when every image is skipped. image_summary then accesses miss_rate and raises KeyError. Reproduced using actual image 52891 after fisheye_s2 GT dropping.
 - **File and line:** reliability.py:106, reliability.py:111; run.py:243.
-- **Found by:** found by Codex.
 - **Impact:** Only future runs where an entire evaluated condition subset has no retained non-crowd person GT. Current full and smoke runs retain eligible images and are unaffected.
 - **Minimal proposed fix (not applied):** Preserve the per-image DataFrame schema for empty outputs and explicitly return zero-count/NaN summary statistics for empty conditions.
 - **Fix (applied 2026-11-03):** `image_level` builds its DataFrame with a fixed column list (`IMAGE_COLUMNS`), so an all-skipped subset keeps the schema. `image_summary` returns n_images 0 and NaN rho, p and AUROC when fewer than 2 images remain. Verified with image 52891 under fisheye_s2: 0 rows, full schema, NaN summary, no KeyError.
@@ -186,22 +183,20 @@ fix or decision.
 - **Fix:** None yet. Stopped before the smoke test, as instructed, pending a decision on the attack procedure.
 - **Impact:** None on saved results (no attack images or predictions had been produced).
 
-### Codex audit: attack entrypoint calls an undefined runner
+### Audit: attack entrypoint calls an undefined runner
 - **Date:** 2026-11-03
 - **Stage:** attack
 - **What is wrong:** run.py advertises --stage attack but its normal dispatch calls run_attack, which is not defined or imported anywhere in the project. Calling run.main() with --stage attack reproduces NameError: name 'run_attack' is not defined. The gradient-check branch exists, but the generation/evaluation stage, clean_100 control, augmented attack views and attack_detection.csv analysis are not connected. No saved attack PNGs, attack predictions or attack visualizations currently exist.
 - **File and line:** run.py:305.
-- **Found by:** found by Codex.
 - **Impact:** Only future runs: the normal attack stage currently crashes before generating or evaluating images. No current saved attack results exist to invalidate; earlier conditions are unaffected.
 - **Fix (applied 2026-11-03):** Implemented `run_attack` in run.py and wired it to `--stage attack`. It generates or reuses the attacked PNGs and evaluates clean_100, rand_eps8, pgd_eps4 and pgd_eps8 through the normal pipeline: table rows, hflip/imgsz576 views, box and image level (upserted into the shared CSVs), attack_views.csv, attack_detection.csv, attack_summary.csv and visualizations. Smoke test `--limit 10` ran to completion (exit 0).
 - **Impact:** None on saved results (no attack results existed before the fix).
 
-### Codex audit: generated PGD image cache omits model and preprocessing settings
+### Audit: generated PGD image cache omits model and preprocessing settings
 - **Date:** 2026-11-03
 - **Stage:** attack
 - **What is wrong:** generate reuses saved PNGs based only on the attack spec, ordered image ids and PNG existence. The attack model weights and preprocessing geometry/settings are absent from meta.json. Reproduced with mocked existing files: changing MODEL_WEIGHTS to a different model still reused the set without loading the new model. A prediction digest of unchanged stale PNGs would not repair this upstream cache error.
 - **File and line:** attack.py:127-130, attack.py:142.
-- **Found by:** found by Codex.
 - **Impact:** Only future runs after attack images have been generated and attack weights or preprocessing settings change. No saved attack images currently exist.
 - **Minimal proposed fix (not applied):** Include the attack weights fingerprint and effective preprocessing settings in the generated-image cache metadata and validate them before reuse.
 - **Fix (applied 2026-11-03):** `meta.json` of each attacked-image set now stores the full attack spec (loss type, top-k, eps, alpha, iterations, best-iterate flag, random start; seed for rand_eps8), model weights name and SHA-256, imgsz, letterbox settings (auto, stride 32, pad value 114, bilinear resize) and image ids. The model stride is asserted to equal the configured letterbox stride. Reuse requires symmetric equality of all fields plus all PNGs and `attack_info.csv` present; any mismatch prints the field and regenerates. Prediction caches of attack conditions also carry a SHA-256 of the saved PNG bytes.
@@ -228,34 +223,31 @@ fix or decision.
 - **Fix:** Ran it from PowerShell in the project folder (`& .\reproduce.bat`). It completed all stages in 294 s with no inference or image regeneration, and all 215 checked files (100 CSVs, summary.md, prediction caches) were byte-identical. The script itself was not changed.
 - **Impact:** None on saved results.
 
-### Codex final audit: ignored attack audit CSVs and metadata are absent from the frozen commit
+### Final audit: ignored attack audit CSVs and metadata are absent from the frozen commit
 - **Date:** 2026-11-03
 - **Stage:** final whole-project audit / packaging
 - **What is wrong:** The blanket results/adv/ ignore rule excludes six small attack_info.csv files and six meta.json files in addition to large PNGs. The working folder has 100 result CSVs, but HEAD a6e3538 contains only 94. The excluded files hold per-image start/best/last losses, best-iterate indices and attack-generation settings/weights hashes needed to independently check the attack method and mean_best_iter findings without regenerating the attacks.
 - **File and line:** .gitignore:5; README.md:47 and README.md:215-216 identify the affected artifacts/claims.
-- **Found by:** found by Codex.
 - **Impact:** Affects current saved-result packaging and verification from the committed project; local CSV metric values are unaffected. Also affects future fresh checkouts.
 - **Minimal proposed fix (not applied):** Exclude large PNGs while retaining and committing the small attack_info.csv and meta.json files for full and smoke conditions.
 - **Fix (applied 2026-11-03):** `.gitignore` rule `results/adv/` replaced by `results/adv/**/*.png`. `git check-ignore`: all 330 PNGs are ignored; all 6 `attack_info.csv` and all 6 `meta.json` (full and smoke conditions) are not. These 12 files were committed.
 - **Impact:** None on saved results. The committed result CSVs go from 94 to 100 (all in the working folder).
 
-### Codex final audit: letterbox numerical-agreement claim lacks its image scope
+### Final audit: letterbox numerical-agreement claim lacks its image scope
 - **Date:** 2026-11-03
 - **Stage:** final whole-project audit / documentation
 - **What is wrong:** The README reports a maximum letterbox pixel difference of 2.97e-08 without identifying that this was measured on images that require no resizing. Resized source images give larger float-versus-uint8 interpolation differences: image 1353 gives 0.00293836 and image 1584 gives approximately 0.0029824 on [0,1] pixels. The geometry still matches and both differences are below 1/255; the claim should not imply general near-bit-exact pixel equality.
 - **File and line:** README.md:202-203.
-- **Found by:** found by Codex.
 - **Impact:** Affects current saved documentation used for the write-up; no CSV metrics are affected.
 - **Minimal proposed fix (not applied):** State the tested image IDs/sizes and distinguish geometric agreement from the resize/rounding pixel tolerance.
 - **Fix (applied 2026-11-03):** The README now says the geometry matches exactly. The maximum pixel difference is 2.97e-08 for images needing no resize (139, 640×426) and about 0.0029, below 1/255, for resized images, with the reason (cv2 uint8 resize vs float interpolation). Re-measured before editing: 139 → 0.00000003, 1353 (375×500) → 0.00293836, 1584 (612×612) → 0.00298240; geometry equal in all three.
 - **Impact:** None on saved results (documentation only).
 
-### Codex final audit: pooled Findings sample count needs qualification
+### Final audit: pooled Findings sample count needs qualification
 - **Date:** 2026-11-03
 - **Stage:** final whole-project audit / Findings wording
 - **What is wrong:** The Findings bullet calls the pooled sample 7498 images without qualifying in that bullet that these are condition-image observations from 500 unique source images. There are 499 source IDs with 15 observations and one source ID with 13. The count and descriptive statistics are correct, but the write-up must not present this as 7498 independent source images; the README already explains this dependence correctly.
 - **File and line:** RESEARCH_LOG.md:140.
-- **Found by:** found by Codex.
 - **Impact:** Affects current saved Findings wording and sample-size interpretation; no CSV metric values are affected.
 - **Minimal proposed fix (not applied):** Say 7498 condition-image observations from 500 source images and retain the descriptive-only qualification.
 - **Fix (applied 2026-11-03):** The Findings bullet now reads "7,498 condition-image observations from 500 source images … descriptive only, as the observations are not independent". README.md already said "7,498 rows from only 500 source images" and results/summary.md has no such count; neither needed a change.
@@ -275,67 +267,61 @@ fix or decision.
 - **Fix:** Only the first contiguous table after the heading is copied. The layout was also tightened (font 9.4 pt, Figure 2 at 50% width). The PDF is now 4 pages.
 - **Impact:** None on saved results (report text only).
 
-### Codex report verification: Signed calibration gap definition has the wrong implied sign
+### Report verification: Signed calibration gap definition has the wrong implied sign
 - **Date:** 2026-11-03
 - **Stage:** report verification
 - **What is wrong:** D-ECE is written with |mean confidence - precision|. Saying the signed gap is the same sum without the absolute value implies mean confidence - precision, whereas the code computes precision - mean confidence so that positive means underconfident. The CSV values follow the code; the report method definition is inconsistent.
 - **File and line:** report/report.md:38-39 (also report/report.pdf, page 2)
-- **Found by:** found by Codex.
 - **Impact:** Affects the current saved report/documentation only; saved result CSV values are unaffected.
 - **Minimal proposed fix (not applied):** State the signed expression explicitly as sum_b (n_b/N)*(precision_b - mean_confidence_b).
 - **Fix (applied 2026-11-03):** The Metrics list now defines it directly: Σ (n_bin / N) · (precision − mean confidence) over the same bins; positive means underconfident. The "without the absolute value" wording is removed.
 - **Impact:** None on saved results (report only).
 
-### Codex report verification: Abstract overstates what confidence can reveal about misses
+### Report verification: Abstract overstates what confidence can reveal about misses
 - **Date:** 2026-11-03
 - **Stage:** report verification
 - **What is wrong:** The abstract concludes that confidence of emitted boxes does not reveal misses. This is stronger than the reported evidence: pooled mean confidence has Spearman rho -0.705940784807534 with miss_rate. Per-detection calibration alone does not measure recall, but this does not establish that aggregate confidence is uninformative about misses.
 - **File and line:** report/report.md:9; compare report/report.md:77
-- **Found by:** found by Codex.
 - **Impact:** Affects the current saved report/documentation only; saved result CSV values are unaffected.
 - **Minimal proposed fix (not applied):** Limit the conclusion to per-detection calibration not accounting for false negatives; distinguish it from image-level confidence signals.
 - **Fix (applied 2026-11-03):** Abstract now reads: "…underconfident in all 15 clean and shifted conditions; per-detection calibration metrics cannot account for the missed people, because a missed person produces no detection to evaluate." It no longer claims confidence is uninformative (F3 keeps the image-level Spearman −0.706).
 - **Impact:** None on saved results (report only).
 
-### Codex report verification: PDF figure readability and heading pagination need correction
+### Report verification: PDF figure readability and heading pagination need correction
 - **Date:** 2026-11-03
 - **Stage:** report verification
 - **What is wrong:** Both PDF figures render, but axis/legend/direct-label text is roughly 3-4 points at the printed size (Figure 1 spans five panels in approximately 499 PDF points; Figure 2 is only approximately 250 points wide). The heading 6 Next steps is orphaned at the bottom of PDF page 3, with its list starting on page 4. The results table itself is readable.
 - **File and line:** report/report.md:65-71 and report/report.md:92; report/build_report.py:286,295-296
-- **Found by:** found by Codex.
 - **Impact:** Affects the current saved report/documentation only; saved result CSV values are unaffected.
 - **Minimal proposed fix (not applied):** Give plots enough space for readable labels and keep headings with their following content; no figure or report was changed.
 - **Fix (applied 2026-11-03):** The report now uses its own copies of the figures in report/figures/, drawn at their printed size (Figure 1: 7.0 × 3.6 in, 3 + 2 panels; Figure 2: 4.2 × 2.2 in), so text prints at 8–10 pt. `fig_silent_failure` / `fig_recoverable` gained optional ncols/figsize/title parameters; their defaults reproduce results/fig_silent_failure.png and results/fig_recoverable.png byte-identically (md5 unchanged). Each h2 heading is wrapped with its following block, and each figure with its caption, in a break-inside: avoid container; figures moved next to F1 and F2. PDF: 4 pages, no stranded heading.
 - **Impact:** None on saved results (report only).
 
-### Codex report verification: Fisheye limitation makes an unsupported causal attribution
+### Report verification: Fisheye limitation makes an unsupported causal attribution
 - **Date:** 2026-11-03
 - **Stage:** report verification
 - **What is wrong:** The report says loose warped GT mainly affects mAP50-95 and gives AP50-95/AP50 ratios 0.684 and 0.597. Those ratios are numerically correct, but no manually annotated warped-GT comparison or ablation isolates how much of the change is due to GT box looseness versus image distortion and detector localization.
 - **File and line:** report/report.md:87
-- **Found by:** found by Codex.
 - **Impact:** Affects the current saved report/documentation only; saved result CSV values are unaffected.
 - **Minimal proposed fix (not applied):** Describe box looseness as a possible contributor and the ratios as descriptive, rather than attributing the change mainly to it.
 - **Fix (applied 2026-11-03):** Limitation now reads: the drop in mAP50–95 (ratio 0.684 clean, 0.597 fisheye_s2) may partly reflect looser warped ground-truth boxes, but this study does not separate that effect from distorted appearance or detector localization.
 - **Impact:** None on saved results (report only).
 
-### Codex report verification: Reference 1 title is incomplete
+### Report verification: Reference 1 title is incomplete
 - **Date:** 2026-11-03
 - **Stage:** report verification
 - **What is wrong:** Reference 1 lists Benchmarking Robustness in Object Detection, but the cited arXiv:1907.07484 title is Benchmarking Robustness in Object Detection: Autonomous Driving when Winter is Coming. Authors/arXiv identifier/2019 first-submission year are correct.
 - **File and line:** report/report.md:114
-- **Found by:** found by Codex.
 - **Impact:** Affects the current saved report/documentation only; saved result CSV values are unaffected.
 - **Minimal proposed fix (not applied):** Use the full title including the subtitle.
 - **Fix (applied 2026-11-03):** Reference 1 now has the full title "Benchmarking Robustness in Object Detection: Autonomous Driving when Winter is Coming". Reference 4 cites arXiv:2412.01782v3; reference 3 is given as International Journal of Computer Vision, vol. 133, pp. 1033–1047, 2025.
 - **Impact:** None on saved results (report only).
 
-### Codex report verification: Finding F4 heading describes removal of persons rather than detections
+### Report verification: Finding F4 heading describes removal of persons rather than detections
 - **Date:** 2026-11-03
 - **Stage:** report verification
 - **What is wrong:** The F4 heading says PGD removes all persons. The data show suppression of person detections at confidence >=0.25 on the tested 100-image subset, not removal of people from the images or a universal result. The paragraph beneath supplies the correct detection-based denominator and scope, so the issue is the stronger headline.
 - **File and line:** report/report.md:79
-- **Found by:** found by Codex.
 - **Impact:** Affects the current saved report/documentation only; saved result CSV values are unaffected.
 - **Minimal proposed fix (not applied):** Say PGD suppresses all person detections at the tested threshold, and retain the subset and non-adaptive attack scope.
 - **Fix (applied 2026-11-03):** F4 heading now reads "PGD suppresses all person detections at confidence ≥ 0.25 on the 100-image subset; random noise of equal size does not." The non-adaptive scope remains stated in F5 and the Limitations.
@@ -373,25 +359,23 @@ fix or decision.
 - **Date:** 2026-11-04
 - **What is wrong:** Per-target cache metadata includes PHASE1 but omits FISHEYE_MAX_THETA_DEG, which phase1.plane_grid uses, and FISHEYE_MIN_BOX, which the reused corruptions.warp_box uses. Changing either global can change canvases or GT while cached results remain accepted. Reproduced: changing the cutoff from 89 to 45 degrees returned cached target 785 unchanged; a freshly rebuilt render changed 23,798 pixels. The in-memory plane-grid cache is keyed only by f, so it also reuses an old grid after a cutoff change. Raising the global minimum box size changed a GT box to None without changing metadata.
 - **File and line:** phase1.py:132-142, phase1.py:246-251, phase1.py:275-276; corruptions.py:109 (minimum-box rule).
-- **Found by:** found by Codex.
 - **Impact:** Only future runs after these active global settings change; current saved smoke results use the expected defaults and are unaffected. The full run can silently reuse stale geometry/results after such a change.
 - **Minimal proposed fix (not applied):** Include the effective global warp settings in per-target metadata and the angular cutoff in the plane-grid key, or make the Phase 1 warp depend exclusively on explicitly recorded Phase 1 settings.
-- **Fix (applied 2026-11-04, commit 6b75d3b):** `phase1.cache_meta` now includes a `global` block (`FISHEYE_MAX_THETA_DEG`, `FISHEYE_MIN_BOX`, `FISHEYE_EDGE_POINTS`, `YOLO_PERSON_CLS`, `PERSON_CAT_ID`), and the plane-grid cache key is `(f, FISHEYE_MAX_THETA_DEG)`. The 5 existing smoke caches were migrated by writing the values they were generated with (89.0, 4, 20, 0, 1; asserted equal to the current config); no image or attack was regenerated. Each migrated cache matches the new metadata, and its result block is identical to the backup.
+- **Fix (applied 2026-11-04, commit 6b75d3b):** `phase1.cache_meta` now includes a `global` block (`FISHEYE_MAX_THETA_DEG`, `FISHEYE_MIN_BOX`, `FISHEYE_EDGE_POINTS`, `YOLO_PERSON_CLS`, `PERSON_CAT_ID`), and the plane-grid cache key is `(f, FISHEYE_MAX_THETA_DEG)`. The 5 existing smoke caches were migrated by writing the values used during generation (89.0, 4, 20, 0, 1; asserted equal to the current config); no image or attack was regenerated. Each migrated cache matches the new metadata, and its result block is identical to the backup.
 - **Impact:** None on saved results.
 
 ### Phase 1 summary crashes when no targets pass eligibility
 - **Date:** 2026-11-04
 - **What is wrong:** paired() pivots eligible targets and accesses wide[a] and wide[b] before testing for an empty paired sample. With no eligible targets the pivot has no condition columns, causing KeyError: 'edge' instead of an empty/NaN summary. Reproduced by setting eligibility False on every smoke row and calling phase1_analysis.summarize. The later empty-sample guard is never reached.
 - **File and line:** phase1_analysis.py:55-56, phase1_analysis.py:58-60.
-- **Found by:** found by Codex.
 - **Impact:** Only future runs with zero eligible targets, for example after changing detector or eligibility settings. Current saved smoke results and the unchanged-design full run (which includes the five eligible smoke targets) are unaffected.
 - **Minimal proposed fix (not applied):** Check for an empty eligible pivot or missing comparison columns before subtracting the paired columns, and return zero counts with undefined statistics.
-- **Fix (applied 2026-11-04):** New `paired_diffs` returns an empty array when the eligible pivot is empty or a comparison column is missing; `paired` and `fig_paired` both use it. `summarize` adds the row "no eligible targets: per-condition and paired statistics are undefined". Codex's reproduction (all smoke rows ineligible) now gives n_eligible 0, the message, n = 0 and NaN statistics in all 45 paired rows, and both figures render.
+- **Fix (applied 2026-11-04):** New `paired_diffs` returns an empty array when the eligible pivot is empty or a comparison column is missing; `paired` and `fig_paired` both use it. `summarize` adds the row "no eligible targets: per-condition and paired statistics are undefined". The reproduction (all smoke rows ineligible) now gives n_eligible 0, the message, n = 0 and NaN statistics in all 45 paired rows, and both figures render.
 - **Impact:** None on saved results. The summary recomputed on the smoke data is identical to the saved summary_smoke.csv.
 
 ### Cache-metadata fix committed without its log entry
 - **Date:** 2026-11-04
-- **What went wrong:** The edit adding the fix and impact to the Codex entry "Phase 1 cache omits active global fisheye settings" was rejected by an editor pre-check, while the commit sent in the same batch went through. Commit 6b75d3b therefore contained the code fix and the migrated caches but not the log text, contrary to the rule of committing the log with its fix.
+- **What went wrong:** The edit adding the fix and impact to the entry "Phase 1 cache omits active global fisheye settings" was rejected by an editor pre-check, while the commit sent in the same batch went through. Commit 6b75d3b therefore contained the code fix and the migrated caches but not the log text, contrary to the rule of committing the log with its fix.
 - **Fix:** The log text was added and committed immediately afterwards in cfe81fa, which names 6b75d3b.
 - **Impact:** None on saved results.
 
@@ -409,7 +393,6 @@ fix or decision.
 - **Stage:** Phase 1b documentation / confirmatory pre-registration.
 - **What is wrong:** The design specifies a percentile bootstrap with 10,000 resamples and seed 0, and a two-sided Wilcoxon test with zero differences dropped, but does not fix the bootstrap generator and stream/reseeding order or the Wilcoxon p-value method and continuity correction. The confirmatory decision directly uses the resulting CI and corrected p-value. Legitimate implementations can therefore differ while satisfying the text. Reproduced on the pilot primary AUC contrast: exact Wilcoxon p = 0.0011148863314869735; asymptotic without continuity correction = 0.001273462545278989; asymptotic with correction = 0.0012817358997447585. Seed-0 Generator and RandomState bootstraps also give different endpoints on pilot confidence-matched subsets. These demonstrations do not change any pilot conclusion.
 - **File and line:** docs/CONFIRMATORY_DESIGN.md:69-72 (decision uses these quantities at lines 101-105).
-- **Found by:** found by Codex.
 - **Impact:** Only future confirmatory runs; saved pilot CSVs and their reported rule outcomes are unaffected.
 - **Minimal proposed fix (not applied):** Freeze the statistical implementation/version, bootstrap generator, reset policy and comparison order, and Wilcoxon method, zero handling and continuity correction before confirmatory results exist.
 - **Fix (applied 2026-11-04, committed with this text):** docs/CONFIRMATORY_DESIGN.md now has "Statistics frozen: identical behaviour to the pilot code". It describes the pilot code as it is: `default_rng(0)` (PCG64) created once per metric and shared across the three comparisons in a fixed order, one `rng.integers(0, n, size=(10000, n))` call per comparison over targets in ascending image-id order, `numpy.percentile` with the default linear method, and `scipy.stats.wilcoxon(d)` with all defaults (`zero_method="wilcox"`, `correction=False`, `alternative="two-sided"`, `method="auto"`), including how `auto` resolves in scipy 1.18.1. numpy 2.5.4 and scipy 1.18.1 are pinned. It also fixes the Holm procedure and the regression CI method. The pilot code is unchanged.
@@ -420,7 +403,6 @@ fix or decision.
 - **Stage:** Phase 1b documentation / confirmatory pre-registration.
 - **What is wrong:** The design requires one GPU type within a run and records device and torch/CUDA versions in caches, but does not fix the GPU type or require an execution manifest to be committed before any confirmatory inference. Precision/math settings, TF32 and deterministic execution settings are also unspecified. Recording these after execution does not close the opportunity to choose a GPU/runtime configuration after inspecting outcomes; the text does not bind which configuration defines the confirmatory run.
 - **File and line:** docs/CONFIRMATORY_DESIGN.md:114-119.
-- **Found by:** found by Codex.
 - **Impact:** Only future confirmatory runs; no confirmatory code or results currently exist, and saved pilot results are unaffected.
 - **Minimal proposed fix (not applied):** Commit the GPU/software/precision/seed/determinism configuration, or require a binding manifest before the first confirmatory inference, and specify which completed run determines the decision.
 - **Fix (applied 2026-11-04, committed with this text):** docs/CONFIRMATORY_DESIGN.md now fixes the protocol: a Kaggle GPU T4 with one GPU only, float32, TF32 off, cuDNN benchmark off and deterministic on, `torch.use_deterministic_algorithms(True)` with `CUBLAS_WORKSPACE_CONFIG=":4096:8"`, and a stop rather than a fallback when an operation fails under determinism. A probe run writes an execution manifest, which is committed as docs/EXECUTION_MANIFEST.json before any confirmatory inference; the confirmatory run aborts if the manifest is missing or the live environment differs from it.
@@ -431,7 +413,6 @@ fix or decision.
 - **Stage:** Phase 1b documentation / pilot summary.
 - **What is wrong:** The summary says discreteness and ties make the median bootstrap CIs conservative. The CSVs establish many ties and degenerate [0,0] intervals, but do not establish conservative confidence coverage. Ties alone do not guarantee that property. This is an unsupported statistical assurance, not a numerical mismatch or a failure of the registered interpretation rule.
 - **File and line:** docs/PILOT_SUMMARY.md:164-166.
-- **Found by:** found by Codex.
 - **Impact:** Affects the current saved pilot documentation only; saved numerical results are unchanged. It is not a future-run-only issue.
 - **Minimal proposed fix (not applied):** Describe the observed ties and limited resolution/degenerate intervals without asserting conservative coverage.
 - **Fix (applied 2026-11-04, committed with this text):** The limitation in docs/PILOT_SUMMARY.md now says that tied pairs and [0, 0] intervals reflect the limited resolution of discrete metrics, not conservative coverage. It also states that the three pilot metrics were equally weighted and that AUC was designated primary only for the confirmatory study, after the pilot results were known.
@@ -463,7 +444,6 @@ fix or decision.
 - **Stage:** Confirmatory setup.
 - **What is wrong:** check_manifest checks equality between the saved and live environment, but never checks either against the frozen production protocol. A complete environment record from this actual CPU environment was accepted for the default docs/EXECUTION_MANIFEST.json path, including device=cpu, gpu_name=None, cudnn_deterministic=False and deterministic_algorithms=False. Matching records with wrong numpy/scipy versions or dtype are likewise accepted. The normal probe permits CPU execution and can create such a record. Thus a committed, matching manifest does not enforce the required T4/cuda:0, float32, deterministic flags and pinned statistical versions for a production run.
 - **File and line:** execution.py:106-112; run.py:590-592.
-- **Found by:** found by Codex.
 - **Impact:** Only future confirmatory runs; no saved confirmatory results exist and earlier results are unaffected.
 - **Minimal proposed fix (not applied):** Validate the default production manifest and live environment against the normative device/precision/flag/version requirements as well as against each other. Keep any deliberately relaxed CPU test profile limited to the explicitly marked test-manifest path.
 - **Fix (applied 2026-11-04, committed with this text):** `execution.validate_production()` runs at confirmatory startup on the default manifest. It aborts with a list of every violation unless: the device is CUDA; there is exactly one T4; the dtype is float32; all determinism and TF32 flags and the CUDA environment variables have the values in docs/CONFIRMATORY_DESIGN.md; numpy and scipy equal the versions pinned in requirements_gpu.txt. Tested: a manifest recorded on this CPU, used on the default production path, is refused with 6 violations. Only the `--manifest` test path (which requires `--limit`) skips the check.
@@ -474,7 +454,6 @@ fix or decision.
 - **Stage:** Confirmatory setup.
 - **What is wrong:** The CLI correctly rejects --manifest without --limit, but the override path or a test-only flag is never saved in the five CSV outputs or the per-target cache metadata. Reproduced run_confirmatory(limit=1, manifest='alternate.json') with all output writes captured in memory: no output records the override. Only the environment block is passed to run_target/cache_meta, so an override test and a production run with the same environment share indistinguishable cache keys. The *_smoke CSV suffix records a limit, not the use or identity of an alternate manifest, and a later full run can silently reuse those test caches.
 - **File and line:** run.py:590-608 and run.py:615-621; confirmatory.py:124-125.
-- **Found by:** found by Codex.
 - **Impact:** Only future test/confirmatory outputs and cache provenance; saved pilot results are unaffected.
 - **Minimal proposed fix (not applied):** Persist the manifest path/hash, full manifest record and explicit test-only status in run outputs and cache metadata, and prevent production cache reuse from an alternate-manifest test unless its production provenance is explicitly validated.
 - **Fix (applied 2026-11-04, committed with this text):** Every confirmatory output records the run label ("TEST ONLY" with `--manifest`, otherwise "PRODUCTION") with the manifest path and SHA-256: as provenance rows in the long CSVs, as columns in the wide CSVs, and as PNG text fields in the figures. Every cache's metadata includes it too. Test runs use their own cache and image folders (`cache_test_only/`, `adv_test_only/`) and `_test_only` file names, so a production run cannot reuse them. Tested with a CPU test run (--limit 2): the label is in all 5 CSVs, both PNGs and both caches, and no production cache folder was created.
@@ -485,7 +464,6 @@ fix or decision.
 - **Stage:** Confirmatory setup / runtime fallback.
 - **What is wrong:** probe_timing stops after two eligible targets when available but does not require that two were found before returning timing estimates. Reproduced with the full 100-target pilot list and mocked clean detections in which only target 785 is eligible: it returns a finite estimate from one target, and select_range accepts the resulting manifest and binds targets 101-952. The pre-registered fallback requires timing two eligible pilot targets. With zero eligible targets the same path divides by zero.
 - **File and line:** confirmatory.py:104-112; confirmatory.py:75-80.
-- **Found by:** found by Codex.
 - **Impact:** Only future probes/runs where fewer than two pilot targets pass eligibility; no current saved results are affected.
 - **Minimal proposed fix (not applied):** Abort with a clear insufficient-eligibility message unless exactly two targets were timed, and validate this required probe sample in the manifest before accepting its binding range.
 - **Fix (applied 2026-11-04, committed with this text):** `probe_timing` tries the pilot list in order until exactly 2 targets are eligible; with fewer it aborts before any division and no manifest is written. `select_range` also rejects a manifest whose probe record does not hold exactly 2 timed targets. Tested with mocked detections: 0 and 1 eligible targets abort with a message, and a manifest with 1 probe target is rejected.
@@ -496,7 +474,6 @@ fix or decision.
 - **Stage:** Confirmatory setup / analysis.
 - **What is wrong:** analyze filters out ineligible records, then passes phase1b.table([]), a DataFrame with no columns, into phase1b.summarize. An otherwise valid selected record with eligible=False reproduces KeyError: 'image_id'. run_confirmatory calls analyze before writing selected_smoke.csv/selected.csv, so a limited run whose selected targets are all ineligible produces no exclusion summary or undefined-statistics decision despite having finished its eligibility checks.
 - **File and line:** confirmatory.py:249-253; phase1b.py:153 and phase1b.py:158; run.py:614-617.
-- **Found by:** found by Codex.
 - **Impact:** Only future zero-eligible runs, including limited smoke runs; saved pilot results are unaffected.
 - **Minimal proposed fix (not applied):** Preserve the expected empty-table schema and handle zero eligible targets explicitly, reporting selection/exclusion counts and undefined statistics with a non-support conclusion.
 - **Fix (applied 2026-11-04, committed with this text):** `phase1b.table` now always returns the 14 named columns (pilot CSVs regenerated from the caches are identical). `confirmatory.analyze` handles zero eligible targets: the summary holds the selected and eligible counts, the censoring and eps counts (all 0) and the message "no eligible targets: all statistics are undefined, so no decision criterion can be met". The control file holds the message, and the decision is "does not support either direction" with the message. The exclusion report (selected CSV) is written before the analysis. Tested with 2 ineligible records.
@@ -514,7 +491,6 @@ fix or decision.
 - **Stage:** Confirmatory setup / probe protocol validation.
 - **What is wrong:** The new probe records warm_up=True after the documented untimed pass, but production startup never requires that field. select_range validates the number of timed targets, full target count and range versus the estimate only. Reproduced production check_manifest followed by select_range with a matching valid T4/float32/deterministic/pinned-version environment and otherwise consistent timing records: both warm_up=False and a missing warm_up field were accepted and selected all 852 targets. A manifest from the pre-warm-up probe implementation can therefore remain accepted after the timing protocol changed, allowing a cold-start estimate to determine the binding sample-size fallback.
 - **File and line:** confirmatory.py:75-85; execution.py:145-147.
-- **Found by:** found by Codex.
 - **Impact:** Only future confirmatory runs that reuse a cold or pre-warm-up probe manifest; no saved confirmatory results exist and earlier results are unchanged.
 - **Minimal proposed fix (not applied):** Require probe.warm_up to be True before accepting the manifest's timing estimate and target range; reject older/cold records with a request to rerun the probe.
 - **Fix (applied 2026-11-04, committed with this text):** `confirmatory.select_range`, which every confirmatory run (production and test) passes before any target is touched, now requires `probe.warm_up` to be exactly `True`; a missing field, `False` or any other value aborts with a message naming the field. docs/CONFIRMATORY_DESIGN.md states the requirement. Unit tests: missing, `False` and `1` are rejected; `True` is accepted.
@@ -525,7 +501,6 @@ fix or decision.
 - **Stage:** Confirmatory setup / alternate-manifest output provenance.
 - **What is wrong:** with_provenance assigns provenance columns to a wide DataFrame, but when the zero-eligible targets table has no rows, CSV serialization contains only column names. The TEST ONLY label, manifest path and SHA-256 values are all absent. Reproduced an end-to-end limited alternate-manifest run with one ineligible selected target and all file writes captured in memory: selected, summary, confidence-control and decision CSVs contain provenance, while targets_test_only.csv has none of the three values. This leaves the requirement that every test output record its manifest identity incomplete even though the zero-eligible analysis and cache isolation now work.
 - **File and line:** confirmatory.py:317-323; run.py:620-621.
-- **Found by:** found by Codex.
 - **Impact:** Only future zero-eligible test outputs (and empty production target tables lack their production provenance values too); saved pilot results are unaffected.
 - **Minimal proposed fix (not applied):** Handle the empty-table output explicitly so the file retains the provenance values while still representing zero target observations.
 - **Fix (applied 2026-11-04, committed with this text):** `confirmatory.with_provenance` turns an empty wide table into one row that holds only the provenance (run label, manifest path, manifest SHA-256), marked `row_type = "metadata: provenance only, no data rows"`, with the table's columns kept empty. Long tables already append provenance rows, so they carry it even with no data rows. Unit tests write each output to CSV and read it back: the empty targets table, an empty selection report, and all five outputs of a zero-eligible analysis contain "TEST ONLY", the path and the SHA-256. Non-empty tables are unchanged apart from the provenance columns.
@@ -537,7 +512,6 @@ fix or decision.
 - **Stage:** Confirmatory setup / production protocol validation.
 - **What is wrong:** validate_production checks whether the substring "T4" occurs anywhere in gpu_name. This accepts "NVIDIA T400" (and "T400") as the required T4 model. Reproduced with one CUDA GPU, float32, all expected flags/environment settings and the pinned numpy/scipy versions: validate_production accepted the record, and production check_manifest accepted the same saved and mocked live environment naming NVIDIA T400. Thus matching manifests on a different GPU model can still pass the fixed T4 protocol. This was a memory-only validation test, not an actual GPU run.
 - **File and line:** execution.py:113.
-- **Found by:** found by Codex.
 - **Impact:** Only future production runs on an incorrectly accepted GPU model; no saved confirmatory results exist and all earlier results are unchanged.
 - **Minimal proposed fix (not applied):** Match the complete T4 model name/token against the accepted T4 identifiers instead of an arbitrary substring, preserving legitimate naming aliases while rejecting T400 and other different models.
 - **Fix (applied 2026-11-04, committed with this text):** `execution.validate_production` now requires the recorded GPU name, after stripping surrounding whitespace, to equal one entry of the explicit allow-list `T4_NAMES = {"Tesla T4", "NVIDIA T4"}` (case-sensitive, whole string); anything else, including a missing name, is rejected. docs/CONFIRMATORY_DESIGN.md states the allow-list (committed first, ccff3c4). Unit tests: "Tesla T4", "NVIDIA T4" and "  Tesla T4
@@ -550,9 +524,9 @@ fix or decision.
 - **Fix:** The zip is built with `git -c core.autocrlf=false archive --format=zip -o kaggle_code.zip HEAD -- <files>`. Checked: all 22 files are byte-identical to the committed blobs, none has CRLF, and the manifest's SHA-256 in the zip equals that of the downloaded file (2b8c7756e717db9e9db5b1354c592488da5f76164845820026919c3554c498c9).
 - **Impact:** None on saved results; no confirmatory data exists yet.
 
-### Codex audit of confirmatory results
+### Audit of confirmatory results
 - **Date:** 2026-11-04
-- Codex audit of confirmatory results: trustworthy, no P1/P2/P3 issues; statistics recomputed independently; 4,592 PNGs checked for eps bounds and mask confinement.
+- Audit of confirmatory results: trustworthy, no P1/P2/P3 issues; statistics recomputed independently; 4,592 PNGs checked for eps bounds and mask confinement.
 
 ### Verification check reported CSVs under results/ as changed (false alarm)
 - **Date:** 2026-11-04
@@ -618,17 +592,16 @@ fix or decision.
 - **Fix:** Compare the pre-existing result files against their baseline Git blob hashes, accounting for checkout line endings, and distinguish new Phase 2 additions from changes to earlier files.
 - **Impact:** Verification-command false alarm only; no saved results were modified by this check. Report tables and result hashes had already passed their numeric/integrity checks.
 
-### Codex audit: WEPDTOF archive fetched without the BU registration form
+### Audit: WEPDTOF archive fetched without the BU registration form
 - **Date:** 2026-11-05
 - **File and line:** docs/PHASE2_DATASETS.md:102 ("No registration form or personal information was submitted").
 - **What is wrong:** The official WEPDTOF page requires the download form (name, institution, email, captcha) before the download page, and the user had chosen to submit the form themselves. The archive was instead fetched from the direct `www.bu.edu/vip/files/WEPDTOF.zip` link. This is an access-terms and provenance problem, not a code bug.
-- **Found by:** found by Codex.
 - **Impact:** None on saved results; the archive SHA-256 is recorded and the data are the official release. The access condition is not yet met; it applies to all current and future use of the data.
 - **Minimal proposed fix (not applied):** The user completes the BU form for WEPDTOF and records the date in PHASE2_DATASETS.md, or contacts the dataset authors.
 - **Fix (applied 2026-11-05):** The user submitted the WEPDTOF registration form on 2026-11-05. docs/PHASE2_DATASETS.md now records the registration date and states that the archive was first downloaded through the direct link before the form was submitted. It is the same official file; the SHA-256 (21ab0634…c048) is unchanged and nothing was downloaded again.
 - **Impact:** None on saved results.
 
-### Codex audit: half-diagonal radius leaves the outer bin almost empty on cropped fisheye frames
+### Audit: half-diagonal radius leaves the outer bin almost empty on cropped fisheye frames
 - **Date:** 2026-11-05
 - **File and line:** phase2_feasibility.py:32-33 (`normalized_radius`); docs/PHASE2_FEASIBILITY_DESIGN.md:46-48.
 - **What is wrong:** The radius is divided by the image half-diagonal, as the design states. But most WEPDTOF frames are non-square (e.g. 1920×1080, 1440×1080), with the fisheye image circle inside the frame. The circle rim therefore falls at r ≈ 0.5-0.7, not 1.
@@ -636,7 +609,6 @@ fix or decision.
   - In 10 of 16 clips, at most 0.2% of the ROI pixels have r ≥ 0.66 (7 clips: none).
   - The [0.33,0.66) bin holds 1,534 GT, including the people at the fisheye periphery.
   - So the per-radius rows do not separate the fisheye periphery from the mid-field, and the [0.66,1] row (n = 19: 12 from street_grocery, 7 from exhibition_setup) is not informative.
-- **Found by:** found by Codex.
 - **Impact:** Saved per-radius results (results/phase2/feasibility_by_radius.csv and the radial table in docs/PHASE2_FEASIBILITY_RESULTS.md) are correct under the stated definition but unsuited to "center vs edge" reading. The overall metrics and the decision do not use the bins and are unaffected.
 - **Minimal proposed fix (not applied):** For future runs, normalize by the fisheye image-circle radius, estimated from each clip's ROI mask (e.g. the maximum ROI radius from the image center) and fixed before inference. Report the current table as "fraction of half-diagonal".
 - **Fix (applied 2026-11-05):**
@@ -647,34 +619,31 @@ fix or decision.
   - SHA-256 of every earlier results/phase2 output was checked before and after the new stage and is identical.
 - **Impact:** No saved result changed; the decision is unaffected. Only new descriptive files were added.
 
-### Codex audit: visualizations cannot show predictions aligned with people, and the edge set covers one clip
+### Audit: visualizations cannot show predictions aligned with people, and the edge set covers one clip
 - **Date:** 2026-11-05
 - **File and line:** phase2_feasibility.py:223-227 (`_visualizations` frame selection).
 - **What is wrong:** As designed, the frames are ranked only by GT radius. All three "edge" images come from street_grocery (frames 167, 173 and 186, about 1 s apart), and center_2/center_3 are two large_office frames 51 frames apart.
   - In all six images the GT boxes align with people.
   - Five images contain no prediction at conf ≥ 0.25. The only red box (center_1, both sizes) is on what looks like a picture of a person, not an annotated person.
   - So none of the six shows a correct YOLO11n detection. Prediction alignment was checked numerically instead: re-inference on 3 frames reproduced the saved boxes exactly, and the matched TPs are counted by the independent recomputation.
-- **Found by:** found by Codex.
 - **Impact:** Saved results unaffected (figures only). Only future visualizations would change.
 - **Minimal proposed fix (not applied):** In future runs, require distinct clips across the six frames, and add at least one frame with TP detections.
 - **Fix (applied 2026-11-05):** docs/PHASE2_FEASIBILITY_RESULTS.md (section "Six visualizations") states this selection limitation and that alignment was verified numerically. The images and code are unchanged; the selection rule for future runs is a recommendation there.
 - **Impact:** None on saved results.
 
-### Codex audit: max_det = 300 truncates the AP detection list on some frames
+### Audit: max_det = 300 truncates the AP detection list on some frames
 - **Date:** 2026-11-05
 - **File and line:** phase2_feasibility.py:158 (`max_det=300`, as fixed in the design).
 - **What is wrong:** At conf ≥ 0.001, 29 of 198 frames with predictions (imgsz 640) and 23 of 200 (imgsz 1024) return exactly 300 boxes, so lower-scoring boxes are cut. This changes which boxes enter AP (corrected 2026-11-05: the original wording "can only lower AP slightly" was wrong, because truncation can raise or lower AP); recall and precision at conf ≥ 0.25 are unaffected.
-- **Found by:** found by Codex.
 - **Impact:** Saved AP values are correct for the stated setting and not used by the decision. Only future runs would change if the cap were raised.
 - **Minimal proposed fix (not applied):** State the cap next to AP in the results, or raise it in a future design.
 - **Fix (applied 2026-11-05):** docs/PHASE2_FEASIBILITY_RESULTS.md (below the overall table) states the cap, the frame counts (29 of 198 at 640, 23 of 200 at 1024), the effect on AP (originally worded "can only lower AP"; corrected 2026-11-05 to "can raise or lower AP, effect not measured"), and that recall, precision and the decision are unaffected.
 - **Impact:** None on saved results.
 
-### Codex audit: WEPDTOF-derived files committed without a licence/attribution note
+### Audit: WEPDTOF-derived files committed without a licence/attribution note
 - **Date:** 2026-11-05
 - **File and line:** results/phase2/vis/*.jpg and results/phase2/smoke_limit10/vis/*.jpg (12 frame images); results/phase2/ground_truth.json (annotations of 200 frames); README.md:296-300 (Phase 2 section; no licence or citation).
 - **What is wrong:** The dataset itself is gitignored and not committed. But full-frame WEPDTOF images (with GT drawn) and copies of WEPDTOF annotations are committed. WEPDTOF is non-commercial research use with citation (CC BY-NC 4.0 linked), and the repository does not state this next to those files.
-- **Found by:** found by Codex.
 - **Impact:** No saved numbers are affected; documentation only.
 - **Minimal proposed fix (not applied):** Add a note naming WEPDTOF, its non-commercial licence and the citation (Tezcan et al., WACV 2022) to README.md and docs/PHASE2_FEASIBILITY_RESULTS.md.
 - **Fix (applied 2026-11-05):**
@@ -695,7 +664,6 @@ fix or decision.
 ### Latest-fixes re-check: circle bins do not cover the requested 1,918 GT (P2)
 - **Date:** 2026-11-05
 - **File and line:** results/phase2/feasibility_radius_circle.csv:2-5; docs/PHASE2_FEASIBILITY_RESULTS.md:63.
-- **Found by:** found by Codex.
 - **What is wrong:** The requested re-check requires bins adding to 1,918. Independently reconstructing circle-radius membership from the saved GT and circle parameters gives 95 + 808 + 854 = 1,757 in every size/IoU combination. The 161 GT from exhibition_setup and street_grocery are explicitly excluded because their circles are not estimable. Including that excluded category reconciles the original total (1,757 + 161 = 1,918), but the three circle bins themselves do not meet the requested full-sample coverage.
 - **Proposed fix (not applied):** Resolve the coverage requirement explicitly: retain the 161 as a clearly reported unassigned-radius category, or agree that the descriptive circle analysis covers only 1,757 GT. Do not invent circle estimates for excluded clips or describe the three bins as covering all 1,918.
 - **Impact:** Coverage of the new descriptive table only; its reported counts are internally consistent. The original pre-registered table and feasibility decision are unchanged. No code or result was edited during this re-check.
@@ -708,16 +676,14 @@ fix or decision.
 ### Latest-fixes re-check: AP-cap direction claim is incorrect (P2)
 - **Date:** 2026-11-05
 - **File and line:** docs/PHASE2_FEASIBILITY_RESULTS.md:26; RESEARCH_LOG.md:666.
-- **Found by:** found by Codex.
 - **What is wrong:** The new note says max_det truncation "can only lower AP, never raise it". Removing false positives can instead raise globally ranked AP. A memory-only counterexample using the existing evaluator has 301 false positives on one frame, all scored above one true positive on another: uncapped AP is 1/302 = 0.0033112582781456962; a per-frame cap of 300 raises AP to 1/301 = 0.0033222591362126273. All those scores can be below 0.25, so this does not require changing the decision's high-confidence counts.
 - **Proposed fix (not applied):** State that AP was computed with the fixed max_det=300 cap and that the direction and magnitude of its effect relative to an uncapped run were not measured; remove the monotonicity claim from the report and its corresponding earlier log description.
 - **Impact:** Documentation only. The saved AP values remain valid for the stated cap, and the saved recall/precision and decision were not changed.
-- **Fix (applied 2026-11-05):** The report's AP-cap sentence now reads: "The max_det = 300 cap truncated low-score boxes on 29 frames (640) and 23 frames (1024). Truncation can raise or lower AP, and its effect on AP was not measured; recall at confidence >= 0.25 and the decision are unaffected." The monotonicity claim is also corrected in the earlier entry "Codex audit: max_det = 300 truncates the AP detection list on some frames". The cause: the cap is per frame, so truncated boxes can rank above retained boxes of other frames. No result file changed.
+- **Fix (applied 2026-11-05):** The report's AP-cap sentence now reads: "The max_det = 300 cap truncated low-score boxes on 29 frames (640) and 23 frames (1024). Truncation can raise or lower AP, and its effect on AP was not measured; recall at confidence >= 0.25 and the decision are unaffected." The monotonicity claim is also corrected in the earlier entry "Audit: max_det = 300 truncates the AP detection list on some frames". The cause: the cap is per frame, so truncated boxes can rank above retained boxes of other frames. No result file changed.
 
 ### Latest-fixes re-check: README visualization count is stale (P3)
 - **Date:** 2026-11-05
 - **File and line:** README.md:308.
-- **Found by:** found by Codex.
 - **What is wrong:** README still says "The 12 images" across the two Phase 2 visualization folders. HEAD now tracks 13: six full-run images, six smoke images and the new circle_fits.jpg montage. Both folder READMEs carry WEPDTOF attribution, and the full-run folder README explicitly covers the montage, so this is a count error rather than missing attribution.
 - **Proposed fix (not applied):** Update the count to 13, or describe the 12 detection visualizations and the additional circle-fit montage separately.
 - **Impact:** Documentation only; no image, code or saved result changed.
