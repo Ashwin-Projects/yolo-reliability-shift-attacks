@@ -1,0 +1,20 @@
+[
+  {
+    "model": "rapid",
+    "frames": 172,
+    "gt_beyond_circle": 0,
+    "predictions_025_beyond_circle": 0
+  },
+  {
+    "model": "yolo1024",
+    "frames": 172,
+    "gt_beyond_circle": 0,
+    "predictions_025_beyond_circle": 0
+  },
+  {
+    "model": "yolo640",
+    "frames": 172,
+    "gt_beyond_circle": 0,
+    "predictions_025_beyond_circle": 0
+  }
+]

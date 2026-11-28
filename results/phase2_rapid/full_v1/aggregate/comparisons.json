@@ -1,0 +1,6530 @@
+[
+  {
+    "group": "overall",
+    "key": "all",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.5411887382690302,
+    "yolo": 0.18613138686131386,
+    "delta": 0.3550573514077164,
+    "delta_ci": {
+      "low": 0.27378564245534825,
+      "high": 0.44009562876565245,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "overall",
+    "key": "all",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9385171790235082,
+    "yolo": 0.8880597014925373,
+    "delta": 0.05045747753097085,
+    "delta_ci": {
+      "low": -0.06634132317476493,
+      "high": 0.1768893437054456,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "overall",
+    "key": "all",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.7665740642092596,
+    "yolo": 0.4430141038262679,
+    "delta": 0.3235599603829917,
+    "delta_ci": {
+      "low": 0.22218591597402831,
+      "high": 0.4093924832758296,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "overall",
+    "key": "all",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.5411887382690302,
+    "yolo": 0.11261730969760167,
+    "delta": 0.4285714285714286,
+    "delta_ci": {
+      "low": 0.36300363486381926,
+      "high": 0.5119207629288274,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "overall",
+    "key": "all",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9385171790235082,
+    "yolo": 0.907563025210084,
+    "delta": 0.030954153813424146,
+    "delta_ci": {
+      "low": -0.04277034618585431,
+      "high": 0.12173964581638835,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "overall",
+    "key": "all",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.7665740642092596,
+    "yolo": 0.3763368904809566,
+    "delta": 0.39023717372830297,
+    "delta_ci": {
+      "low": 0.29990079544602827,
+      "high": 0.4925691316993194,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "call_center",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.38902147971360385,
+    "yolo": 0.06205250596658711,
+    "delta": 0.3269689737470167,
+    "delta_ci": {
+      "low": 0.3269689737470167,
+      "high": 0.3269689737470167,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "call_center",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9878787878787879,
+    "yolo": 0.5416666666666666,
+    "delta": 0.4462121212121213,
+    "delta_ci": {
+      "low": 0.4462121212121213,
+      "high": 0.4462121212121213,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "call_center",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.8315183209711879,
+    "yolo": 0.3617591088713362,
+    "delta": 0.4697592120998517,
+    "delta_ci": {
+      "low": 0.4697592120998517,
+      "high": 0.4697592120998517,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "call_center",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.38902147971360385,
+    "yolo": 0.031026252983293555,
+    "delta": 0.3579952267303103,
+    "delta_ci": {
+      "low": 0.3579952267303103,
+      "high": 0.3579952267303103,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "call_center",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9878787878787879,
+    "yolo": 0.7647058823529411,
+    "delta": 0.2231729055258468,
+    "delta_ci": {
+      "low": 0.2231729055258468,
+      "high": 0.2231729055258468,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "call_center",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.8315183209711879,
+    "yolo": 0.348424321053123,
+    "delta": 0.48309399991806495,
+    "delta_ci": {
+      "low": 0.48309399991806495,
+      "high": 0.48309399991806495,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "call_center",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.38902147971360385,
+    "yolo": 0.06205250596658711,
+    "delta": 0.3269689737470167,
+    "delta_ci": {
+      "low": 0.3269689737470167,
+      "high": 0.3269689737470167,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "call_center",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9878787878787879,
+    "yolo": 0.5416666666666666,
+    "delta": 0.4462121212121213,
+    "delta_ci": {
+      "low": 0.4462121212121213,
+      "high": 0.4462121212121213,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "call_center",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.8315183209711879,
+    "yolo": 0.3617591088713362,
+    "delta": 0.4697592120998517,
+    "delta_ci": {
+      "low": 0.4697592120998517,
+      "high": 0.4697592120998517,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "call_center",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.38902147971360385,
+    "yolo": 0.031026252983293555,
+    "delta": 0.3579952267303103,
+    "delta_ci": {
+      "low": 0.3579952267303103,
+      "high": 0.3579952267303103,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "call_center",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9878787878787879,
+    "yolo": 0.7647058823529411,
+    "delta": 0.2231729055258468,
+    "delta_ci": {
+      "low": 0.2231729055258468,
+      "high": 0.2231729055258468,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "call_center",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.8315183209711879,
+    "yolo": 0.348424321053123,
+    "delta": 0.48309399991806495,
+    "delta_ci": {
+      "low": 0.48309399991806495,
+      "high": 0.48309399991806495,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0,0.33)",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.8315789473684211,
+    "yolo": 0.5157894736842106,
+    "delta": 0.3157894736842105,
+    "delta_ci": {
+      "low": 0.11840170278637764,
+      "high": 0.5177417794970987,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0,0.33)",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.9423076923076923,
+    "delta": 0.05769230769230771,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.19999999999999996,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0,0.33)",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.948128890390485,
+    "yolo": 0.7975806998296999,
+    "delta": 0.15054819056078506,
+    "delta_ci": {
+      "low": 0.04078573598329715,
+      "high": 0.3516486944122513,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0,0.33)",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.8315789473684211,
+    "yolo": 0.45263157894736844,
+    "delta": 0.37894736842105264,
+    "delta_ci": {
+      "low": 0.22988505747126442,
+      "high": 0.5270535985423626,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0,0.33)",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.9347826086956522,
+    "delta": 0.06521739130434778,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.16216216216216217,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0,0.33)",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.948128890390485,
+    "yolo": 0.7333292423155847,
+    "delta": 0.21479964807490026,
+    "delta_ci": {
+      "low": 0.08957268947477613,
+      "high": 0.45568195701742825,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.33,0.66)",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.6893564356435643,
+    "yolo": 0.26732673267326734,
+    "delta": 0.42202970297029696,
+    "delta_ci": {
+      "low": 0.2535815132339934,
+      "high": 0.5488461683015747,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.33,0.66)",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9636678200692042,
+    "yolo": 0.84375,
+    "delta": 0.11991782006920415,
+    "delta_ci": {
+      "low": -0.01570298224038641,
+      "high": 0.3043173922851342,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.33,0.66)",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.8565582033416255,
+    "yolo": 0.5845182117490493,
+    "delta": 0.2720399915925762,
+    "delta_ci": {
+      "low": 0.14508956648342866,
+      "high": 0.41584035061879543,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.33,0.66)",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.6893564356435643,
+    "yolo": 0.14975247524752475,
+    "delta": 0.5396039603960395,
+    "delta_ci": {
+      "low": 0.43099644702842377,
+      "high": 0.6360809898174175,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.33,0.66)",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9636678200692042,
+    "yolo": 0.9097744360902256,
+    "delta": 0.05389338397897858,
+    "delta_ci": {
+      "low": -0.01672396975901459,
+      "high": 0.1684220301432516,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.33,0.66)",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.8565582033416255,
+    "yolo": 0.5233207016605159,
+    "delta": 0.33323750168110955,
+    "delta_ci": {
+      "low": 0.21712770471108925,
+      "high": 0.4923441014237914,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.66,1]",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.4168618266978923,
+    "yolo": 0.08899297423887588,
+    "delta": 0.3278688524590164,
+    "delta_ci": {
+      "low": 0.2418720155152463,
+      "high": 0.46632369053509576,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.66,1]",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9104859335038363,
+    "yolo": 0.987012987012987,
+    "delta": -0.07652705350915068,
+    "delta_ci": {
+      "low": -0.21628569431337596,
+      "high": 0.03851231156857416,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.66,1]",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.6847947642722814,
+    "yolo": 0.2784487654907144,
+    "delta": 0.40634599878156696,
+    "delta_ci": {
+      "low": 0.3198866661550207,
+      "high": 0.510214768807719,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.66,1]",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.4168618266978923,
+    "yolo": 0.059718969555035126,
+    "delta": 0.35714285714285715,
+    "delta_ci": {
+      "low": 0.27195879012019547,
+      "high": 0.4877201841836624,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.66,1]",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9104859335038363,
+    "yolo": 0.8793103448275862,
+    "delta": 0.031175588676250143,
+    "delta_ci": {
+      "low": -0.10369278789919109,
+      "high": 0.16715067722389407,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.66,1]",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.6847947642722814,
+    "yolo": 0.23011766909818507,
+    "delta": 0.45467709517409627,
+    "delta_ci": {
+      "low": 0.35663734556495,
+      "high": 0.5648887484434473,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "convenience_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.8823529411764706,
+    "yolo": 0.3176470588235294,
+    "delta": 0.5647058823529412,
+    "delta_ci": {
+      "low": 0.5647058823529412,
+      "high": 0.5647058823529412,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "convenience_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.9310344827586207,
+    "delta": 0.06896551724137934,
+    "delta_ci": {
+      "low": 0.06896551724137934,
+      "high": 0.06896551724137934,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "convenience_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.9661545644291755,
+    "yolo": 0.6602068810494585,
+    "delta": 0.305947683379717,
+    "delta_ci": {
+      "low": 0.305947683379717,
+      "high": 0.305947683379717,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "convenience_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.8823529411764706,
+    "yolo": 0.3176470588235294,
+    "delta": 0.5647058823529412,
+    "delta_ci": {
+      "low": 0.5647058823529412,
+      "high": 0.5647058823529412,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "convenience_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.8181818181818182,
+    "delta": 0.18181818181818177,
+    "delta_ci": {
+      "low": 0.18181818181818177,
+      "high": 0.18181818181818177,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "convenience_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.9661545644291755,
+    "yolo": 0.4187141134511058,
+    "delta": 0.5474404509780697,
+    "delta_ci": {
+      "low": 0.5474404509780697,
+      "high": 0.5474404509780697,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "convenience_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.8823529411764706,
+    "yolo": 0.3176470588235294,
+    "delta": 0.5647058823529412,
+    "delta_ci": {
+      "low": 0.5647058823529412,
+      "high": 0.5647058823529412,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "convenience_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.9310344827586207,
+    "delta": 0.06896551724137934,
+    "delta_ci": {
+      "low": 0.06896551724137934,
+      "high": 0.06896551724137934,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "convenience_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.9661545644291755,
+    "yolo": 0.6602068810494585,
+    "delta": 0.305947683379717,
+    "delta_ci": {
+      "low": 0.305947683379717,
+      "high": 0.305947683379717,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "convenience_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.8823529411764706,
+    "yolo": 0.3176470588235294,
+    "delta": 0.5647058823529412,
+    "delta_ci": {
+      "low": 0.5647058823529412,
+      "high": 0.5647058823529412,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "convenience_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.8181818181818182,
+    "delta": 0.18181818181818177,
+    "delta_ci": {
+      "low": 0.18181818181818177,
+      "high": 0.18181818181818177,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "convenience_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.9661545644291755,
+    "yolo": 0.4187141134511058,
+    "delta": 0.5474404509780697,
+    "delta_ci": {
+      "low": 0.5474404509780697,
+      "high": 0.5474404509780697,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "empty_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 1.0,
+    "yolo": 0.13333333333333333,
+    "delta": 0.8666666666666667,
+    "delta_ci": {
+      "low": 0.8666666666666667,
+      "high": 0.8666666666666667,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "empty_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9375,
+    "yolo": 1.0,
+    "delta": -0.0625,
+    "delta_ci": {
+      "low": -0.0625,
+      "high": -0.0625,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "empty_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 1.0,
+    "yolo": 0.23184961540909943,
+    "delta": 0.7681503845909006,
+    "delta_ci": {
+      "low": 0.7681503845909006,
+      "high": 0.7681503845909006,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "empty_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 1.0,
+    "yolo": 0.06666666666666667,
+    "delta": 0.9333333333333333,
+    "delta_ci": {
+      "low": 0.9333333333333333,
+      "high": 0.9333333333333333,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "empty_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9375,
+    "yolo": 1.0,
+    "delta": -0.0625,
+    "delta_ci": {
+      "low": -0.0625,
+      "high": -0.0625,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "empty_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 1.0,
+    "yolo": 0.22854107835744417,
+    "delta": 0.7714589216425558,
+    "delta_ci": {
+      "low": 0.7714589216425558,
+      "high": 0.7714589216425558,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "empty_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 1.0,
+    "yolo": 0.13333333333333333,
+    "delta": 0.8666666666666667,
+    "delta_ci": {
+      "low": 0.8666666666666667,
+      "high": 0.8666666666666667,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "empty_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9375,
+    "yolo": 1.0,
+    "delta": -0.0625,
+    "delta_ci": {
+      "low": -0.0625,
+      "high": -0.0625,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "empty_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 1.0,
+    "yolo": 0.23184961540909943,
+    "delta": 0.7681503845909006,
+    "delta_ci": {
+      "low": 0.7681503845909006,
+      "high": 0.7681503845909006,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "empty_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 1.0,
+    "yolo": 0.06666666666666667,
+    "delta": 0.9333333333333333,
+    "delta_ci": {
+      "low": 0.9333333333333333,
+      "high": 0.9333333333333333,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "empty_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9375,
+    "yolo": 1.0,
+    "delta": -0.0625,
+    "delta_ci": {
+      "low": -0.0625,
+      "high": -0.0625,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "empty_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 1.0,
+    "yolo": 0.22854107835744417,
+    "delta": 0.7714589216425558,
+    "delta_ci": {
+      "low": 0.7714589216425558,
+      "high": 0.7714589216425558,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.7614678899082569,
+    "yolo": 0.3073394495412844,
+    "delta": 0.4541284403669725,
+    "delta_ci": {
+      "low": 0.4541284403669725,
+      "high": 0.4541284403669725,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.8177339901477833,
+    "yolo": 0.9852941176470589,
+    "delta": -0.16756012749927562,
+    "delta_ci": {
+      "low": -0.16756012749927562,
+      "high": -0.16756012749927562,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.7774178163152898,
+    "yolo": 0.6747602640320903,
+    "delta": 0.1026575522831995,
+    "delta_ci": {
+      "low": 0.1026575522831995,
+      "high": 0.1026575522831995,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.7614678899082569,
+    "yolo": 0.21559633027522937,
+    "delta": 0.5458715596330275,
+    "delta_ci": {
+      "low": 0.5458715596330275,
+      "high": 0.5458715596330275,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.8177339901477833,
+    "yolo": 0.9215686274509803,
+    "delta": -0.10383463730319709,
+    "delta_ci": {
+      "low": -0.10383463730319709,
+      "high": -0.10383463730319709,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.7774178163152898,
+    "yolo": 0.6071748201866239,
+    "delta": 0.1702429961286659,
+    "delta_ci": {
+      "low": 0.1702429961286659,
+      "high": 0.1702429961286659,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.7614678899082569,
+    "yolo": 0.3073394495412844,
+    "delta": 0.4541284403669725,
+    "delta_ci": {
+      "low": 0.4541284403669725,
+      "high": 0.4541284403669725,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.8177339901477833,
+    "yolo": 0.9852941176470589,
+    "delta": -0.16756012749927562,
+    "delta_ci": {
+      "low": -0.16756012749927562,
+      "high": -0.16756012749927562,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.7774178163152898,
+    "yolo": 0.6747602640320903,
+    "delta": 0.1026575522831995,
+    "delta_ci": {
+      "low": 0.1026575522831995,
+      "high": 0.1026575522831995,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.7614678899082569,
+    "yolo": 0.21559633027522937,
+    "delta": 0.5458715596330275,
+    "delta_ci": {
+      "low": 0.5458715596330275,
+      "high": 0.5458715596330275,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.8177339901477833,
+    "yolo": 0.9215686274509803,
+    "delta": -0.10383463730319709,
+    "delta_ci": {
+      "low": -0.10383463730319709,
+      "high": -0.10383463730319709,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.7774178163152898,
+    "yolo": 0.6071748201866239,
+    "delta": 0.1702429961286659,
+    "delta_ci": {
+      "low": 0.1702429961286659,
+      "high": 0.1702429961286659,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition_setup",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.24390243902439024,
+    "yolo": 0.10975609756097561,
+    "delta": 0.13414634146341464,
+    "delta_ci": {
+      "low": 0.13414634146341464,
+      "high": 0.13414634146341464,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition_setup",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.7407407407407407,
+    "yolo": 0.9,
+    "delta": -0.15925925925925932,
+    "delta_ci": {
+      "low": -0.15925925925925932,
+      "high": -0.15925925925925932,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition_setup",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.3942896800229643,
+    "yolo": 0.28523305052193165,
+    "delta": 0.10905662950103262,
+    "delta_ci": {
+      "low": 0.10905662950103262,
+      "high": 0.10905662950103262,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition_setup",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.24390243902439024,
+    "yolo": 0.0,
+    "delta": 0.24390243902439024,
+    "delta_ci": {
+      "low": 0.24390243902439024,
+      "high": 0.24390243902439024,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition_setup",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.7407407407407407,
+    "yolo": null,
+    "delta": null,
+    "delta_ci": {
+      "low": null,
+      "high": null,
+      "finite": 0
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition_setup",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.3942896800229643,
+    "yolo": 0.0965209994193746,
+    "delta": 0.2977686806035897,
+    "delta_ci": {
+      "low": 0.2977686806035897,
+      "high": 0.2977686806035897,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition_setup",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.24390243902439024,
+    "yolo": 0.10975609756097561,
+    "delta": 0.13414634146341464,
+    "delta_ci": {
+      "low": 0.13414634146341464,
+      "high": 0.13414634146341464,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition_setup",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.7407407407407407,
+    "yolo": 0.9,
+    "delta": -0.15925925925925932,
+    "delta_ci": {
+      "low": -0.15925925925925932,
+      "high": -0.15925925925925932,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition_setup",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.3942896800229643,
+    "yolo": 0.28523305052193165,
+    "delta": 0.10905662950103262,
+    "delta_ci": {
+      "low": 0.10905662950103262,
+      "high": 0.10905662950103262,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition_setup",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.24390243902439024,
+    "yolo": 0.0,
+    "delta": 0.24390243902439024,
+    "delta_ci": {
+      "low": 0.24390243902439024,
+      "high": 0.24390243902439024,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition_setup",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.7407407407407407,
+    "yolo": null,
+    "delta": null,
+    "delta_ci": {
+      "low": null,
+      "high": null,
+      "finite": 0
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition_setup",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.3942896800229643,
+    "yolo": 0.0965209994193746,
+    "delta": 0.2977686806035897,
+    "delta_ci": {
+      "low": 0.2977686806035897,
+      "high": 0.2977686806035897,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "it_office",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.5504587155963303,
+    "yolo": 0.2798165137614679,
+    "delta": 0.27064220183486243,
+    "delta_ci": {
+      "low": 0.27064220183486243,
+      "high": 0.27064220183486243,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "it_office",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9917355371900827,
+    "yolo": 0.9838709677419355,
+    "delta": 0.007864569448147174,
+    "delta_ci": {
+      "low": 0.007864569448147174,
+      "high": 0.007864569448147174,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "it_office",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.7074917438631991,
+    "yolo": 0.4090312320063848,
+    "delta": 0.2984605118568143,
+    "delta_ci": {
+      "low": 0.2984605118568143,
+      "high": 0.2984605118568143,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "it_office",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.5504587155963303,
+    "yolo": 0.10550458715596331,
+    "delta": 0.44495412844036697,
+    "delta_ci": {
+      "low": 0.44495412844036697,
+      "high": 0.44495412844036697,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "it_office",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9917355371900827,
+    "yolo": 0.9583333333333334,
+    "delta": 0.0334022038567493,
+    "delta_ci": {
+      "low": 0.0334022038567493,
+      "high": 0.0334022038567493,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "it_office",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.7074917438631991,
+    "yolo": 0.35864694187742846,
+    "delta": 0.34884480198577067,
+    "delta_ci": {
+      "low": 0.34884480198577067,
+      "high": 0.34884480198577067,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "it_office",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.5504587155963303,
+    "yolo": 0.2798165137614679,
+    "delta": 0.27064220183486243,
+    "delta_ci": {
+      "low": 0.27064220183486243,
+      "high": 0.27064220183486243,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "it_office",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9917355371900827,
+    "yolo": 0.9838709677419355,
+    "delta": 0.007864569448147174,
+    "delta_ci": {
+      "low": 0.007864569448147174,
+      "high": 0.007864569448147174,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "it_office",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.7074917438631991,
+    "yolo": 0.4090312320063848,
+    "delta": 0.2984605118568143,
+    "delta_ci": {
+      "low": 0.2984605118568143,
+      "high": 0.2984605118568143,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "it_office",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.5504587155963303,
+    "yolo": 0.10550458715596331,
+    "delta": 0.44495412844036697,
+    "delta_ci": {
+      "low": 0.44495412844036697,
+      "high": 0.44495412844036697,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "it_office",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9917355371900827,
+    "yolo": 0.9583333333333334,
+    "delta": 0.0334022038567493,
+    "delta_ci": {
+      "low": 0.0334022038567493,
+      "high": 0.0334022038567493,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "it_office",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.7074917438631991,
+    "yolo": 0.35864694187742846,
+    "delta": 0.34884480198577067,
+    "delta_ci": {
+      "low": 0.34884480198577067,
+      "high": 0.34884480198577067,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "jewelry_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.8888888888888888,
+    "yolo": 0.3968253968253968,
+    "delta": 0.49206349206349204,
+    "delta_ci": {
+      "low": 0.2571428571428571,
+      "high": 0.7857142857142857,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "jewelry_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.9615384615384616,
+    "delta": 0.038461538461538436,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.04166666666666663,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "jewelry_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.9598172391926079,
+    "yolo": 0.5613968246198775,
+    "delta": 0.39842041457273036,
+    "delta_ci": {
+      "low": 0.1908938644939031,
+      "high": 0.6476092935376894,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "jewelry_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.8888888888888888,
+    "yolo": 0.15873015873015872,
+    "delta": 0.7301587301587301,
+    "delta_ci": {
+      "low": 0.6857142857142857,
+      "high": 0.7857142857142857,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "jewelry_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "jewelry_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.9598172391926079,
+    "yolo": 0.41354345588800284,
+    "delta": 0.546273783304605,
+    "delta_ci": {
+      "low": 0.3753584559231431,
+      "high": 0.7569968112843652,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.8571428571428571,
+    "yolo": 0.07142857142857142,
+    "delta": 0.7857142857142857,
+    "delta_ci": {
+      "low": 0.7857142857142857,
+      "high": 0.7857142857142857,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.9435432904992628,
+    "yolo": 0.2959339969615734,
+    "delta": 0.6476092935376894,
+    "delta_ci": {
+      "low": 0.6476092935376894,
+      "high": 0.6476092935376894,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.8571428571428571,
+    "yolo": 0.07142857142857142,
+    "delta": 0.7857142857142857,
+    "delta_ci": {
+      "low": 0.7857142857142857,
+      "high": 0.7857142857142857,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.9435432904992628,
+    "yolo": 0.1865464792148976,
+    "delta": 0.7569968112843652,
+    "delta_ci": {
+      "low": 0.7569968112843652,
+      "high": 0.7569968112843652,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store_2",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.9142857142857143,
+    "yolo": 0.6571428571428571,
+    "delta": 0.2571428571428571,
+    "delta_ci": {
+      "low": 0.2571428571428571,
+      "high": 0.2571428571428571,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store_2",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.9583333333333334,
+    "delta": 0.04166666666666663,
+    "delta_ci": {
+      "low": 0.04166666666666663,
+      "high": 0.04166666666666663,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store_2",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.9766500102167816,
+    "yolo": 0.7857561457228784,
+    "delta": 0.1908938644939031,
+    "delta_ci": {
+      "low": 0.1908938644939031,
+      "high": 0.1908938644939031,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store_2",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.9142857142857143,
+    "yolo": 0.22857142857142856,
+    "delta": 0.6857142857142857,
+    "delta_ci": {
+      "low": 0.6857142857142857,
+      "high": 0.6857142857142857,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store_2",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store_2",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.9766500102167816,
+    "yolo": 0.6012915542936385,
+    "delta": 0.3753584559231431,
+    "delta_ci": {
+      "low": 0.3753584559231431,
+      "high": 0.3753584559231431,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "kindergarten",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.623015873015873,
+    "yolo": 0.1388888888888889,
+    "delta": 0.48412698412698413,
+    "delta_ci": {
+      "low": 0.48412698412698413,
+      "high": 0.48412698412698413,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "kindergarten",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9235294117647059,
+    "yolo": 1.0,
+    "delta": -0.07647058823529407,
+    "delta_ci": {
+      "low": -0.07647058823529407,
+      "high": -0.07647058823529407,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "kindergarten",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.8468303554258286,
+    "yolo": 0.5614020075962599,
+    "delta": 0.2854283478295687,
+    "delta_ci": {
+      "low": 0.2854283478295687,
+      "high": 0.2854283478295687,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "kindergarten",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.623015873015873,
+    "yolo": 0.14285714285714285,
+    "delta": 0.4801587301587302,
+    "delta_ci": {
+      "low": 0.4801587301587302,
+      "high": 0.4801587301587302,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "kindergarten",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9235294117647059,
+    "yolo": 1.0,
+    "delta": -0.07647058823529407,
+    "delta_ci": {
+      "low": -0.07647058823529407,
+      "high": -0.07647058823529407,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "kindergarten",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.8468303554258286,
+    "yolo": 0.4773003831046191,
+    "delta": 0.36952997232120954,
+    "delta_ci": {
+      "low": 0.36952997232120954,
+      "high": 0.36952997232120954,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "kindergarten",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.623015873015873,
+    "yolo": 0.1388888888888889,
+    "delta": 0.48412698412698413,
+    "delta_ci": {
+      "low": 0.48412698412698413,
+      "high": 0.48412698412698413,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "kindergarten",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9235294117647059,
+    "yolo": 1.0,
+    "delta": -0.07647058823529407,
+    "delta_ci": {
+      "low": -0.07647058823529407,
+      "high": -0.07647058823529407,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "kindergarten",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.8468303554258286,
+    "yolo": 0.5614020075962599,
+    "delta": 0.2854283478295687,
+    "delta_ci": {
+      "low": 0.2854283478295687,
+      "high": 0.2854283478295687,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "kindergarten",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.623015873015873,
+    "yolo": 0.14285714285714285,
+    "delta": 0.4801587301587302,
+    "delta_ci": {
+      "low": 0.4801587301587302,
+      "high": 0.4801587301587302,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "kindergarten",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9235294117647059,
+    "yolo": 1.0,
+    "delta": -0.07647058823529407,
+    "delta_ci": {
+      "low": -0.07647058823529407,
+      "high": -0.07647058823529407,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "kindergarten",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.8468303554258286,
+    "yolo": 0.4773003831046191,
+    "delta": 0.36952997232120954,
+    "delta_ci": {
+      "low": 0.36952997232120954,
+      "high": 0.36952997232120954,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "large_office",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.313953488372093,
+    "yolo": 0.22093023255813954,
+    "delta": 0.09302325581395349,
+    "delta_ci": {
+      "low": 0.08888888888888889,
+      "high": 0.09756097560975613,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "large_office",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.8636363636363636,
+    "delta": 0.13636363636363635,
+    "delta_ci": {
+      "low": 0.11764705882352944,
+      "high": 0.19999999999999996,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "large_office",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.7751818465188289,
+    "yolo": 0.41949898859304396,
+    "delta": 0.35568285792578497,
+    "delta_ci": {
+      "low": 0.2733093882154123,
+      "high": 0.3983899108146701,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "large_office",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.313953488372093,
+    "yolo": 0.08139534883720931,
+    "delta": 0.23255813953488372,
+    "delta_ci": {
+      "low": 0.15555555555555556,
+      "high": 0.3170731707317074,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "large_office",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.7,
+    "delta": 0.30000000000000004,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.33333333333333337,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "large_office",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.7751818465188289,
+    "yolo": 0.3051931074905561,
+    "delta": 0.4699887390282728,
+    "delta_ci": {
+      "low": 0.3293787111383138,
+      "high": 0.5807322404428925,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.17777777777777778,
+    "yolo": 0.08888888888888889,
+    "delta": 0.08888888888888889,
+    "delta_ci": {
+      "low": 0.08888888888888889,
+      "high": 0.08888888888888889,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.8,
+    "delta": 0.19999999999999996,
+    "delta_ci": {
+      "low": 0.19999999999999996,
+      "high": 0.19999999999999996,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.6314484586443389,
+    "yolo": 0.35813907042892656,
+    "delta": 0.2733093882154123,
+    "delta_ci": {
+      "low": 0.2733093882154123,
+      "high": 0.2733093882154123,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.17777777777777778,
+    "yolo": 0.022222222222222223,
+    "delta": 0.15555555555555556,
+    "delta_ci": {
+      "low": 0.15555555555555556,
+      "high": 0.15555555555555556,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.6314484586443389,
+    "yolo": 0.30206974750602505,
+    "delta": 0.3293787111383138,
+    "delta_ci": {
+      "low": 0.3293787111383138,
+      "high": 0.3293787111383138,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office_2",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.4634146341463415,
+    "yolo": 0.36585365853658536,
+    "delta": 0.09756097560975613,
+    "delta_ci": {
+      "low": 0.09756097560975613,
+      "high": 0.09756097560975613,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office_2",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.8823529411764706,
+    "delta": 0.11764705882352944,
+    "delta_ci": {
+      "low": 0.11764705882352944,
+      "high": 0.11764705882352944,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office_2",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.9190116955992681,
+    "yolo": 0.520621784784598,
+    "delta": 0.3983899108146701,
+    "delta_ci": {
+      "low": 0.3983899108146701,
+      "high": 0.3983899108146701,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office_2",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.4634146341463415,
+    "yolo": 0.14634146341463414,
+    "delta": 0.3170731707317074,
+    "delta_ci": {
+      "low": 0.3170731707317074,
+      "high": 0.3170731707317074,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office_2",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.6666666666666666,
+    "delta": 0.33333333333333337,
+    "delta_ci": {
+      "low": 0.33333333333333337,
+      "high": 0.33333333333333337,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office_2",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.9190116955992681,
+    "yolo": 0.3382794551563756,
+    "delta": 0.5807322404428925,
+    "delta_ci": {
+      "low": 0.5807322404428925,
+      "high": 0.5807322404428925,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "printing_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.1782178217821782,
+    "yolo": 0.13861386138613863,
+    "delta": 0.039603960396039584,
+    "delta_ci": {
+      "low": 0.039603960396039584,
+      "high": 0.039603960396039584,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "printing_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.9333333333333333,
+    "delta": 0.06666666666666665,
+    "delta_ci": {
+      "low": 0.06666666666666665,
+      "high": 0.06666666666666665,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "printing_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.3464383574854858,
+    "yolo": 0.40026318155373086,
+    "delta": -0.05382482406824507,
+    "delta_ci": {
+      "low": -0.05382482406824507,
+      "high": -0.05382482406824507,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "printing_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.1782178217821782,
+    "yolo": 0.0594059405940594,
+    "delta": 0.1188118811881188,
+    "delta_ci": {
+      "low": 0.1188118811881188,
+      "high": 0.1188118811881188,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "printing_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "printing_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.3464383574854858,
+    "yolo": 0.3293563361706949,
+    "delta": 0.01708202131479092,
+    "delta_ci": {
+      "low": 0.01708202131479092,
+      "high": 0.01708202131479092,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "printing_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.1782178217821782,
+    "yolo": 0.13861386138613863,
+    "delta": 0.039603960396039584,
+    "delta_ci": {
+      "low": 0.039603960396039584,
+      "high": 0.039603960396039584,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "printing_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.9333333333333333,
+    "delta": 0.06666666666666665,
+    "delta_ci": {
+      "low": 0.06666666666666665,
+      "high": 0.06666666666666665,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "printing_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.3464383574854858,
+    "yolo": 0.40026318155373086,
+    "delta": -0.05382482406824507,
+    "delta_ci": {
+      "low": -0.05382482406824507,
+      "high": -0.05382482406824507,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "printing_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.1782178217821782,
+    "yolo": 0.0594059405940594,
+    "delta": 0.1188118811881188,
+    "delta_ci": {
+      "low": 0.1188118811881188,
+      "high": 0.1188118811881188,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "printing_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "printing_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.3464383574854858,
+    "yolo": 0.3293563361706949,
+    "delta": 0.01708202131479092,
+    "delta_ci": {
+      "low": 0.01708202131479092,
+      "high": 0.01708202131479092,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "repair_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.6535433070866141,
+    "yolo": 0.41732283464566927,
+    "delta": 0.23622047244094485,
+    "delta_ci": {
+      "low": 0.23622047244094485,
+      "high": 0.23622047244094485,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "repair_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.8412698412698413,
+    "delta": 0.15873015873015872,
+    "delta_ci": {
+      "low": 0.15873015873015872,
+      "high": 0.15873015873015872,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "repair_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.7919819149539968,
+    "yolo": 0.6216802995420633,
+    "delta": 0.17030161541193356,
+    "delta_ci": {
+      "low": 0.17030161541193356,
+      "high": 0.17030161541193356,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "repair_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.6535433070866141,
+    "yolo": 0.33858267716535434,
+    "delta": 0.3149606299212598,
+    "delta_ci": {
+      "low": 0.3149606299212598,
+      "high": 0.3149606299212598,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "repair_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.9148936170212766,
+    "delta": 0.08510638297872342,
+    "delta_ci": {
+      "low": 0.08510638297872342,
+      "high": 0.08510638297872342,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "repair_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.7919819149539968,
+    "yolo": 0.6369554920735495,
+    "delta": 0.15502642288044732,
+    "delta_ci": {
+      "low": 0.15502642288044732,
+      "high": 0.15502642288044732,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "repair_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.6535433070866141,
+    "yolo": 0.41732283464566927,
+    "delta": 0.23622047244094485,
+    "delta_ci": {
+      "low": 0.23622047244094485,
+      "high": 0.23622047244094485,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "repair_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.8412698412698413,
+    "delta": 0.15873015873015872,
+    "delta_ci": {
+      "low": 0.15873015873015872,
+      "high": 0.15873015873015872,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "repair_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.7919819149539968,
+    "yolo": 0.6216802995420633,
+    "delta": 0.17030161541193356,
+    "delta_ci": {
+      "low": 0.17030161541193356,
+      "high": 0.17030161541193356,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "repair_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.6535433070866141,
+    "yolo": 0.33858267716535434,
+    "delta": 0.3149606299212598,
+    "delta_ci": {
+      "low": 0.3149606299212598,
+      "high": 0.3149606299212598,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "repair_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.9148936170212766,
+    "delta": 0.08510638297872342,
+    "delta_ci": {
+      "low": 0.08510638297872342,
+      "high": 0.08510638297872342,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "repair_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.7919819149539968,
+    "yolo": 0.6369554920735495,
+    "delta": 0.15502642288044732,
+    "delta_ci": {
+      "low": 0.15502642288044732,
+      "high": 0.15502642288044732,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "street_grocery",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.3291139240506329,
+    "yolo": 0.08860759493670886,
+    "delta": 0.24050632911392403,
+    "delta_ci": {
+      "low": 0.24050632911392403,
+      "high": 0.24050632911392403,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "street_grocery",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.8387096774193549,
+    "yolo": 1.0,
+    "delta": -0.16129032258064513,
+    "delta_ci": {
+      "low": -0.16129032258064513,
+      "high": -0.16129032258064513,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "street_grocery",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.678570321480982,
+    "yolo": 0.46597562968846,
+    "delta": 0.21259469179252194,
+    "delta_ci": {
+      "low": 0.21259469179252194,
+      "high": 0.21259469179252194,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "street_grocery",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.3291139240506329,
+    "yolo": 0.012658227848101266,
+    "delta": 0.3164556962025316,
+    "delta_ci": {
+      "low": 0.3164556962025316,
+      "high": 0.3164556962025316,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "street_grocery",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.8387096774193549,
+    "yolo": 1.0,
+    "delta": -0.16129032258064513,
+    "delta_ci": {
+      "low": -0.16129032258064513,
+      "high": -0.16129032258064513,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "street_grocery",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.678570321480982,
+    "yolo": 0.3165112751645064,
+    "delta": 0.36205904631647556,
+    "delta_ci": {
+      "low": 0.36205904631647556,
+      "high": 0.36205904631647556,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "street_grocery",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.3291139240506329,
+    "yolo": 0.08860759493670886,
+    "delta": 0.24050632911392403,
+    "delta_ci": {
+      "low": 0.24050632911392403,
+      "high": 0.24050632911392403,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "street_grocery",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.8387096774193549,
+    "yolo": 1.0,
+    "delta": -0.16129032258064513,
+    "delta_ci": {
+      "low": -0.16129032258064513,
+      "high": -0.16129032258064513,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "street_grocery",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.678570321480982,
+    "yolo": 0.46597562968846,
+    "delta": 0.21259469179252194,
+    "delta_ci": {
+      "low": 0.21259469179252194,
+      "high": 0.21259469179252194,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "street_grocery",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.3291139240506329,
+    "yolo": 0.012658227848101266,
+    "delta": 0.3164556962025316,
+    "delta_ci": {
+      "low": 0.3164556962025316,
+      "high": 0.3164556962025316,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "street_grocery",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.8387096774193549,
+    "yolo": 1.0,
+    "delta": -0.16129032258064513,
+    "delta_ci": {
+      "low": -0.16129032258064513,
+      "high": -0.16129032258064513,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "street_grocery",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.678570321480982,
+    "yolo": 0.3165112751645064,
+    "delta": 0.36205904631647556,
+    "delta_ci": {
+      "low": 0.36205904631647556,
+      "high": 0.36205904631647556,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "tech_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.5740740740740741,
+    "yolo": 0.1111111111111111,
+    "delta": 0.46296296296296297,
+    "delta_ci": {
+      "low": 0.46296296296296297,
+      "high": 0.46296296296296297,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "tech_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "tech_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.7984722438865023,
+    "yolo": 0.24320699167868642,
+    "delta": 0.5552652522078159,
+    "delta_ci": {
+      "low": 0.5552652522078159,
+      "high": 0.5552652522078159,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "tech_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.5740740740740741,
+    "yolo": 0.018518518518518517,
+    "delta": 0.5555555555555556,
+    "delta_ci": {
+      "low": 0.5555555555555556,
+      "high": 0.5555555555555556,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "tech_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "tech_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.7984722438865023,
+    "yolo": 0.11305638610455733,
+    "delta": 0.6854158577819449,
+    "delta_ci": {
+      "low": 0.6854158577819449,
+      "high": 0.6854158577819449,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "tech_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.5740740740740741,
+    "yolo": 0.1111111111111111,
+    "delta": 0.46296296296296297,
+    "delta_ci": {
+      "low": 0.46296296296296297,
+      "high": 0.46296296296296297,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "tech_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "tech_store",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.7984722438865023,
+    "yolo": 0.24320699167868642,
+    "delta": 0.5552652522078159,
+    "delta_ci": {
+      "low": 0.5552652522078159,
+      "high": 0.5552652522078159,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "tech_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.5740740740740741,
+    "yolo": 0.018518518518518517,
+    "delta": 0.5555555555555556,
+    "delta_ci": {
+      "low": 0.5555555555555556,
+      "high": 0.5555555555555556,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "tech_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "tech_store",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.7984722438865023,
+    "yolo": 0.11305638610455733,
+    "delta": 0.6854158577819449,
+    "delta_ci": {
+      "low": 0.6854158577819449,
+      "high": 0.6854158577819449,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "warehouse",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.680672268907563,
+    "yolo": 0.05042016806722689,
+    "delta": 0.6302521008403361,
+    "delta_ci": {
+      "low": 0.6302521008403361,
+      "high": 0.6302521008403361,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "warehouse",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9759036144578314,
+    "yolo": 0.6666666666666666,
+    "delta": 0.30923694779116473,
+    "delta_ci": {
+      "low": 0.30923694779116473,
+      "high": 0.30923694779116473,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "warehouse",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.8683951675347876,
+    "yolo": 0.32069333252517085,
+    "delta": 0.5477018350096168,
+    "delta_ci": {
+      "low": 0.5477018350096168,
+      "high": 0.5477018350096168,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "warehouse",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.680672268907563,
+    "yolo": 0.008403361344537815,
+    "delta": 0.6722689075630253,
+    "delta_ci": {
+      "low": 0.6722689075630253,
+      "high": 0.6722689075630253,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "warehouse",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9759036144578314,
+    "yolo": 1.0,
+    "delta": -0.02409638554216864,
+    "delta_ci": {
+      "low": -0.02409638554216864,
+      "high": -0.02409638554216864,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "warehouse",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.8683951675347876,
+    "yolo": 0.19906786349264094,
+    "delta": 0.6693273040421467,
+    "delta_ci": {
+      "low": 0.6693273040421467,
+      "high": 0.6693273040421467,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "warehouse",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.680672268907563,
+    "yolo": 0.05042016806722689,
+    "delta": 0.6302521008403361,
+    "delta_ci": {
+      "low": 0.6302521008403361,
+      "high": 0.6302521008403361,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "warehouse",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9759036144578314,
+    "yolo": 0.6666666666666666,
+    "delta": 0.30923694779116473,
+    "delta_ci": {
+      "low": 0.30923694779116473,
+      "high": 0.30923694779116473,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "warehouse",
+    "iou": 0.3,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP30",
+    "rapid": 0.8683951675347876,
+    "yolo": 0.32069333252517085,
+    "delta": 0.5477018350096168,
+    "delta_ci": {
+      "low": 0.5477018350096168,
+      "high": 0.5477018350096168,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "warehouse",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.680672268907563,
+    "yolo": 0.008403361344537815,
+    "delta": 0.6722689075630253,
+    "delta_ci": {
+      "low": 0.6722689075630253,
+      "high": 0.6722689075630253,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "warehouse",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9759036144578314,
+    "yolo": 1.0,
+    "delta": -0.02409638554216864,
+    "delta_ci": {
+      "low": -0.02409638554216864,
+      "high": -0.02409638554216864,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "warehouse",
+    "iou": 0.3,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP30",
+    "rapid": 0.8683951675347876,
+    "yolo": 0.19906786349264094,
+    "delta": 0.6693273040421467,
+    "delta_ci": {
+      "low": 0.6693273040421467,
+      "high": 0.6693273040421467,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "overall",
+    "key": "all",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.5156412930135558,
+    "yolo": 0.15119916579770595,
+    "delta": 0.3644421272158498,
+    "delta_ci": {
+      "low": 0.2782975724442611,
+      "high": 0.4516237315403019,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "overall",
+    "key": "all",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.8942133815551537,
+    "yolo": 0.7213930348258707,
+    "delta": 0.17282034672928304,
+    "delta_ci": {
+      "low": 0.07825959045144402,
+      "high": 0.276430710372582,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "overall",
+    "key": "all",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.6746781286672745,
+    "yolo": 0.2923105178831401,
+    "delta": 0.3823676107841344,
+    "delta_ci": {
+      "low": 0.2782637869708953,
+      "high": 0.4591796240290601,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "overall",
+    "key": "all",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.5156412930135558,
+    "yolo": 0.0948905109489051,
+    "delta": 0.42075078206465066,
+    "delta_ci": {
+      "low": 0.34852442383036586,
+      "high": 0.510322543978103,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "overall",
+    "key": "all",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.8942133815551537,
+    "yolo": 0.7647058823529411,
+    "delta": 0.1295074992022126,
+    "delta_ci": {
+      "low": 0.05427110497111367,
+      "high": 0.21903987814923065,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "overall",
+    "key": "all",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.6746781286672745,
+    "yolo": 0.2415417565631319,
+    "delta": 0.4331363721041426,
+    "delta_ci": {
+      "low": 0.33818248015861296,
+      "high": 0.5173087632496809,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "call_center",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.3723150357995227,
+    "yolo": 0.050119331742243436,
+    "delta": 0.32219570405727926,
+    "delta_ci": {
+      "low": 0.32219570405727926,
+      "high": 0.32219570405727926,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "call_center",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9454545454545454,
+    "yolo": 0.4375,
+    "delta": 0.5079545454545454,
+    "delta_ci": {
+      "low": 0.5079545454545454,
+      "high": 0.5079545454545454,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "call_center",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.6968349002009967,
+    "yolo": 0.1906437669272993,
+    "delta": 0.5061911332736974,
+    "delta_ci": {
+      "low": 0.5061911332736974,
+      "high": 0.5061911332736974,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "call_center",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.3723150357995227,
+    "yolo": 0.021479713603818614,
+    "delta": 0.35083532219570407,
+    "delta_ci": {
+      "low": 0.35083532219570407,
+      "high": 0.35083532219570407,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "call_center",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9454545454545454,
+    "yolo": 0.5294117647058824,
+    "delta": 0.4160427807486631,
+    "delta_ci": {
+      "low": 0.4160427807486631,
+      "high": 0.4160427807486631,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "call_center",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.6968349002009967,
+    "yolo": 0.17476812681722426,
+    "delta": 0.5220667733837725,
+    "delta_ci": {
+      "low": 0.5220667733837725,
+      "high": 0.5220667733837725,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "call_center",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.3723150357995227,
+    "yolo": 0.050119331742243436,
+    "delta": 0.32219570405727926,
+    "delta_ci": {
+      "low": 0.32219570405727926,
+      "high": 0.32219570405727926,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "call_center",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9454545454545454,
+    "yolo": 0.4375,
+    "delta": 0.5079545454545454,
+    "delta_ci": {
+      "low": 0.5079545454545454,
+      "high": 0.5079545454545454,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "call_center",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.6968349002009967,
+    "yolo": 0.1906437669272993,
+    "delta": 0.5061911332736974,
+    "delta_ci": {
+      "low": 0.5061911332736974,
+      "high": 0.5061911332736974,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "call_center",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.3723150357995227,
+    "yolo": 0.021479713603818614,
+    "delta": 0.35083532219570407,
+    "delta_ci": {
+      "low": 0.35083532219570407,
+      "high": 0.35083532219570407,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "call_center",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9454545454545454,
+    "yolo": 0.5294117647058824,
+    "delta": 0.4160427807486631,
+    "delta_ci": {
+      "low": 0.4160427807486631,
+      "high": 0.4160427807486631,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "call_center",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.6968349002009967,
+    "yolo": 0.17476812681722426,
+    "delta": 0.5220667733837725,
+    "delta_ci": {
+      "low": 0.5220667733837725,
+      "high": 0.5220667733837725,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0,0.33)",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.7578947368421053,
+    "yolo": 0.49473684210526314,
+    "delta": 0.26315789473684215,
+    "delta_ci": {
+      "low": 0.10710851648351644,
+      "high": 0.4318661007667031,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0,0.33)",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9113924050632911,
+    "yolo": 0.9038461538461539,
+    "delta": 0.0075462512171372564,
+    "delta_ci": {
+      "low": -0.1280287569573284,
+      "high": 0.2738392857142856,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0,0.33)",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.7863751807526228,
+    "yolo": 0.696188483852531,
+    "delta": 0.09018669690009185,
+    "delta_ci": {
+      "low": -0.04427418402741543,
+      "high": 0.3429575349871117,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0,0.33)",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.7578947368421053,
+    "yolo": 0.42105263157894735,
+    "delta": 0.33684210526315794,
+    "delta_ci": {
+      "low": 0.20893967661691548,
+      "high": 0.47458686440677966,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0,0.33)",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9113924050632911,
+    "yolo": 0.8695652173913043,
+    "delta": 0.04182718767198679,
+    "delta_ci": {
+      "low": -0.14918478260869572,
+      "high": 0.18183460622485006,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0,0.33)",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.7863751807526228,
+    "yolo": 0.6255133782475808,
+    "delta": 0.160861802505042,
+    "delta_ci": {
+      "low": 0.03431788531339141,
+      "high": 0.3761696355440035,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.33,0.66)",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.6596534653465347,
+    "yolo": 0.19801980198019803,
+    "delta": 0.46163366336633666,
+    "delta_ci": {
+      "low": 0.2971739130434783,
+      "high": 0.5681981080158462,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.33,0.66)",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.915807560137457,
+    "yolo": 0.6504065040650406,
+    "delta": 0.2654010560724164,
+    "delta_ci": {
+      "low": 0.13542415650771858,
+      "high": 0.38792627842107386,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.33,0.66)",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.7984228568333431,
+    "yolo": 0.3662580237541582,
+    "delta": 0.4321648330791849,
+    "delta_ci": {
+      "low": 0.25622719676257444,
+      "high": 0.5635733849079143,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.33,0.66)",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.6596534653465347,
+    "yolo": 0.12004950495049505,
+    "delta": 0.5396039603960396,
+    "delta_ci": {
+      "low": 0.4198658862130933,
+      "high": 0.6245546526194071,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.33,0.66)",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.915807560137457,
+    "yolo": 0.7132352941176471,
+    "delta": 0.20257226601980993,
+    "delta_ci": {
+      "low": 0.03858448904960537,
+      "high": 0.29697734945624144,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.33,0.66)",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.7984228568333431,
+    "yolo": 0.33182393596477955,
+    "delta": 0.4665989208685636,
+    "delta_ci": {
+      "low": 0.31837219631759356,
+      "high": 0.5843240719355731,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.66,1]",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.40046838407494145,
+    "yolo": 0.08079625292740047,
+    "delta": 0.319672131147541,
+    "delta_ci": {
+      "low": 0.22991039900647406,
+      "high": 0.45850729298061715,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.66,1]",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.8837209302325582,
+    "yolo": 0.7931034482758621,
+    "delta": 0.09061748195669606,
+    "delta_ci": {
+      "low": -0.18317226820420635,
+      "high": 0.3371613396454462,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.66,1]",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.579813213724005,
+    "yolo": 0.17584603541623764,
+    "delta": 0.4039671783077673,
+    "delta_ci": {
+      "low": 0.3235209409080982,
+      "high": 0.49103105507924755,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.66,1]",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.40046838407494145,
+    "yolo": 0.05152224824355972,
+    "delta": 0.34894613583138173,
+    "delta_ci": {
+      "low": 0.26123297638731685,
+      "high": 0.4840553104999135,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.66,1]",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.8837209302325582,
+    "yolo": 0.8,
+    "delta": 0.08372093023255811,
+    "delta_ci": {
+      "low": -0.05435831929497271,
+      "high": 0.21804351138687106,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "circle_radius",
+    "key": "[0.66,1]",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.579813213724005,
+    "yolo": 0.1425938857102263,
+    "delta": 0.43721932801377866,
+    "delta_ci": {
+      "low": 0.3628807177213984,
+      "high": 0.5223902081124534,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "convenience_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.8823529411764706,
+    "yolo": 0.3176470588235294,
+    "delta": 0.5647058823529412,
+    "delta_ci": {
+      "low": 0.5647058823529412,
+      "high": 0.5647058823529412,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "convenience_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.9310344827586207,
+    "delta": 0.06896551724137934,
+    "delta_ci": {
+      "low": 0.06896551724137934,
+      "high": 0.06896551724137934,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "convenience_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.9448424098900112,
+    "yolo": 0.5528827567394627,
+    "delta": 0.3919596531505485,
+    "delta_ci": {
+      "low": 0.3919596531505485,
+      "high": 0.3919596531505485,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "convenience_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.8823529411764706,
+    "yolo": 0.3176470588235294,
+    "delta": 0.5647058823529412,
+    "delta_ci": {
+      "low": 0.5647058823529412,
+      "high": 0.5647058823529412,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "convenience_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.8181818181818182,
+    "delta": 0.18181818181818177,
+    "delta_ci": {
+      "low": 0.18181818181818177,
+      "high": 0.18181818181818177,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "convenience_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.9448424098900112,
+    "yolo": 0.39738762589457094,
+    "delta": 0.5474547839954402,
+    "delta_ci": {
+      "low": 0.5474547839954402,
+      "high": 0.5474547839954402,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "convenience_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.8823529411764706,
+    "yolo": 0.3176470588235294,
+    "delta": 0.5647058823529412,
+    "delta_ci": {
+      "low": 0.5647058823529412,
+      "high": 0.5647058823529412,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "convenience_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.9310344827586207,
+    "delta": 0.06896551724137934,
+    "delta_ci": {
+      "low": 0.06896551724137934,
+      "high": 0.06896551724137934,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "convenience_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.9448424098900112,
+    "yolo": 0.5528827567394627,
+    "delta": 0.3919596531505485,
+    "delta_ci": {
+      "low": 0.3919596531505485,
+      "high": 0.3919596531505485,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "convenience_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.8823529411764706,
+    "yolo": 0.3176470588235294,
+    "delta": 0.5647058823529412,
+    "delta_ci": {
+      "low": 0.5647058823529412,
+      "high": 0.5647058823529412,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "convenience_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.8181818181818182,
+    "delta": 0.18181818181818177,
+    "delta_ci": {
+      "low": 0.18181818181818177,
+      "high": 0.18181818181818177,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "convenience_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.9448424098900112,
+    "yolo": 0.39738762589457094,
+    "delta": 0.5474547839954402,
+    "delta_ci": {
+      "low": 0.5474547839954402,
+      "high": 0.5474547839954402,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "empty_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.9333333333333333,
+    "yolo": 0.13333333333333333,
+    "delta": 0.8,
+    "delta_ci": {
+      "low": 0.8,
+      "high": 0.8,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "empty_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.875,
+    "yolo": 1.0,
+    "delta": -0.125,
+    "delta_ci": {
+      "low": -0.125,
+      "high": -0.125,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "empty_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.9306930693069307,
+    "yolo": 0.2175951571264446,
+    "delta": 0.7130979121804861,
+    "delta_ci": {
+      "low": 0.7130979121804861,
+      "high": 0.7130979121804861,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "empty_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.9333333333333333,
+    "yolo": 0.06666666666666667,
+    "delta": 0.8666666666666667,
+    "delta_ci": {
+      "low": 0.8666666666666667,
+      "high": 0.8666666666666667,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "empty_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.875,
+    "yolo": 1.0,
+    "delta": -0.125,
+    "delta_ci": {
+      "low": -0.125,
+      "high": -0.125,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "empty_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.9306930693069307,
+    "yolo": 0.15219616200454722,
+    "delta": 0.7784969073023835,
+    "delta_ci": {
+      "low": 0.7784969073023835,
+      "high": 0.7784969073023835,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "empty_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.9333333333333333,
+    "yolo": 0.13333333333333333,
+    "delta": 0.8,
+    "delta_ci": {
+      "low": 0.8,
+      "high": 0.8,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "empty_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.875,
+    "yolo": 1.0,
+    "delta": -0.125,
+    "delta_ci": {
+      "low": -0.125,
+      "high": -0.125,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "empty_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.9306930693069307,
+    "yolo": 0.2175951571264446,
+    "delta": 0.7130979121804861,
+    "delta_ci": {
+      "low": 0.7130979121804861,
+      "high": 0.7130979121804861,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "empty_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.9333333333333333,
+    "yolo": 0.06666666666666667,
+    "delta": 0.8666666666666667,
+    "delta_ci": {
+      "low": 0.8666666666666667,
+      "high": 0.8666666666666667,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "empty_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.875,
+    "yolo": 1.0,
+    "delta": -0.125,
+    "delta_ci": {
+      "low": -0.125,
+      "high": -0.125,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "empty_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.9306930693069307,
+    "yolo": 0.15219616200454722,
+    "delta": 0.7784969073023835,
+    "delta_ci": {
+      "low": 0.7784969073023835,
+      "high": 0.7784969073023835,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.7522935779816514,
+    "yolo": 0.20642201834862386,
+    "delta": 0.5458715596330276,
+    "delta_ci": {
+      "low": 0.5458715596330276,
+      "high": 0.5458715596330276,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.8078817733990148,
+    "yolo": 0.6617647058823529,
+    "delta": 0.14611706751666187,
+    "delta_ci": {
+      "low": 0.14611706751666187,
+      "high": 0.14611706751666187,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.7474642803146231,
+    "yolo": 0.3821494764508742,
+    "delta": 0.36531480386374887,
+    "delta_ci": {
+      "low": 0.36531480386374887,
+      "high": 0.36531480386374887,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.7522935779816514,
+    "yolo": 0.14220183486238533,
+    "delta": 0.6100917431192661,
+    "delta_ci": {
+      "low": 0.6100917431192661,
+      "high": 0.6100917431192661,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.8078817733990148,
+    "yolo": 0.6078431372549019,
+    "delta": 0.20003863614411288,
+    "delta_ci": {
+      "low": 0.20003863614411288,
+      "high": 0.20003863614411288,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.7474642803146231,
+    "yolo": 0.33048362877112075,
+    "delta": 0.41698065154350233,
+    "delta_ci": {
+      "low": 0.41698065154350233,
+      "high": 0.41698065154350233,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.7522935779816514,
+    "yolo": 0.20642201834862386,
+    "delta": 0.5458715596330276,
+    "delta_ci": {
+      "low": 0.5458715596330276,
+      "high": 0.5458715596330276,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.8078817733990148,
+    "yolo": 0.6617647058823529,
+    "delta": 0.14611706751666187,
+    "delta_ci": {
+      "low": 0.14611706751666187,
+      "high": 0.14611706751666187,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.7474642803146231,
+    "yolo": 0.3821494764508742,
+    "delta": 0.36531480386374887,
+    "delta_ci": {
+      "low": 0.36531480386374887,
+      "high": 0.36531480386374887,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.7522935779816514,
+    "yolo": 0.14220183486238533,
+    "delta": 0.6100917431192661,
+    "delta_ci": {
+      "low": 0.6100917431192661,
+      "high": 0.6100917431192661,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.8078817733990148,
+    "yolo": 0.6078431372549019,
+    "delta": 0.20003863614411288,
+    "delta_ci": {
+      "low": 0.20003863614411288,
+      "high": 0.20003863614411288,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.7474642803146231,
+    "yolo": 0.33048362877112075,
+    "delta": 0.41698065154350233,
+    "delta_ci": {
+      "low": 0.41698065154350233,
+      "high": 0.41698065154350233,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition_setup",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.24390243902439024,
+    "yolo": 0.0975609756097561,
+    "delta": 0.14634146341463414,
+    "delta_ci": {
+      "low": 0.14634146341463414,
+      "high": 0.14634146341463414,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition_setup",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.7407407407407407,
+    "yolo": 0.8,
+    "delta": -0.059259259259259345,
+    "delta_ci": {
+      "low": -0.059259259259259345,
+      "high": -0.059259259259259345,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition_setup",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.37296606553831474,
+    "yolo": 0.24173568704421783,
+    "delta": 0.1312303784940969,
+    "delta_ci": {
+      "low": 0.1312303784940969,
+      "high": 0.1312303784940969,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition_setup",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.24390243902439024,
+    "yolo": 0.0,
+    "delta": 0.24390243902439024,
+    "delta_ci": {
+      "low": 0.24390243902439024,
+      "high": 0.24390243902439024,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition_setup",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.7407407407407407,
+    "yolo": null,
+    "delta": null,
+    "delta_ci": {
+      "low": null,
+      "high": null,
+      "finite": 0
+    }
+  },
+  {
+    "group": "scene",
+    "key": "exhibition_setup",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.37296606553831474,
+    "yolo": 0.047369439553741684,
+    "delta": 0.32559662598457306,
+    "delta_ci": {
+      "low": 0.32559662598457306,
+      "high": 0.32559662598457306,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition_setup",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.24390243902439024,
+    "yolo": 0.0975609756097561,
+    "delta": 0.14634146341463414,
+    "delta_ci": {
+      "low": 0.14634146341463414,
+      "high": 0.14634146341463414,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition_setup",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.7407407407407407,
+    "yolo": 0.8,
+    "delta": -0.059259259259259345,
+    "delta_ci": {
+      "low": -0.059259259259259345,
+      "high": -0.059259259259259345,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition_setup",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.37296606553831474,
+    "yolo": 0.24173568704421783,
+    "delta": 0.1312303784940969,
+    "delta_ci": {
+      "low": 0.1312303784940969,
+      "high": 0.1312303784940969,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition_setup",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.24390243902439024,
+    "yolo": 0.0,
+    "delta": 0.24390243902439024,
+    "delta_ci": {
+      "low": 0.24390243902439024,
+      "high": 0.24390243902439024,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition_setup",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.7407407407407407,
+    "yolo": null,
+    "delta": null,
+    "delta_ci": {
+      "low": null,
+      "high": null,
+      "finite": 0
+    }
+  },
+  {
+    "group": "clip",
+    "key": "exhibition_setup",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.37296606553831474,
+    "yolo": 0.047369439553741684,
+    "delta": 0.32559662598457306,
+    "delta_ci": {
+      "low": 0.32559662598457306,
+      "high": 0.32559662598457306,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "it_office",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.536697247706422,
+    "yolo": 0.20642201834862386,
+    "delta": 0.3302752293577982,
+    "delta_ci": {
+      "low": 0.3302752293577982,
+      "high": 0.3302752293577982,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "it_office",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9669421487603306,
+    "yolo": 0.7258064516129032,
+    "delta": 0.24113569714742733,
+    "delta_ci": {
+      "low": 0.24113569714742733,
+      "high": 0.24113569714742733,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "it_office",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.653641507283682,
+    "yolo": 0.2801604324631318,
+    "delta": 0.37348107482055015,
+    "delta_ci": {
+      "low": 0.37348107482055015,
+      "high": 0.37348107482055015,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "it_office",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.536697247706422,
+    "yolo": 0.10091743119266056,
+    "delta": 0.43577981651376146,
+    "delta_ci": {
+      "low": 0.43577981651376146,
+      "high": 0.43577981651376146,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "it_office",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9669421487603306,
+    "yolo": 0.9166666666666666,
+    "delta": 0.05027548209366395,
+    "delta_ci": {
+      "low": 0.05027548209366395,
+      "high": 0.05027548209366395,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "it_office",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.653641507283682,
+    "yolo": 0.31811634174214004,
+    "delta": 0.33552516554154194,
+    "delta_ci": {
+      "low": 0.33552516554154194,
+      "high": 0.33552516554154194,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "it_office",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.536697247706422,
+    "yolo": 0.20642201834862386,
+    "delta": 0.3302752293577982,
+    "delta_ci": {
+      "low": 0.3302752293577982,
+      "high": 0.3302752293577982,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "it_office",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9669421487603306,
+    "yolo": 0.7258064516129032,
+    "delta": 0.24113569714742733,
+    "delta_ci": {
+      "low": 0.24113569714742733,
+      "high": 0.24113569714742733,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "it_office",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.653641507283682,
+    "yolo": 0.2801604324631318,
+    "delta": 0.37348107482055015,
+    "delta_ci": {
+      "low": 0.37348107482055015,
+      "high": 0.37348107482055015,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "it_office",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.536697247706422,
+    "yolo": 0.10091743119266056,
+    "delta": 0.43577981651376146,
+    "delta_ci": {
+      "low": 0.43577981651376146,
+      "high": 0.43577981651376146,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "it_office",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9669421487603306,
+    "yolo": 0.9166666666666666,
+    "delta": 0.05027548209366395,
+    "delta_ci": {
+      "low": 0.05027548209366395,
+      "high": 0.05027548209366395,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "it_office",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.653641507283682,
+    "yolo": 0.31811634174214004,
+    "delta": 0.33552516554154194,
+    "delta_ci": {
+      "low": 0.33552516554154194,
+      "high": 0.33552516554154194,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "jewelry_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.873015873015873,
+    "yolo": 0.2857142857142857,
+    "delta": 0.5873015873015873,
+    "delta_ci": {
+      "low": 0.42857142857142855,
+      "high": 0.7857142857142857,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "jewelry_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9821428571428571,
+    "yolo": 0.6923076923076923,
+    "delta": 0.2898351648351648,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.30208333333333337,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "jewelry_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.9416157375883137,
+    "yolo": 0.3300689526317576,
+    "delta": 0.6115467849565561,
+    "delta_ci": {
+      "low": 0.4940286645004916,
+      "high": 0.7483071983968876,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "jewelry_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.873015873015873,
+    "yolo": 0.14285714285714285,
+    "delta": 0.7301587301587302,
+    "delta_ci": {
+      "low": 0.6571428571428571,
+      "high": 0.8214285714285714,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "jewelry_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9821428571428571,
+    "yolo": 0.9,
+    "delta": 0.08214285714285707,
+    "delta_ci": {
+      "low": -0.03125,
+      "high": 0.5,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "jewelry_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.9416157375883137,
+    "yolo": 0.28584569883191063,
+    "delta": 0.6557700387564032,
+    "delta_ci": {
+      "low": 0.4939694437951764,
+      "high": 0.8498333174514223,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.8571428571428571,
+    "yolo": 0.07142857142857142,
+    "delta": 0.7857142857142857,
+    "delta_ci": {
+      "low": 0.7857142857142857,
+      "high": 0.7857142857142857,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.9435432904992628,
+    "yolo": 0.19523609210237508,
+    "delta": 0.7483071983968876,
+    "delta_ci": {
+      "low": 0.7483071983968876,
+      "high": 0.7483071983968876,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.8571428571428571,
+    "yolo": 0.03571428571428571,
+    "delta": 0.8214285714285714,
+    "delta_ci": {
+      "low": 0.8214285714285714,
+      "high": 0.8214285714285714,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.5,
+    "delta": 0.5,
+    "delta_ci": {
+      "low": 0.5,
+      "high": 0.5,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.9435432904992628,
+    "yolo": 0.09370997304784044,
+    "delta": 0.8498333174514223,
+    "delta_ci": {
+      "low": 0.8498333174514223,
+      "high": 0.8498333174514223,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store_2",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.8857142857142857,
+    "yolo": 0.45714285714285713,
+    "delta": 0.42857142857142855,
+    "delta_ci": {
+      "low": 0.42857142857142855,
+      "high": 0.42857142857142855,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store_2",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.96875,
+    "yolo": 0.6666666666666666,
+    "delta": 0.30208333333333337,
+    "delta_ci": {
+      "low": 0.30208333333333337,
+      "high": 0.30208333333333337,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store_2",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.9431959009355774,
+    "yolo": 0.44916723643508577,
+    "delta": 0.4940286645004916,
+    "delta_ci": {
+      "low": 0.4940286645004916,
+      "high": 0.4940286645004916,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store_2",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.8857142857142857,
+    "yolo": 0.22857142857142856,
+    "delta": 0.6571428571428571,
+    "delta_ci": {
+      "low": 0.6571428571428571,
+      "high": 0.6571428571428571,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store_2",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.96875,
+    "yolo": 1.0,
+    "delta": -0.03125,
+    "delta_ci": {
+      "low": -0.03125,
+      "high": -0.03125,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "jewelry_store_2",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.9431959009355774,
+    "yolo": 0.449226457140401,
+    "delta": 0.4939694437951764,
+    "delta_ci": {
+      "low": 0.4939694437951764,
+      "high": 0.4939694437951764,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "kindergarten",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.5793650793650794,
+    "yolo": 0.10714285714285714,
+    "delta": 0.47222222222222227,
+    "delta_ci": {
+      "low": 0.47222222222222227,
+      "high": 0.47222222222222227,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "kindergarten",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.8588235294117647,
+    "yolo": 0.7714285714285715,
+    "delta": 0.08739495798319319,
+    "delta_ci": {
+      "low": 0.08739495798319319,
+      "high": 0.08739495798319319,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "kindergarten",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.7032379621334858,
+    "yolo": 0.37015993030706223,
+    "delta": 0.33307803182642354,
+    "delta_ci": {
+      "low": 0.33307803182642354,
+      "high": 0.33307803182642354,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "kindergarten",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.5793650793650794,
+    "yolo": 0.1111111111111111,
+    "delta": 0.4682539682539683,
+    "delta_ci": {
+      "low": 0.4682539682539683,
+      "high": 0.4682539682539683,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "kindergarten",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.8588235294117647,
+    "yolo": 0.7777777777777778,
+    "delta": 0.08104575163398686,
+    "delta_ci": {
+      "low": 0.08104575163398686,
+      "high": 0.08104575163398686,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "kindergarten",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.7032379621334858,
+    "yolo": 0.29327648219722546,
+    "delta": 0.4099614799362603,
+    "delta_ci": {
+      "low": 0.4099614799362603,
+      "high": 0.4099614799362603,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "kindergarten",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.5793650793650794,
+    "yolo": 0.10714285714285714,
+    "delta": 0.47222222222222227,
+    "delta_ci": {
+      "low": 0.47222222222222227,
+      "high": 0.47222222222222227,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "kindergarten",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.8588235294117647,
+    "yolo": 0.7714285714285715,
+    "delta": 0.08739495798319319,
+    "delta_ci": {
+      "low": 0.08739495798319319,
+      "high": 0.08739495798319319,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "kindergarten",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.7032379621334858,
+    "yolo": 0.37015993030706223,
+    "delta": 0.33307803182642354,
+    "delta_ci": {
+      "low": 0.33307803182642354,
+      "high": 0.33307803182642354,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "kindergarten",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.5793650793650794,
+    "yolo": 0.1111111111111111,
+    "delta": 0.4682539682539683,
+    "delta_ci": {
+      "low": 0.4682539682539683,
+      "high": 0.4682539682539683,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "kindergarten",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.8588235294117647,
+    "yolo": 0.7777777777777778,
+    "delta": 0.08104575163398686,
+    "delta_ci": {
+      "low": 0.08104575163398686,
+      "high": 0.08104575163398686,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "kindergarten",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.7032379621334858,
+    "yolo": 0.29327648219722546,
+    "delta": 0.4099614799362603,
+    "delta_ci": {
+      "low": 0.4099614799362603,
+      "high": 0.4099614799362603,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "large_office",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.2441860465116279,
+    "yolo": 0.19767441860465115,
+    "delta": 0.046511627906976744,
+    "delta_ci": {
+      "low": 0.022222222222222213,
+      "high": 0.07317073170731708,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "large_office",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.7777777777777778,
+    "yolo": 0.7727272727272727,
+    "delta": 0.005050505050505083,
+    "delta_ci": {
+      "low": -0.17500000000000004,
+      "high": 0.07739938080495357,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "large_office",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.49823243063084677,
+    "yolo": 0.3335996621176367,
+    "delta": 0.16463276851321007,
+    "delta_ci": {
+      "low": 0.04175807125967612,
+      "high": 0.2764346060364857,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "large_office",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.2441860465116279,
+    "yolo": 0.06976744186046512,
+    "delta": 0.17441860465116277,
+    "delta_ci": {
+      "low": 0.08888888888888888,
+      "high": 0.2682926829268293,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "large_office",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.7777777777777778,
+    "yolo": 0.6,
+    "delta": 0.1777777777777778,
+    "delta_ci": {
+      "low": -0.375,
+      "high": 0.2865497076023391,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "large_office",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.49823243063084677,
+    "yolo": 0.20397033767131176,
+    "delta": 0.294262092959535,
+    "delta_ci": {
+      "low": 0.11505191923291055,
+      "high": 0.46541476308659047,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.1111111111111111,
+    "yolo": 0.08888888888888889,
+    "delta": 0.022222222222222213,
+    "delta_ci": {
+      "low": 0.022222222222222213,
+      "high": 0.022222222222222213,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.625,
+    "yolo": 0.8,
+    "delta": -0.17500000000000004,
+    "delta_ci": {
+      "low": -0.17500000000000004,
+      "high": -0.17500000000000004,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.32941727520838443,
+    "yolo": 0.2876592039487083,
+    "delta": 0.04175807125967612,
+    "delta_ci": {
+      "low": 0.04175807125967612,
+      "high": 0.04175807125967612,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.1111111111111111,
+    "yolo": 0.022222222222222223,
+    "delta": 0.08888888888888888,
+    "delta_ci": {
+      "low": 0.08888888888888888,
+      "high": 0.08888888888888888,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.625,
+    "yolo": 1.0,
+    "delta": -0.375,
+    "delta_ci": {
+      "low": -0.375,
+      "high": -0.375,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.32941727520838443,
+    "yolo": 0.21436535597547388,
+    "delta": 0.11505191923291055,
+    "delta_ci": {
+      "low": 0.11505191923291055,
+      "high": 0.11505191923291055,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office_2",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.3902439024390244,
+    "yolo": 0.3170731707317073,
+    "delta": 0.07317073170731708,
+    "delta_ci": {
+      "low": 0.07317073170731708,
+      "high": 0.07317073170731708,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office_2",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.8421052631578947,
+    "yolo": 0.7647058823529411,
+    "delta": 0.07739938080495357,
+    "delta_ci": {
+      "low": 0.07739938080495357,
+      "high": 0.07739938080495357,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office_2",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.6894722434260108,
+    "yolo": 0.4130376373895251,
+    "delta": 0.2764346060364857,
+    "delta_ci": {
+      "low": 0.2764346060364857,
+      "high": 0.2764346060364857,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office_2",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.3902439024390244,
+    "yolo": 0.12195121951219512,
+    "delta": 0.2682926829268293,
+    "delta_ci": {
+      "low": 0.2682926829268293,
+      "high": 0.2682926829268293,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office_2",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.8421052631578947,
+    "yolo": 0.5555555555555556,
+    "delta": 0.2865497076023391,
+    "delta_ci": {
+      "low": 0.2865497076023391,
+      "high": 0.2865497076023391,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "large_office_2",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.6894722434260108,
+    "yolo": 0.2240574803394203,
+    "delta": 0.46541476308659047,
+    "delta_ci": {
+      "low": 0.46541476308659047,
+      "high": 0.46541476308659047,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "printing_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.1782178217821782,
+    "yolo": 0.09900990099009901,
+    "delta": 0.0792079207920792,
+    "delta_ci": {
+      "low": 0.0792079207920792,
+      "high": 0.0792079207920792,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "printing_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.6666666666666666,
+    "delta": 0.33333333333333337,
+    "delta_ci": {
+      "low": 0.33333333333333337,
+      "high": 0.33333333333333337,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "printing_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.3233996226660754,
+    "yolo": 0.2720381720361916,
+    "delta": 0.05136145062988384,
+    "delta_ci": {
+      "low": 0.05136145062988384,
+      "high": 0.05136145062988384,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "printing_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.1782178217821782,
+    "yolo": 0.0594059405940594,
+    "delta": 0.1188118811881188,
+    "delta_ci": {
+      "low": 0.1188118811881188,
+      "high": 0.1188118811881188,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "printing_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "printing_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.3233996226660754,
+    "yolo": 0.2815698943051487,
+    "delta": 0.04182972836092669,
+    "delta_ci": {
+      "low": 0.04182972836092669,
+      "high": 0.04182972836092669,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "printing_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.1782178217821782,
+    "yolo": 0.09900990099009901,
+    "delta": 0.0792079207920792,
+    "delta_ci": {
+      "low": 0.0792079207920792,
+      "high": 0.0792079207920792,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "printing_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 0.6666666666666666,
+    "delta": 0.33333333333333337,
+    "delta_ci": {
+      "low": 0.33333333333333337,
+      "high": 0.33333333333333337,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "printing_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.3233996226660754,
+    "yolo": 0.2720381720361916,
+    "delta": 0.05136145062988384,
+    "delta_ci": {
+      "low": 0.05136145062988384,
+      "high": 0.05136145062988384,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "printing_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.1782178217821782,
+    "yolo": 0.0594059405940594,
+    "delta": 0.1188118811881188,
+    "delta_ci": {
+      "low": 0.1188118811881188,
+      "high": 0.1188118811881188,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "printing_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 1.0,
+    "yolo": 1.0,
+    "delta": 0.0,
+    "delta_ci": {
+      "low": 0.0,
+      "high": 0.0,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "printing_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.3233996226660754,
+    "yolo": 0.2815698943051487,
+    "delta": 0.04182972836092669,
+    "delta_ci": {
+      "low": 0.04182972836092669,
+      "high": 0.04182972836092669,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "repair_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.5748031496062992,
+    "yolo": 0.4094488188976378,
+    "delta": 0.1653543307086614,
+    "delta_ci": {
+      "low": 0.1653543307086614,
+      "high": 0.1653543307086614,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "repair_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.8795180722891566,
+    "yolo": 0.8253968253968254,
+    "delta": 0.05412124689233122,
+    "delta_ci": {
+      "low": 0.05412124689233122,
+      "high": 0.05412124689233122,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "repair_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.639208989390774,
+    "yolo": 0.5359820620958297,
+    "delta": 0.10322692729494432,
+    "delta_ci": {
+      "low": 0.10322692729494432,
+      "high": 0.10322692729494432,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "repair_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.5748031496062992,
+    "yolo": 0.31496062992125984,
+    "delta": 0.25984251968503935,
+    "delta_ci": {
+      "low": 0.25984251968503935,
+      "high": 0.25984251968503935,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "repair_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.8795180722891566,
+    "yolo": 0.851063829787234,
+    "delta": 0.028454242501922522,
+    "delta_ci": {
+      "low": 0.028454242501922522,
+      "high": 0.028454242501922522,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "repair_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.639208989390774,
+    "yolo": 0.46264700863982816,
+    "delta": 0.1765619807509458,
+    "delta_ci": {
+      "low": 0.1765619807509458,
+      "high": 0.1765619807509458,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "repair_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.5748031496062992,
+    "yolo": 0.4094488188976378,
+    "delta": 0.1653543307086614,
+    "delta_ci": {
+      "low": 0.1653543307086614,
+      "high": 0.1653543307086614,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "repair_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.8795180722891566,
+    "yolo": 0.8253968253968254,
+    "delta": 0.05412124689233122,
+    "delta_ci": {
+      "low": 0.05412124689233122,
+      "high": 0.05412124689233122,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "repair_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.639208989390774,
+    "yolo": 0.5359820620958297,
+    "delta": 0.10322692729494432,
+    "delta_ci": {
+      "low": 0.10322692729494432,
+      "high": 0.10322692729494432,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "repair_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.5748031496062992,
+    "yolo": 0.31496062992125984,
+    "delta": 0.25984251968503935,
+    "delta_ci": {
+      "low": 0.25984251968503935,
+      "high": 0.25984251968503935,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "repair_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.8795180722891566,
+    "yolo": 0.851063829787234,
+    "delta": 0.028454242501922522,
+    "delta_ci": {
+      "low": 0.028454242501922522,
+      "high": 0.028454242501922522,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "repair_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.639208989390774,
+    "yolo": 0.46264700863982816,
+    "delta": 0.1765619807509458,
+    "delta_ci": {
+      "low": 0.1765619807509458,
+      "high": 0.1765619807509458,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "street_grocery",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.27848101265822783,
+    "yolo": 0.0759493670886076,
+    "delta": 0.20253164556962022,
+    "delta_ci": {
+      "low": 0.20253164556962022,
+      "high": 0.20253164556962022,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "street_grocery",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.7096774193548387,
+    "yolo": 0.8571428571428571,
+    "delta": -0.14746543778801835,
+    "delta_ci": {
+      "low": -0.14746543778801835,
+      "high": -0.14746543778801835,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "street_grocery",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.4732551787093482,
+    "yolo": 0.37562318179607457,
+    "delta": 0.09763199691327362,
+    "delta_ci": {
+      "low": 0.09763199691327362,
+      "high": 0.09763199691327362,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "street_grocery",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.27848101265822783,
+    "yolo": 0.012658227848101266,
+    "delta": 0.26582278481012656,
+    "delta_ci": {
+      "low": 0.26582278481012656,
+      "high": 0.26582278481012656,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "street_grocery",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.7096774193548387,
+    "yolo": 1.0,
+    "delta": -0.29032258064516125,
+    "delta_ci": {
+      "low": -0.29032258064516125,
+      "high": -0.29032258064516125,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "street_grocery",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.4732551787093482,
+    "yolo": 0.1916881672563327,
+    "delta": 0.2815670114530155,
+    "delta_ci": {
+      "low": 0.2815670114530155,
+      "high": 0.2815670114530155,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "street_grocery",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.27848101265822783,
+    "yolo": 0.0759493670886076,
+    "delta": 0.20253164556962022,
+    "delta_ci": {
+      "low": 0.20253164556962022,
+      "high": 0.20253164556962022,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "street_grocery",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.7096774193548387,
+    "yolo": 0.8571428571428571,
+    "delta": -0.14746543778801835,
+    "delta_ci": {
+      "low": -0.14746543778801835,
+      "high": -0.14746543778801835,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "street_grocery",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.4732551787093482,
+    "yolo": 0.37562318179607457,
+    "delta": 0.09763199691327362,
+    "delta_ci": {
+      "low": 0.09763199691327362,
+      "high": 0.09763199691327362,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "street_grocery",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.27848101265822783,
+    "yolo": 0.012658227848101266,
+    "delta": 0.26582278481012656,
+    "delta_ci": {
+      "low": 0.26582278481012656,
+      "high": 0.26582278481012656,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "street_grocery",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.7096774193548387,
+    "yolo": 1.0,
+    "delta": -0.29032258064516125,
+    "delta_ci": {
+      "low": -0.29032258064516125,
+      "high": -0.29032258064516125,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "street_grocery",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.4732551787093482,
+    "yolo": 0.1916881672563327,
+    "delta": 0.2815670114530155,
+    "delta_ci": {
+      "low": 0.2815670114530155,
+      "high": 0.2815670114530155,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "tech_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.5555555555555556,
+    "yolo": 0.1111111111111111,
+    "delta": 0.4444444444444445,
+    "delta_ci": {
+      "low": 0.4444444444444445,
+      "high": 0.4444444444444445,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "tech_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.967741935483871,
+    "yolo": 1.0,
+    "delta": -0.032258064516129004,
+    "delta_ci": {
+      "low": -0.032258064516129004,
+      "high": -0.032258064516129004,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "tech_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.7020372162381346,
+    "yolo": 0.18062647142530383,
+    "delta": 0.5214107448128308,
+    "delta_ci": {
+      "low": 0.5214107448128308,
+      "high": 0.5214107448128308,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "tech_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.5555555555555556,
+    "yolo": 0.018518518518518517,
+    "delta": 0.5370370370370371,
+    "delta_ci": {
+      "low": 0.5370370370370371,
+      "high": 0.5370370370370371,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "tech_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.967741935483871,
+    "yolo": 1.0,
+    "delta": -0.032258064516129004,
+    "delta_ci": {
+      "low": -0.032258064516129004,
+      "high": -0.032258064516129004,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "tech_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.7020372162381346,
+    "yolo": 0.06669755792619349,
+    "delta": 0.6353396583119412,
+    "delta_ci": {
+      "low": 0.6353396583119412,
+      "high": 0.6353396583119412,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "tech_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.5555555555555556,
+    "yolo": 0.1111111111111111,
+    "delta": 0.4444444444444445,
+    "delta_ci": {
+      "low": 0.4444444444444445,
+      "high": 0.4444444444444445,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "tech_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.967741935483871,
+    "yolo": 1.0,
+    "delta": -0.032258064516129004,
+    "delta_ci": {
+      "low": -0.032258064516129004,
+      "high": -0.032258064516129004,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "tech_store",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.7020372162381346,
+    "yolo": 0.18062647142530383,
+    "delta": 0.5214107448128308,
+    "delta_ci": {
+      "low": 0.5214107448128308,
+      "high": 0.5214107448128308,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "tech_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.5555555555555556,
+    "yolo": 0.018518518518518517,
+    "delta": 0.5370370370370371,
+    "delta_ci": {
+      "low": 0.5370370370370371,
+      "high": 0.5370370370370371,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "tech_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.967741935483871,
+    "yolo": 1.0,
+    "delta": -0.032258064516129004,
+    "delta_ci": {
+      "low": -0.032258064516129004,
+      "high": -0.032258064516129004,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "tech_store",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.7020372162381346,
+    "yolo": 0.06669755792619349,
+    "delta": 0.6353396583119412,
+    "delta_ci": {
+      "low": 0.6353396583119412,
+      "high": 0.6353396583119412,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "warehouse",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.6554621848739496,
+    "yolo": 0.05042016806722689,
+    "delta": 0.6050420168067226,
+    "delta_ci": {
+      "low": 0.6050420168067226,
+      "high": 0.6050420168067226,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "warehouse",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9397590361445783,
+    "yolo": 0.6666666666666666,
+    "delta": 0.2730923694779117,
+    "delta_ci": {
+      "low": 0.2730923694779117,
+      "high": 0.2730923694779117,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "warehouse",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.8341945493135227,
+    "yolo": 0.18944979001937903,
+    "delta": 0.6447447592941437,
+    "delta_ci": {
+      "low": 0.6447447592941437,
+      "high": 0.6447447592941437,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "warehouse",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.6554621848739496,
+    "yolo": 0.008403361344537815,
+    "delta": 0.6470588235294118,
+    "delta_ci": {
+      "low": 0.6470588235294118,
+      "high": 0.6470588235294118,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "warehouse",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9397590361445783,
+    "yolo": 1.0,
+    "delta": -0.06024096385542166,
+    "delta_ci": {
+      "low": -0.06024096385542166,
+      "high": -0.06024096385542166,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "scene",
+    "key": "warehouse",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.8341945493135227,
+    "yolo": 0.07675339485736167,
+    "delta": 0.757441154456161,
+    "delta_ci": {
+      "low": 0.757441154456161,
+      "high": 0.757441154456161,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "warehouse",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "recall",
+    "rapid": 0.6554621848739496,
+    "yolo": 0.05042016806722689,
+    "delta": 0.6050420168067226,
+    "delta_ci": {
+      "low": 0.6050420168067226,
+      "high": 0.6050420168067226,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "warehouse",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "precision",
+    "rapid": 0.9397590361445783,
+    "yolo": 0.6666666666666666,
+    "delta": 0.2730923694779117,
+    "delta_ci": {
+      "low": 0.2730923694779117,
+      "high": 0.2730923694779117,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "warehouse",
+    "iou": 0.5,
+    "baseline": "yolo1024",
+    "role": "primary",
+    "metric": "AP50",
+    "rapid": 0.8341945493135227,
+    "yolo": 0.18944979001937903,
+    "delta": 0.6447447592941437,
+    "delta_ci": {
+      "low": 0.6447447592941437,
+      "high": 0.6447447592941437,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "warehouse",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "recall",
+    "rapid": 0.6554621848739496,
+    "yolo": 0.008403361344537815,
+    "delta": 0.6470588235294118,
+    "delta_ci": {
+      "low": 0.6470588235294118,
+      "high": 0.6470588235294118,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "warehouse",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "precision",
+    "rapid": 0.9397590361445783,
+    "yolo": 1.0,
+    "delta": -0.06024096385542166,
+    "delta_ci": {
+      "low": -0.06024096385542166,
+      "high": -0.06024096385542166,
+      "finite": 1000
+    }
+  },
+  {
+    "group": "clip",
+    "key": "warehouse",
+    "iou": 0.5,
+    "baseline": "yolo640",
+    "role": "secondary",
+    "metric": "AP50",
+    "rapid": 0.8341945493135227,
+    "yolo": 0.07675339485736167,
+    "delta": 0.757441154456161,
+    "delta_ci": {
+      "low": 0.757441154456161,
+      "high": 0.757441154456161,
+      "finite": 1000
+    }
+  }
+]

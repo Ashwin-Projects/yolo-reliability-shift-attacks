@@ -1,0 +1,11 @@
+{
+  "version": {
+    "schema": 1,
+    "protocol": "753054bbcea6e38926d152a2340866cab989905e425b4288967e25ce616815ff",
+    "manifest": "7d7b991b4947b3c6217643036a7c3d35acb538efbc3cb20dcbc6013aeada5359",
+    "checkpoint": "9da85a06000d66856c43c0b10629b35eedde09b0d91f5544478c6a4833a4813e"
+  },
+  "decision": "ACCEPT",
+  "seed": 2026,
+  "resamples": 1000
+}

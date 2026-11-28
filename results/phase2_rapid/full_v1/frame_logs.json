@@ -1,0 +1,6761 @@
+[
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 9,
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 99
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 6.875,
+    "file_name": "frames/call_center/call_center_000017.jpg",
+    "image_id": "call_center_000017",
+    "image_sha256": "43cb5b0dbec42437ab47e7522d364aed855cb8d17dbff9754e97c6f5671c47ba",
+    "sample_id": 1,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": false,
+        "returned": 29
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 67
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 117
+      }
+    },
+    "elapsed_seconds": 3.938000000000102,
+    "file_name": "frames/convenience_store/convenience_store_000033.jpg",
+    "image_id": "convenience_store_000033",
+    "image_sha256": "dae6400013d3d00597d188b5cee8e2e2a12727ec3101eb44981402d2c273db65",
+    "sample_id": 2,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 20
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 14
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 6
+      }
+    },
+    "elapsed_seconds": 3.875,
+    "file_name": "frames/empty_store/empty_store_000024.jpg",
+    "image_id": "empty_store_000024",
+    "image_sha256": "1af3228bb17042fd4454c1968ede0142cb8b9ff094a7c8440d25ed74b5a7159c",
+    "sample_id": 3,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 48
+        },
+        "reached_cap": false,
+        "returned": 83
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 59
+        },
+        "reached_cap": false,
+        "returned": 261
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 26
+        },
+        "reached_cap": false,
+        "returned": 143
+      }
+    },
+    "elapsed_seconds": 5.796999999999571,
+    "file_name": "frames/exhibition/exhibition_000039.jpg",
+    "image_id": "exhibition_000039",
+    "image_sha256": "0379ecde5ad0599eca8a4413f3e750bd1dc34cdac5d80f730fe8aa66f675c09d",
+    "sample_id": 4,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 8,
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 27
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 25
+        },
+        "reached_cap": false,
+        "returned": 120
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 111
+      }
+    },
+    "elapsed_seconds": 4.125,
+    "file_name": "frames/exhibition_setup/exhibition_setup_001242.jpg",
+    "image_id": "exhibition_setup_001242",
+    "image_sha256": "597fa4a64072d4594a7bd86683c50936889e928a2b532303064232b574276619",
+    "sample_id": 5,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 41
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 15
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.171999999999571,
+    "file_name": "frames/it_office/it_office_000084.jpg",
+    "image_id": "it_office_000084",
+    "image_sha256": "a69529229f7c442a6c89b0237df6386306e242106866bc994259dadefac724ab",
+    "sample_id": 6,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 37
+        },
+        "reached_cap": false,
+        "returned": 48
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 84
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 56
+      }
+    },
+    "elapsed_seconds": 4.45299999999952,
+    "file_name": "frames/jewelry_store/jewelry_store_000056.jpg",
+    "image_id": "jewelry_store_000056",
+    "image_sha256": "accfb8d77f0ca2ce4190b74badae26822c3b400537b3acf23edf0fb74713d9aa",
+    "sample_id": 7,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 2,
+          "outside_roi": 28
+        },
+        "reached_cap": false,
+        "returned": 43
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 20
+        },
+        "reached_cap": false,
+        "returned": 108
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 59
+      }
+    },
+    "elapsed_seconds": 3.95299999999952,
+    "file_name": "frames/jewelry_store_2/jewelry_store_2_000904.jpg",
+    "image_id": "jewelry_store_2_000904",
+    "image_sha256": "56702ca9abb1736c71034bdea0c04449d9ad8058cf690154b843401083139a16",
+    "sample_id": 8,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": false,
+        "returned": 54
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 46
+        },
+        "reached_cap": false,
+        "returned": 180
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 44
+        },
+        "reached_cap": false,
+        "returned": 215
+      }
+    },
+    "elapsed_seconds": 5.014999999999418,
+    "file_name": "frames/kindergarten/kindergarten_000025.jpg",
+    "image_id": "kindergarten_000025",
+    "image_sha256": "73b4dc4318de0474c47acda60f63ce4de80c2d5652b1cd90d07657c8bcbf8f55",
+    "sample_id": 9,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": false,
+        "returned": 22
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": false,
+        "returned": 193
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 33
+        },
+        "reached_cap": false,
+        "returned": 187
+      }
+    },
+    "elapsed_seconds": 3.655999999999949,
+    "file_name": "frames/large_office/large_office_000626.jpg",
+    "image_id": "large_office_000626",
+    "image_sha256": "7eeccdafcf4de521c55e173ce384d85c5a1a4b5fe34fe9d3fb301709cd5b8b87",
+    "sample_id": 10,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 22
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": false,
+        "returned": 220
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 32
+        },
+        "reached_cap": false,
+        "returned": 187
+      }
+    },
+    "elapsed_seconds": 3.688000000000102,
+    "file_name": "frames/large_office_2/large_office_2_003148.jpg",
+    "image_id": "large_office_2_003148",
+    "image_sha256": "d0cf2681f95a0825af03ea2345e934892238bde274d7503ba283a3a6b58f7db2",
+    "sample_id": 11,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 92
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 136
+      }
+    },
+    "elapsed_seconds": 3.655999999999949,
+    "file_name": "frames/printing_store/printing_store_000027.jpg",
+    "image_id": "printing_store_000027",
+    "image_sha256": "807db392bafbc0dfdf85cdb67b09da4c87696c4b7a2428148afa98eb5fcb6dc2",
+    "sample_id": 12,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 12
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 180
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 235
+      }
+    },
+    "elapsed_seconds": 3.532000000000153,
+    "file_name": "frames/repair_store/repair_store_000006.jpg",
+    "image_id": "repair_store_000006",
+    "image_sha256": "1f041da0a013afaa3d736a95cb52679f5ce54322aadc89f13287a8bfa54bd6d9",
+    "sample_id": 13,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 16
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 35
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 11
+      }
+    },
+    "elapsed_seconds": 3.6409999999996217,
+    "file_name": "frames/street_grocery/street_grocery_000012.jpg",
+    "image_id": "street_grocery_000012",
+    "image_sha256": "a675c3962a629ca26cbe1e7a07029ae90369b572a905a8ac6def96a70ba4e76a",
+    "sample_id": 14,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 1,
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 18
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 42
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 24
+      }
+    },
+    "elapsed_seconds": 3.655999999999949,
+    "file_name": "frames/tech_store/tech_store_000056.jpg",
+    "image_id": "tech_store_000056",
+    "image_sha256": "822ea92d3e6a0bde3ad38490db1024748e9249f55c385bb748e3f7a2cf236f31",
+    "sample_id": 15,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 7,
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 36
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 21
+        },
+        "reached_cap": false,
+        "returned": 139
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 16
+        },
+        "reached_cap": false,
+        "returned": 212
+      }
+    },
+    "elapsed_seconds": 4.188000000000102,
+    "file_name": "frames/warehouse/warehouse_000466.jpg",
+    "image_id": "warehouse_000466",
+    "image_sha256": "cc86f6a48ee4775815c7f79838ea0192a51f7531b27c7ef5b3852d415d700ab3",
+    "sample_id": 16,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 9,
+          "outside_roi": 14
+        },
+        "reached_cap": false,
+        "returned": 111
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 12
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 6.280999999999949,
+    "file_name": "frames/call_center/call_center_000077.jpg",
+    "image_id": "call_center_000077",
+    "image_sha256": "a609c4e7539611207f10007d4fb2b971934d3775b4720ee54ded98714fb539de",
+    "sample_id": 17,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": false,
+        "returned": 22
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 61
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 134
+      }
+    },
+    "elapsed_seconds": 3.780999999999949,
+    "file_name": "frames/convenience_store/convenience_store_000109.jpg",
+    "image_id": "convenience_store_000109",
+    "image_sha256": "0ece0d5f3b2525f7406b6436cb79c71b0b3d9228f73156227b60a4fbec0391cf",
+    "sample_id": 18,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 21
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 13
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 7
+      }
+    },
+    "elapsed_seconds": 3.9530000000004293,
+    "file_name": "frames/empty_store/empty_store_000044.jpg",
+    "image_id": "empty_store_000044",
+    "image_sha256": "c625e12095573c02c9a2e20bc48bdcd40f4b6d50c088241464329021ba7d30d7",
+    "sample_id": 19,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 65
+        },
+        "reached_cap": false,
+        "returned": 98
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 78
+        },
+        "reached_cap": false,
+        "returned": 290
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 16
+        },
+        "reached_cap": false,
+        "returned": 131
+      }
+    },
+    "elapsed_seconds": 5.92200000000048,
+    "file_name": "frames/exhibition/exhibition_000071.jpg",
+    "image_id": "exhibition_000071",
+    "image_sha256": "e19da646afeaa08ec5bcfe27de3772c5e1ea87a58ff389d357e84d53cd2db126",
+    "sample_id": 20,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 9,
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 48
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 24
+        },
+        "reached_cap": false,
+        "returned": 124
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 4
+        },
+        "reached_cap": false,
+        "returned": 159
+      }
+    },
+    "elapsed_seconds": 4.469000000000051,
+    "file_name": "frames/exhibition_setup/exhibition_setup_001422.jpg",
+    "image_id": "exhibition_setup_001422",
+    "image_sha256": "b55426286b949fab8531306f09dffa55e05e245663e949fd32308efed18fa2ec",
+    "sample_id": 21,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 52
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 18
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.29700000000048,
+    "file_name": "frames/it_office/it_office_000120.jpg",
+    "image_id": "it_office_000120",
+    "image_sha256": "e10b349596b8130ceb55507ec3f4370006fd8ae2533ba34daaf8b4910eafd826",
+    "sample_id": 22,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 25
+        },
+        "reached_cap": false,
+        "returned": 40
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 57
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 32
+      }
+    },
+    "elapsed_seconds": 4.0,
+    "file_name": "frames/jewelry_store/jewelry_store_000095.jpg",
+    "image_id": "jewelry_store_000095",
+    "image_sha256": "5bac630f4c27ad932bfdeb78759ac8e91308f259d1b33b632a745108f8128743",
+    "sample_id": 23,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 2,
+          "outside_roi": 43
+        },
+        "reached_cap": false,
+        "returned": 57
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 27
+        },
+        "reached_cap": false,
+        "returned": 119
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 36
+      }
+    },
+    "elapsed_seconds": 3.844000000000051,
+    "file_name": "frames/jewelry_store_2/jewelry_store_2_001003.jpg",
+    "image_id": "jewelry_store_2_001003",
+    "image_sha256": "12dde3fa9ce265cadd2c9d021855e495bca37125e8369aa6001cac3887fa799f",
+    "sample_id": 24,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 55
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 35
+        },
+        "reached_cap": false,
+        "returned": 156
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 46
+        },
+        "reached_cap": false,
+        "returned": 253
+      }
+    },
+    "elapsed_seconds": 2.688000000000102,
+    "file_name": "frames/kindergarten/kindergarten_000064.jpg",
+    "image_id": "kindergarten_000064",
+    "image_sha256": "6f61882e71c9fd6fa14882931599f4dd9c46fe354e559f39b9d8097f9aef6e53",
+    "sample_id": 25,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 21
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 18
+        },
+        "reached_cap": false,
+        "returned": 275
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 30
+        },
+        "reached_cap": false,
+        "returned": 208
+      }
+    },
+    "elapsed_seconds": 2.282000000000153,
+    "file_name": "frames/large_office/large_office_000682.jpg",
+    "image_id": "large_office_000682",
+    "image_sha256": "28075a08c8669379b4629d3685259e656be4c73aff0c78cfa08f717954c2dcd2",
+    "sample_id": 26,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": false,
+        "returned": 23
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 12
+        },
+        "reached_cap": false,
+        "returned": 232
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 27
+        },
+        "reached_cap": false,
+        "returned": 150
+      }
+    },
+    "elapsed_seconds": 3.719000000000051,
+    "file_name": "frames/large_office_2/large_office_2_003160.jpg",
+    "image_id": "large_office_2_003160",
+    "image_sha256": "a340ecadbb574cc85778bfeaae2dae24587c2742ea1b4edc50097ae1d337a191",
+    "sample_id": 27,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 11
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 79
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 146
+      }
+    },
+    "elapsed_seconds": 3.54700000000048,
+    "file_name": "frames/printing_store/printing_store_000152.jpg",
+    "image_id": "printing_store_000152",
+    "image_sha256": "330000ff4b961ea96a6639e89f40e543aeb60f20787cce62097bec49ca167fcc",
+    "sample_id": 28,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 10
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 165
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 217
+      }
+    },
+    "elapsed_seconds": 3.5780000000004293,
+    "file_name": "frames/repair_store/repair_store_000097.jpg",
+    "image_id": "repair_store_000097",
+    "image_sha256": "78b9cfe9684054d335d780aa5b01782caee5d1dc803f17aaf5bf27e09eacbb68",
+    "sample_id": 29,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 17
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 38
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 46
+      }
+    },
+    "elapsed_seconds": 3.719000000000051,
+    "file_name": "frames/street_grocery/street_grocery_000034.jpg",
+    "image_id": "street_grocery_000034",
+    "image_sha256": "7963dff3eec70424babf2406c12e28948ff886b91eefe072de9a00fcf91123ab",
+    "sample_id": 30,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 15
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 48
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 42
+      }
+    },
+    "elapsed_seconds": 3.811999999999898,
+    "file_name": "frames/tech_store/tech_store_000126.jpg",
+    "image_id": "tech_store_000126",
+    "image_sha256": "db9798bf400e6233663ba0c06c24fc96575239cb1ea4b3029d5777696cdec79c",
+    "sample_id": 31,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 8,
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 41
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 22
+        },
+        "reached_cap": false,
+        "returned": 132
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": false,
+        "returned": 165
+      }
+    },
+    "elapsed_seconds": 4.359000000000378,
+    "file_name": "frames/warehouse/warehouse_000506.jpg",
+    "image_id": "warehouse_000506",
+    "image_sha256": "eaa5368906b837a39c966e9f58eeddaa91466fc420f41d1c5f7ab333dd26a564",
+    "sample_id": 32,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 9,
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 99
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 15
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 12
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 6.875,
+    "file_name": "frames/call_center/call_center_000105.jpg",
+    "image_id": "call_center_000105",
+    "image_sha256": "527513f2840ec2018e7459f0c8a9ad83236654801a9048f7601a29aa5dff3cc1",
+    "sample_id": 33,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 24
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 89
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 129
+      }
+    },
+    "elapsed_seconds": 3.79700000000048,
+    "file_name": "frames/convenience_store/convenience_store_000157.jpg",
+    "image_id": "convenience_store_000157",
+    "image_sha256": "f120dd86d98ec48c1189977c33b643cd1bdb06e29c0b376017bcf601dc8c77c9",
+    "sample_id": 34,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 21
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 16
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 12
+      }
+    },
+    "elapsed_seconds": 3.967999999999847,
+    "file_name": "frames/empty_store/empty_store_000072.jpg",
+    "image_id": "empty_store_000072",
+    "image_sha256": "50f9e0d49b317ca392622e00b6c05d0401443678d452fe258798b7a1fe8c6605",
+    "sample_id": 35,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 69
+        },
+        "reached_cap": false,
+        "returned": 105
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 71
+        },
+        "reached_cap": false,
+        "returned": 260
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 23
+        },
+        "reached_cap": false,
+        "returned": 136
+      }
+    },
+    "elapsed_seconds": 6.469000000000051,
+    "file_name": "frames/exhibition/exhibition_000110.jpg",
+    "image_id": "exhibition_000110",
+    "image_sha256": "fcefc6a32f28ef7a8b8ffc77817b7811847daf70ca51c4e521ec7445beb6dc71",
+    "sample_id": 36,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 10,
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 41
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 26
+        },
+        "reached_cap": false,
+        "returned": 180
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 4
+        },
+        "reached_cap": false,
+        "returned": 123
+      }
+    },
+    "elapsed_seconds": 4.360000000000582,
+    "file_name": "frames/exhibition_setup/exhibition_setup_001535.jpg",
+    "image_id": "exhibition_setup_001535",
+    "image_sha256": "a66989a50c6d5d430906f12dffa6fd1d1d9ff9aad0f9bba52cdf713a9301a4c8",
+    "sample_id": 37,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 58
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.54700000000048,
+    "file_name": "frames/it_office/it_office_000161.jpg",
+    "image_id": "it_office_000161",
+    "image_sha256": "6b66d83468f2bf4b138e69b07b600142a7329116ae20232b20cb69c314a4c4fd",
+    "sample_id": 38,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 50
+        },
+        "reached_cap": false,
+        "returned": 68
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 44
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 29
+      }
+    },
+    "elapsed_seconds": 4.609999999999673,
+    "file_name": "frames/jewelry_store/jewelry_store_000188.jpg",
+    "image_id": "jewelry_store_000188",
+    "image_sha256": "203ddf9947054868a94290066d71d317eeb38f7db9bf147019df40ee1dcc75df",
+    "sample_id": 39,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 57
+        },
+        "reached_cap": false,
+        "returned": 70
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 20
+        },
+        "reached_cap": false,
+        "returned": 111
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 61
+      }
+    },
+    "elapsed_seconds": 4.015999999999622,
+    "file_name": "frames/jewelry_store_2/jewelry_store_2_001056.jpg",
+    "image_id": "jewelry_store_2_001056",
+    "image_sha256": "78da81ef4d8de9f142c04aad88bc211540a26edb2b91d1f466a2db73b4ef4722",
+    "sample_id": 40,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": false,
+        "returned": 41
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 33
+        },
+        "reached_cap": false,
+        "returned": 207
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 46
+        },
+        "reached_cap": false,
+        "returned": 284
+      }
+    },
+    "elapsed_seconds": 2.219000000000051,
+    "file_name": "frames/kindergarten/kindergarten_000116.jpg",
+    "image_id": "kindergarten_000116",
+    "image_sha256": "f89dbd298ce6977d2c7d74fa8175455762b0e527c748706a5313e10739543206",
+    "sample_id": 41,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": false,
+        "returned": 30
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 16
+        },
+        "reached_cap": false,
+        "returned": 211
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 29
+        },
+        "reached_cap": false,
+        "returned": 193
+      }
+    },
+    "elapsed_seconds": 1.9529999999995198,
+    "file_name": "frames/large_office/large_office_000739.jpg",
+    "image_id": "large_office_000739",
+    "image_sha256": "fc15a1f5a94a76954449650c543dd2174fdc3d37f6b6c5da0d846dd215514aa1",
+    "sample_id": 42,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 24
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 16
+        },
+        "reached_cap": false,
+        "returned": 234
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 27
+        },
+        "reached_cap": false,
+        "returned": 171
+      }
+    },
+    "elapsed_seconds": 3.6409999999996217,
+    "file_name": "frames/large_office_2/large_office_2_003225.jpg",
+    "image_id": "large_office_2_003225",
+    "image_sha256": "47a4caa20af726b843e0d32e4c616b7af76552c2bb80c26a400374ace09add84",
+    "sample_id": 43,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 13
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 4
+        },
+        "reached_cap": false,
+        "returned": 88
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 146
+      }
+    },
+    "elapsed_seconds": 3.655999999999949,
+    "file_name": "frames/printing_store/printing_store_000198.jpg",
+    "image_id": "printing_store_000198",
+    "image_sha256": "83f151fb677df2e23aa7e916fe8d8ba5aede2e4e61f8f3a93690bbc34d9e7e4c",
+    "sample_id": 44,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 14
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 182
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 205
+      }
+    },
+    "elapsed_seconds": 3.592999999999847,
+    "file_name": "frames/repair_store/repair_store_000156.jpg",
+    "image_id": "repair_store_000156",
+    "image_sha256": "d256cb0dff8e00b2ffe7ab9837661b0683bbde4f5bc5b85ac716608735eab125",
+    "sample_id": 45,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 16
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 55
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 66
+      }
+    },
+    "elapsed_seconds": 3.719000000000051,
+    "file_name": "frames/street_grocery/street_grocery_000049.jpg",
+    "image_id": "street_grocery_000049",
+    "image_sha256": "92f41be644d7b1a7275d0e23fcf6ca31d2abe268ca951d451b133910dd01c128",
+    "sample_id": 46,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 14
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 36
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 28
+      }
+    },
+    "elapsed_seconds": 2.407000000000153,
+    "file_name": "frames/tech_store/tech_store_000149.jpg",
+    "image_id": "tech_store_000149",
+    "image_sha256": "865391b4d5c340dc212be01da520e7a3003fe70d8047118dff2956e5eb7ea204",
+    "sample_id": 47,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 8,
+          "outside_roi": 9
+        },
+        "reached_cap": false,
+        "returned": 48
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 24
+        },
+        "reached_cap": false,
+        "returned": 140
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 128
+      }
+    },
+    "elapsed_seconds": 2.4530000000004293,
+    "file_name": "frames/warehouse/warehouse_000546.jpg",
+    "image_id": "warehouse_000546",
+    "image_sha256": "ffddac1e3eeb991c851196f2d7cb88b706f0f343a694cdfc88f25e3d33f3bae6",
+    "sample_id": 48,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 9,
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 98
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.875,
+    "file_name": "frames/call_center/call_center_000125.jpg",
+    "image_id": "call_center_000125",
+    "image_sha256": "f9fc19b66aaddfe71d912fe0ec8de6c1d0b4bde0d3aadf7ae17b3179519b2158",
+    "sample_id": 49,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": false,
+        "returned": 24
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 52
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 141
+      }
+    },
+    "elapsed_seconds": 3.875,
+    "file_name": "frames/convenience_store/convenience_store_000232.jpg",
+    "image_id": "convenience_store_000232",
+    "image_sha256": "909f6953309d2b43c7fb1f9dc4bf09f6704a02a2932a9526af37381882321d4e",
+    "sample_id": 50,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 21
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 11
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 12
+      }
+    },
+    "elapsed_seconds": 3.875,
+    "file_name": "frames/empty_store/empty_store_000082.jpg",
+    "image_id": "empty_store_000082",
+    "image_sha256": "27c94a1d8dccb96e22ef09462aec2938c3e05da1caa74b44f1c49b48edd26e35",
+    "sample_id": 51,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 78
+        },
+        "reached_cap": false,
+        "returned": 111
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 108
+        },
+        "reached_cap": false,
+        "returned": 252
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 38
+        },
+        "reached_cap": false,
+        "returned": 122
+      }
+    },
+    "elapsed_seconds": 7.094000000000051,
+    "file_name": "frames/exhibition/exhibition_000153.jpg",
+    "image_id": "exhibition_000153",
+    "image_sha256": "0fadf14dabe0ddb791cb84dc8acc5433766a030c7222cccf1f372ca8b27be243",
+    "sample_id": 52,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 11
+        },
+        "reached_cap": false,
+        "returned": 35
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 22
+        },
+        "reached_cap": false,
+        "returned": 157
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 4
+        },
+        "reached_cap": false,
+        "returned": 153
+      }
+    },
+    "elapsed_seconds": 4.17200000000048,
+    "file_name": "frames/exhibition_setup/exhibition_setup_001653.jpg",
+    "image_id": "exhibition_setup_001653",
+    "image_sha256": "853d02bb98f1ac495392af4a72412271f23b38482a4f5985efaeb25d5074abe7",
+    "sample_id": 53,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 52
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 15
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.453000000000429,
+    "file_name": "frames/it_office/it_office_000177.jpg",
+    "image_id": "it_office_000177",
+    "image_sha256": "9ca7f48c77e761c4fa01810a70c683aa0f8e2383a7a768981479bf075ad612a6",
+    "sample_id": 54,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 2,
+          "outside_roi": 52
+        },
+        "reached_cap": false,
+        "returned": 71
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 42
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 29
+      }
+    },
+    "elapsed_seconds": 4.967999999999847,
+    "file_name": "frames/jewelry_store/jewelry_store_000245.jpg",
+    "image_id": "jewelry_store_000245",
+    "image_sha256": "84b1d1ef9f39e38aa80eaf064b567ecb3a9cc25fa92890d24f495e94ce98e8bd",
+    "sample_id": 55,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 1,
+          "outside_roi": 61
+        },
+        "reached_cap": false,
+        "returned": 82
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 38
+        },
+        "reached_cap": false,
+        "returned": 134
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 73
+      }
+    },
+    "elapsed_seconds": 5.280999999999949,
+    "file_name": "frames/jewelry_store_2/jewelry_store_2_001158.jpg",
+    "image_id": "jewelry_store_2_001158",
+    "image_sha256": "a0c1846d0236be3adf255d98747573159c4fee3d78224812652bfab4171560a8",
+    "sample_id": 56,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 45
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 18
+        },
+        "reached_cap": false,
+        "returned": 192
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 31
+        },
+        "reached_cap": false,
+        "returned": 226
+      }
+    },
+    "elapsed_seconds": 5.015000000000327,
+    "file_name": "frames/kindergarten/kindergarten_000132.jpg",
+    "image_id": "kindergarten_000132",
+    "image_sha256": "d6055699015c8a5d404269e8f5af78646007a64f6784e598f79a80cd88bd77e1",
+    "sample_id": 57,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": false,
+        "returned": 22
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": false,
+        "returned": 231
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 27
+        },
+        "reached_cap": false,
+        "returned": 206
+      }
+    },
+    "elapsed_seconds": 4.046999999999571,
+    "file_name": "frames/large_office/large_office_000797.jpg",
+    "image_id": "large_office_000797",
+    "image_sha256": "9353573a67aa75aaa1ed681b0b3d9fe3c8819868a5e524427bc96287cbfc4917",
+    "sample_id": 58,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 22
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 12
+        },
+        "reached_cap": false,
+        "returned": 265
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 27
+        },
+        "reached_cap": false,
+        "returned": 189
+      }
+    },
+    "elapsed_seconds": 4.686999999999898,
+    "file_name": "frames/large_office_2/large_office_2_003253.jpg",
+    "image_id": "large_office_2_003253",
+    "image_sha256": "a92a15ebddf77b53c79ab1eb7f3bfa3554cfa0572d802141a78704c80d8dd466",
+    "sample_id": 59,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 9
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 58
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 144
+      }
+    },
+    "elapsed_seconds": 4.609000000000378,
+    "file_name": "frames/printing_store/printing_store_000301.jpg",
+    "image_id": "printing_store_000301",
+    "image_sha256": "2e1127fbf7bfba55bcf0e5e2eff31fc566b36fa0b68af4a321e2899612e712fe",
+    "sample_id": 60,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 15
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 154
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 223
+      }
+    },
+    "elapsed_seconds": 4.219000000000051,
+    "file_name": "frames/repair_store/repair_store_000254.jpg",
+    "image_id": "repair_store_000254",
+    "image_sha256": "2343e007bb420faf4b4fa9d7801fc917a4ca2944be3f087b888d0ab538a2ee28",
+    "sample_id": 61,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 18
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 66
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 49
+      }
+    },
+    "elapsed_seconds": 4.171999999999571,
+    "file_name": "frames/street_grocery/street_grocery_000052.jpg",
+    "image_id": "street_grocery_000052",
+    "image_sha256": "134d6cf7a9a302f0ebb0a33a2c0629face45b86c36447d7e67211a4a0f45cbb3",
+    "sample_id": 62,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 17
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 24
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 17
+      }
+    },
+    "elapsed_seconds": 4.032000000000153,
+    "file_name": "frames/tech_store/tech_store_000215.jpg",
+    "image_id": "tech_store_000215",
+    "image_sha256": "2025864127d066e17256cfedad6b5c8e09ff15b4da85c42989ac4431a8c6d8b0",
+    "sample_id": 63,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 8,
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 40
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 24
+        },
+        "reached_cap": false,
+        "returned": 141
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 19
+        },
+        "reached_cap": false,
+        "returned": 176
+      }
+    },
+    "elapsed_seconds": 4.280999999999949,
+    "file_name": "frames/warehouse/warehouse_000574.jpg",
+    "image_id": "warehouse_000574",
+    "image_sha256": "640c867b15d0278d9a01589a066a77b3423b596c6d7f2943c2bee1bbd5e4a0b1",
+    "sample_id": 64,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 10,
+          "outside_roi": 10
+        },
+        "reached_cap": false,
+        "returned": 98
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 269
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 5.890999999999622,
+    "file_name": "frames/call_center/call_center_000196.jpg",
+    "image_id": "call_center_000196",
+    "image_sha256": "831374743697f144cf5e7ae945caf0a4b2a7d0c06df22b77d1b6ac75a2da0a20",
+    "sample_id": 65,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": false,
+        "returned": 21
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 55
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 122
+      }
+    },
+    "elapsed_seconds": 3.92200000000048,
+    "file_name": "frames/convenience_store/convenience_store_000318.jpg",
+    "image_id": "convenience_store_000318",
+    "image_sha256": "27830ac0247d94f7824ae38b11336dbe8aecd1d38b2af858d3c9094c7589c8f3",
+    "sample_id": 66,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 18
+        },
+        "reached_cap": false,
+        "returned": 24
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 19
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 15
+      }
+    },
+    "elapsed_seconds": 3.8280000000004293,
+    "file_name": "frames/empty_store/empty_store_000113.jpg",
+    "image_id": "empty_store_000113",
+    "image_sha256": "f8be141bc15a0adaca5cc1bdeb818fb53890239817a5f9160d966fa95db000e1",
+    "sample_id": 67,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 79
+        },
+        "reached_cap": false,
+        "returned": 121
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 87
+        },
+        "reached_cap": false,
+        "returned": 222
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 73
+        },
+        "reached_cap": false,
+        "returned": 150
+      }
+    },
+    "elapsed_seconds": 7.561999999999898,
+    "file_name": "frames/exhibition/exhibition_000204.jpg",
+    "image_id": "exhibition_000204",
+    "image_sha256": "80bf3f5bedc5df1d65ebd2e13258a0da1cb0e1f946b574783151f5d20326b48d",
+    "sample_id": 68,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 11,
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 43
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 23
+        },
+        "reached_cap": false,
+        "returned": 180
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 143
+      }
+    },
+    "elapsed_seconds": 4.436999999999898,
+    "file_name": "frames/exhibition_setup/exhibition_setup_001760.jpg",
+    "image_id": "exhibition_setup_001760",
+    "image_sha256": "80e05a05d3e569c9111ec3b6150066c79cf2278999567419b97a0c28b7704668",
+    "sample_id": 69,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 4
+        },
+        "reached_cap": false,
+        "returned": 47
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 13
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.04700000000048,
+    "file_name": "frames/it_office/it_office_000216.jpg",
+    "image_id": "it_office_000216",
+    "image_sha256": "5ab8bf6b3b3c167cda5e0e7449f3b96a4958af2db14242d334d3b3e1ec2336d4",
+    "sample_id": 70,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 2,
+          "outside_roi": 49
+        },
+        "reached_cap": false,
+        "returned": 70
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 47
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 36
+      }
+    },
+    "elapsed_seconds": 4.6710000000002765,
+    "file_name": "frames/jewelry_store/jewelry_store_000304.jpg",
+    "image_id": "jewelry_store_000304",
+    "image_sha256": "15d6cb8bb7bad9be52853da0514a66b99b736d68573ea2c4310478bebe002039",
+    "sample_id": 71,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 1,
+          "outside_roi": 41
+        },
+        "reached_cap": false,
+        "returned": 64
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 45
+        },
+        "reached_cap": false,
+        "returned": 144
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 19
+        },
+        "reached_cap": false,
+        "returned": 101
+      }
+    },
+    "elapsed_seconds": 4.280999999999949,
+    "file_name": "frames/jewelry_store_2/jewelry_store_2_001171.jpg",
+    "image_id": "jewelry_store_2_001171",
+    "image_sha256": "9b9937e30e455bc15f97b50bc489f2bbeeae49406f14fe631cee11b996508102",
+    "sample_id": 72,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 44
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 36
+        },
+        "reached_cap": false,
+        "returned": 241
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 39
+        },
+        "reached_cap": false,
+        "returned": 236
+      }
+    },
+    "elapsed_seconds": 4.5,
+    "file_name": "frames/kindergarten/kindergarten_000195.jpg",
+    "image_id": "kindergarten_000195",
+    "image_sha256": "5c06ec5ab497ceba0f19859853fa8ea7d15e9c122a8709e22977cc0cc04fd14b",
+    "sample_id": 73,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": false,
+        "returned": 22
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 12
+        },
+        "reached_cap": false,
+        "returned": 225
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 31
+        },
+        "reached_cap": false,
+        "returned": 190
+      }
+    },
+    "elapsed_seconds": 3.563000000000102,
+    "file_name": "frames/large_office/large_office_000821.jpg",
+    "image_id": "large_office_000821",
+    "image_sha256": "38a2177ab77d2a8c714b4ec8d9bab17daf3e11c97a77720ddf0a63159f55ade4",
+    "sample_id": 74,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 13
+        },
+        "reached_cap": false,
+        "returned": 30
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 24
+        },
+        "reached_cap": false,
+        "returned": 281
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 33
+        },
+        "reached_cap": false,
+        "returned": 236
+      }
+    },
+    "elapsed_seconds": 3.782000000000153,
+    "file_name": "frames/large_office_2/large_office_2_003322.jpg",
+    "image_id": "large_office_2_003322",
+    "image_sha256": "a44602ce314303a2d5d3853420427349b2cd0b96d34b5bc7c281094a97516daf",
+    "sample_id": 75,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 82
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 137
+      }
+    },
+    "elapsed_seconds": 3.54700000000048,
+    "file_name": "frames/printing_store/printing_store_000306.jpg",
+    "image_id": "printing_store_000306",
+    "image_sha256": "9a231279ef1fefe0772214d836b2e46e8fa0d744697d310a31665c13af57cc6e",
+    "sample_id": 76,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 14
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 144
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 220
+      }
+    },
+    "elapsed_seconds": 3.75,
+    "file_name": "frames/repair_store/repair_store_000323.jpg",
+    "image_id": "repair_store_000323",
+    "image_sha256": "d91b3a4bcf12d850b5e36332ee435dd1f2720068b478be17fd16d25b50602c8a",
+    "sample_id": 77,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 20
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 45
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 30
+      }
+    },
+    "elapsed_seconds": 3.655999999999949,
+    "file_name": "frames/street_grocery/street_grocery_000071.jpg",
+    "image_id": "street_grocery_000071",
+    "image_sha256": "603de8c7d1c1a9d71082781c4afe973c8867d035532f1ec3c92bf93b98eaea6d",
+    "sample_id": 78,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 20
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 37
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 21
+      }
+    },
+    "elapsed_seconds": 3.780999999999949,
+    "file_name": "frames/tech_store/tech_store_000233.jpg",
+    "image_id": "tech_store_000233",
+    "image_sha256": "ec75a3b8ce852305599a389f51f33e1ee899cd76d4822d63c8e22ea90ba9947f",
+    "sample_id": 79,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 8,
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 38
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 130
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 176
+      }
+    },
+    "elapsed_seconds": 4.234999999999673,
+    "file_name": "frames/warehouse/warehouse_000600.jpg",
+    "image_id": "warehouse_000600",
+    "image_sha256": "471ae466f2a0ed463ece9558e6ca5133ccb91719edf045c88dde77d0db54e854",
+    "sample_id": 80,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 9,
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 109
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": false,
+        "returned": 236
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 6.782000000000153,
+    "file_name": "frames/call_center/call_center_000235.jpg",
+    "image_id": "call_center_000235",
+    "image_sha256": "bacff760ecffeed6ac3e8d1f993851527c414b18e8daad5b9146fe410dd3ef58",
+    "sample_id": 81,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": false,
+        "returned": 21
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 63
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 119
+      }
+    },
+    "elapsed_seconds": 3.733999999999469,
+    "file_name": "frames/convenience_store/convenience_store_000386.jpg",
+    "image_id": "convenience_store_000386",
+    "image_sha256": "0df85738adb59d546eb2273fc3b539d2806333051c63926db7ed540ffaf178ff",
+    "sample_id": 82,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 16
+        },
+        "reached_cap": false,
+        "returned": 19
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 14
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 8
+      }
+    },
+    "elapsed_seconds": 3.811999999999898,
+    "file_name": "frames/empty_store/empty_store_000143.jpg",
+    "image_id": "empty_store_000143",
+    "image_sha256": "6aa658c08b4472d834230b2b3c7ba3ac619d6352dbc2f660ceb8aadbef613195",
+    "sample_id": 83,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 70
+        },
+        "reached_cap": false,
+        "returned": 116
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 67
+        },
+        "reached_cap": false,
+        "returned": 197
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 47
+        },
+        "reached_cap": false,
+        "returned": 119
+      }
+    },
+    "elapsed_seconds": 6.875,
+    "file_name": "frames/exhibition/exhibition_000253.jpg",
+    "image_id": "exhibition_000253",
+    "image_sha256": "233c99e3aaa36d4e8f3ba8577074c6ddb0dfcd5e69ec700c2aa6d76a78bebaa3",
+    "sample_id": 84,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 11
+        },
+        "reached_cap": false,
+        "returned": 39
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 24
+        },
+        "reached_cap": false,
+        "returned": 143
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 120
+      }
+    },
+    "elapsed_seconds": 4.140999999999622,
+    "file_name": "frames/exhibition_setup/exhibition_setup_001944.jpg",
+    "image_id": "exhibition_setup_001944",
+    "image_sha256": "64c2b507f13356c2c9b48aaba9f40bc4c0f4b39b2c4793552a1a7c75913cd645",
+    "sample_id": 85,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 46
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 7
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 13
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.094000000000051,
+    "file_name": "frames/it_office/it_office_000230.jpg",
+    "image_id": "it_office_000230",
+    "image_sha256": "1c2f45f2d27562a869f5507d1498f309ffcc630ed13a37ef017da57f09e29a91",
+    "sample_id": 86,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 2,
+          "outside_roi": 51
+        },
+        "reached_cap": false,
+        "returned": 67
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 84
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 41
+      }
+    },
+    "elapsed_seconds": 4.734999999999673,
+    "file_name": "frames/jewelry_store/jewelry_store_000337.jpg",
+    "image_id": "jewelry_store_000337",
+    "image_sha256": "d8c97d16705639852c812cde21a73b9d6a2fdf15f29fe35d04cb187f563351b2",
+    "sample_id": 87,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 25
+        },
+        "reached_cap": false,
+        "returned": 46
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 24
+        },
+        "reached_cap": false,
+        "returned": 113
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 62
+      }
+    },
+    "elapsed_seconds": 4.046999999999571,
+    "file_name": "frames/jewelry_store_2/jewelry_store_2_001283.jpg",
+    "image_id": "jewelry_store_2_001283",
+    "image_sha256": "62e1da0c1e16aa7a89f70477c639b526dcd60708b207aed851928c21bdf45937",
+    "sample_id": 88,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": false,
+        "returned": 46
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 23
+        },
+        "reached_cap": false,
+        "returned": 248
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 39
+        },
+        "reached_cap": false,
+        "returned": 259
+      }
+    },
+    "elapsed_seconds": 4.639999999999418,
+    "file_name": "frames/kindergarten/kindergarten_000225.jpg",
+    "image_id": "kindergarten_000225",
+    "image_sha256": "34fe4a48b4207fb99819d4a7df9010b61068cdcbf902a4bf5ee3b4f8de031234",
+    "sample_id": 89,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 4
+        },
+        "reached_cap": false,
+        "returned": 19
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": false,
+        "returned": 207
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 28
+        },
+        "reached_cap": false,
+        "returned": 175
+      }
+    },
+    "elapsed_seconds": 3.655999999999949,
+    "file_name": "frames/large_office/large_office_000873.jpg",
+    "image_id": "large_office_000873",
+    "image_sha256": "8082de3cfa1b49cd3b98f3fef806c8730e42ddbff6153ec78249bac386416765",
+    "sample_id": 90,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 23
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 18
+        },
+        "reached_cap": false,
+        "returned": 275
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 33
+        },
+        "reached_cap": false,
+        "returned": 202
+      }
+    },
+    "elapsed_seconds": 3.655999999999949,
+    "file_name": "frames/large_office_2/large_office_2_003398.jpg",
+    "image_id": "large_office_2_003398",
+    "image_sha256": "6c42439a495ece1be171fd1faa4a00b57143c7a0ea5f0935f8fad8390a596ed7",
+    "sample_id": 91,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 9
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 120
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 185
+      }
+    },
+    "elapsed_seconds": 3.592999999999847,
+    "file_name": "frames/printing_store/printing_store_000415.jpg",
+    "image_id": "printing_store_000415",
+    "image_sha256": "4a04ea3c76f4f6db64cc8fe5ae8223ecc354fbe5de1912557cbaefd4b7c5c48b",
+    "sample_id": 92,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 12
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 141
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 217
+      }
+    },
+    "elapsed_seconds": 3.5469999999995707,
+    "file_name": "frames/repair_store/repair_store_000389.jpg",
+    "image_id": "repair_store_000389",
+    "image_sha256": "2cf55a95c607c67f67b020e9709f2b0745f17345c798c06fec4fbb72f28a1a90",
+    "sample_id": 93,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 21
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 42
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 37
+      }
+    },
+    "elapsed_seconds": 3.7039999999997235,
+    "file_name": "frames/street_grocery/street_grocery_000100.jpg",
+    "image_id": "street_grocery_000100",
+    "image_sha256": "9aa34a33a520b1c2a688d51915943e91cb0a09e8e9152c68f7df61e03eda7b3d",
+    "sample_id": 94,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 18
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 53
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 30
+      }
+    },
+    "elapsed_seconds": 3.594000000000051,
+    "file_name": "frames/tech_store/tech_store_000289.jpg",
+    "image_id": "tech_store_000289",
+    "image_sha256": "ab0c9c957f3c128971b7ea328d8d4d07554fda90386a65bd56299cd7429c0c75",
+    "sample_id": 95,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 8,
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 41
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 18
+        },
+        "reached_cap": false,
+        "returned": 144
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 173
+      }
+    },
+    "elapsed_seconds": 4.265999999999622,
+    "file_name": "frames/warehouse/warehouse_000664.jpg",
+    "image_id": "warehouse_000664",
+    "image_sha256": "e663237ac05ee90a697daf1857ff9da4e9781b43cf522b598ec86b37e4e2a0e7",
+    "sample_id": 96,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 10,
+          "outside_roi": 10
+        },
+        "reached_cap": false,
+        "returned": 105
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 279
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 6.75,
+    "file_name": "frames/call_center/call_center_000281.jpg",
+    "image_id": "call_center_000281",
+    "image_sha256": "ccf337385bf6f5b9fd8e932fed36668b8b2a934b167a1d39dd48ff9ab1cf0e67",
+    "sample_id": 97,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 28
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 80
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 117
+      }
+    },
+    "elapsed_seconds": 3.811999999999898,
+    "file_name": "frames/convenience_store/convenience_store_000514.jpg",
+    "image_id": "convenience_store_000514",
+    "image_sha256": "e8cd7720a757232dd7dad30fa6383cccdaa58b11b69cfdfd32f65af4852e782f",
+    "sample_id": 98,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 16
+        },
+        "reached_cap": false,
+        "returned": 20
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 7
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 11
+      }
+    },
+    "elapsed_seconds": 4.140999999999622,
+    "file_name": "frames/empty_store/empty_store_000160.jpg",
+    "image_id": "empty_store_000160",
+    "image_sha256": "0588efbc8c3f6c1753780905af5182c943b86f959da4111978bf476e2c227b68",
+    "sample_id": 99,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 47
+        },
+        "reached_cap": false,
+        "returned": 81
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 84
+        },
+        "reached_cap": false,
+        "returned": 223
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 41
+        },
+        "reached_cap": false,
+        "returned": 100
+      }
+    },
+    "elapsed_seconds": 6.219000000000051,
+    "file_name": "frames/exhibition/exhibition_000310.jpg",
+    "image_id": "exhibition_000310",
+    "image_sha256": "a7618aaff898e9054064fa48ed3e7772fbbabb41f8bec5de24a2998a20072e14",
+    "sample_id": 100,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 10
+        },
+        "reached_cap": false,
+        "returned": 33
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 23
+        },
+        "reached_cap": false,
+        "returned": 146
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 118
+      }
+    },
+    "elapsed_seconds": 4.155999999999949,
+    "file_name": "frames/exhibition_setup/exhibition_setup_002025.jpg",
+    "image_id": "exhibition_setup_002025",
+    "image_sha256": "0b2c9eae9b6fd7115be479f7b8e9e59dc4847f3ce4c2804a309ac7e0241780f6",
+    "sample_id": 101,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 57
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 16
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.405999999999949,
+    "file_name": "frames/it_office/it_office_000256.jpg",
+    "image_id": "it_office_000256",
+    "image_sha256": "72306a6935dca6800f5b98ff17f6cb3ea5fd8b503de0bed54f714347f57d7b4c",
+    "sample_id": 102,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 2,
+          "outside_roi": 26
+        },
+        "reached_cap": false,
+        "returned": 43
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 19
+        },
+        "reached_cap": false,
+        "returned": 66
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 37
+      }
+    },
+    "elapsed_seconds": 3.8590000000003783,
+    "file_name": "frames/jewelry_store/jewelry_store_000436.jpg",
+    "image_id": "jewelry_store_000436",
+    "image_sha256": "37d6261721a5b7fea66dcab6dc200a167f72c8a897bea9cc83f5ce02d5a3d8cf",
+    "sample_id": 103,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "jewelry_store_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 1,
+          "outside_roi": 58
+        },
+        "reached_cap": false,
+        "returned": 80
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 31
+        },
+        "reached_cap": false,
+        "returned": 127
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 65
+      }
+    },
+    "elapsed_seconds": 5.0,
+    "file_name": "frames/jewelry_store_2/jewelry_store_2_001292.jpg",
+    "image_id": "jewelry_store_2_001292",
+    "image_sha256": "edc8ca57ededd18a0bd31ae20298f1fead3d9c1a0df4efbfa10bf2053484b202",
+    "sample_id": 104,
+    "scene": "jewelry_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 43
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 33
+        },
+        "reached_cap": false,
+        "returned": 234
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 34
+        },
+        "reached_cap": false,
+        "returned": 204
+      }
+    },
+    "elapsed_seconds": 4.734999999999673,
+    "file_name": "frames/kindergarten/kindergarten_000272.jpg",
+    "image_id": "kindergarten_000272",
+    "image_sha256": "f393e21d22d3d514948b97ce766af551569834e36b031ed1cafe6d8c98e8f772",
+    "sample_id": 105,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 26
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 13
+        },
+        "reached_cap": false,
+        "returned": 177
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 29
+        },
+        "reached_cap": false,
+        "returned": 183
+      }
+    },
+    "elapsed_seconds": 3.813000000000102,
+    "file_name": "frames/large_office/large_office_000924.jpg",
+    "image_id": "large_office_000924",
+    "image_sha256": "9eb4d3af49167a8809c8ee5943368a58745c35450d2ff67952b56c9c5dbd7227",
+    "sample_id": 106,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "large_office_2",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 4
+        },
+        "reached_cap": false,
+        "returned": 19
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 282
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 30
+        },
+        "reached_cap": false,
+        "returned": 219
+      }
+    },
+    "elapsed_seconds": 3.6099999999996726,
+    "file_name": "frames/large_office_2/large_office_2_003432.jpg",
+    "image_id": "large_office_2_003432",
+    "image_sha256": "66296d408e709ec4b502bdb9008c4bff9e2e4b43044b1b95dff0fa0363313b9a",
+    "sample_id": 107,
+    "scene": "large_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 64
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 114
+      }
+    },
+    "elapsed_seconds": 3.530999999999949,
+    "file_name": "frames/printing_store/printing_store_000518.jpg",
+    "image_id": "printing_store_000518",
+    "image_sha256": "4a3917c20593caad83464add892edd59d5fee1f037f4b0e71332e76be2098332",
+    "sample_id": 108,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 139
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 223
+      }
+    },
+    "elapsed_seconds": 3.516000000000531,
+    "file_name": "frames/repair_store/repair_store_000471.jpg",
+    "image_id": "repair_store_000471",
+    "image_sha256": "378e2e6d1da039fc1e8152b9efbfad887747009ffa035ebf8f125a5bb520b94c",
+    "sample_id": 109,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 14
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 24
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 19
+      }
+    },
+    "elapsed_seconds": 3.54700000000048,
+    "file_name": "frames/street_grocery/street_grocery_000104.jpg",
+    "image_id": "street_grocery_000104",
+    "image_sha256": "c4a068d98f796fcfa0f20cb0528cc36851c65c6f68ae4268a98bb851f27e239e",
+    "sample_id": 110,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 18
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 48
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 43
+      }
+    },
+    "elapsed_seconds": 3.67200000000048,
+    "file_name": "frames/tech_store/tech_store_000327.jpg",
+    "image_id": "tech_store_000327",
+    "image_sha256": "3349ffdcb7dcc2175f7fbf2940cae7af20edf0f1e9ee6519890f854fb0beffe0",
+    "sample_id": 111,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 5,
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 36
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 26
+        },
+        "reached_cap": false,
+        "returned": 197
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": false,
+        "returned": 224
+      }
+    },
+    "elapsed_seconds": 4.157000000000153,
+    "file_name": "frames/warehouse/warehouse_000691.jpg",
+    "image_id": "warehouse_000691",
+    "image_sha256": "b7db01392eaafa017c64f4d7acacdc4bfeaa225003ceb2676a2eb68821e2ac05",
+    "sample_id": 112,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 10,
+          "outside_roi": 12
+        },
+        "reached_cap": false,
+        "returned": 110
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 12
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 6.594000000000051,
+    "file_name": "frames/call_center/call_center_000295.jpg",
+    "image_id": "call_center_000295",
+    "image_sha256": "3dae4ee35389ecddf70733a8158a8c4b64550782d0af328f19533eb8c338c265",
+    "sample_id": 113,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": false,
+        "returned": 28
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 29
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 96
+      }
+    },
+    "elapsed_seconds": 3.8289999999997235,
+    "file_name": "frames/convenience_store/convenience_store_000580.jpg",
+    "image_id": "convenience_store_000580",
+    "image_sha256": "fd92fef3b9f599a38db7a6d156e6ad1be8a60206c701a228576651051f3577a3",
+    "sample_id": 114,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 22
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 13
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 9
+      }
+    },
+    "elapsed_seconds": 3.7969999999995707,
+    "file_name": "frames/empty_store/empty_store_000189.jpg",
+    "image_id": "empty_store_000189",
+    "image_sha256": "f780a3633409ed6c489835e1d8ea8222d7712b8aa1f21fc97c079122137726ca",
+    "sample_id": 115,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 51
+        },
+        "reached_cap": false,
+        "returned": 89
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 96
+        },
+        "reached_cap": false,
+        "returned": 219
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 63
+        },
+        "reached_cap": false,
+        "returned": 163
+      }
+    },
+    "elapsed_seconds": 5.686999999999898,
+    "file_name": "frames/exhibition/exhibition_000363.jpg",
+    "image_id": "exhibition_000363",
+    "image_sha256": "9568e31e88a979094b238e97ccb9dc8b35d944f7706aea80e4b3064266291029",
+    "sample_id": 116,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 9
+        },
+        "reached_cap": false,
+        "returned": 37
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 23
+        },
+        "reached_cap": false,
+        "returned": 167
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 117
+      }
+    },
+    "elapsed_seconds": 4.140000000000327,
+    "file_name": "frames/exhibition_setup/exhibition_setup_002146.jpg",
+    "image_id": "exhibition_setup_002146",
+    "image_sha256": "f69f64a83a25e0f8d061a54cb6b99a81a46b1a3d820994889c052f87d433f7c9",
+    "sample_id": 117,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 4
+        },
+        "reached_cap": false,
+        "returned": 67
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.516000000000531,
+    "file_name": "frames/it_office/it_office_000300.jpg",
+    "image_id": "it_office_000300",
+    "image_sha256": "0fcfea6b6b39cc4ab91171de757135e5ae0dc052ce81014b0fd3f3356146df1b",
+    "sample_id": 118,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 52
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 12
+        },
+        "reached_cap": false,
+        "returned": 171
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 31
+        },
+        "reached_cap": false,
+        "returned": 216
+      }
+    },
+    "elapsed_seconds": 4.813000000000102,
+    "file_name": "frames/kindergarten/kindergarten_000284.jpg",
+    "image_id": "kindergarten_000284",
+    "image_sha256": "872874dd2ca374d1cb9f47d76c4392ebfd98004afc3569c8593071a950d7c6da",
+    "sample_id": 119,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 9
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 67
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 107
+      }
+    },
+    "elapsed_seconds": 3.594000000000051,
+    "file_name": "frames/printing_store/printing_store_000587.jpg",
+    "image_id": "printing_store_000587",
+    "image_sha256": "2a6cd36b183c9c50bc387784e22c0c003867284d37a601948cb5d0df7396ca84",
+    "sample_id": 120,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 9
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 172
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 215
+      }
+    },
+    "elapsed_seconds": 3.438000000000102,
+    "file_name": "frames/repair_store/repair_store_000540.jpg",
+    "image_id": "repair_store_000540",
+    "image_sha256": "2a5e7d812c9095b7d86b19fdc3541ec5bde82de2628a9e29b754ea98c53514cf",
+    "sample_id": 121,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 16
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 4
+        },
+        "reached_cap": false,
+        "returned": 39
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 21
+      }
+    },
+    "elapsed_seconds": 3.530999999999949,
+    "file_name": "frames/street_grocery/street_grocery_000135.jpg",
+    "image_id": "street_grocery_000135",
+    "image_sha256": "c22d14566fd51ad54224fe10db8a1a6742912854fe7ac39ba75b272bc90ad191",
+    "sample_id": 122,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 16
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 35
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 40
+      }
+    },
+    "elapsed_seconds": 3.625,
+    "file_name": "frames/tech_store/tech_store_000368.jpg",
+    "image_id": "tech_store_000368",
+    "image_sha256": "09af425ef907274600e1fe2cf376a94a1e8a029d59da3d5a390077304bbadb0d",
+    "sample_id": 123,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 8,
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 39
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 27
+        },
+        "reached_cap": false,
+        "returned": 178
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 25
+        },
+        "reached_cap": false,
+        "returned": 259
+      }
+    },
+    "elapsed_seconds": 4.203000000000429,
+    "file_name": "frames/warehouse/warehouse_000703.jpg",
+    "image_id": "warehouse_000703",
+    "image_sha256": "4550fa086bd94f6b0c06872acaa543a35cd05ca99c82b1215aa37a84b158452d",
+    "sample_id": 124,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 10,
+          "outside_roi": 16
+        },
+        "reached_cap": false,
+        "returned": 121
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 7.359000000000378,
+    "file_name": "frames/call_center/call_center_000332.jpg",
+    "image_id": "call_center_000332",
+    "image_sha256": "48390118a5fd649a29b02d036372449f78df4fc81d5feebfee88e7478123a688",
+    "sample_id": 125,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": false,
+        "returned": 26
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 43
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 108
+      }
+    },
+    "elapsed_seconds": 3.719000000000051,
+    "file_name": "frames/convenience_store/convenience_store_000666.jpg",
+    "image_id": "convenience_store_000666",
+    "image_sha256": "81547267e4edcb67ead0e2c27c57519d362cff6f390aa08eeb9e66f1971cc25e",
+    "sample_id": 126,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 19
+        },
+        "reached_cap": false,
+        "returned": 23
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      }
+    },
+    "elapsed_seconds": 3.79700000000048,
+    "file_name": "frames/empty_store/empty_store_000209.jpg",
+    "image_id": "empty_store_000209",
+    "image_sha256": "32c958bd5a3c4cfe9a3248534b1088baab19e2d16cf7ff7516bca33676734eeb",
+    "sample_id": 127,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 63
+        },
+        "reached_cap": false,
+        "returned": 96
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 92
+        },
+        "reached_cap": false,
+        "returned": 256
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 88
+        },
+        "reached_cap": false,
+        "returned": 209
+      }
+    },
+    "elapsed_seconds": 5.969000000000051,
+    "file_name": "frames/exhibition/exhibition_000372.jpg",
+    "image_id": "exhibition_000372",
+    "image_sha256": "cf1b56a7ebf8c62b7d34f35a904a07b2ba8c917c0d672f8ddbf4c57d1e74016d",
+    "sample_id": 128,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 8
+        },
+        "reached_cap": false,
+        "returned": 35
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 24
+        },
+        "reached_cap": false,
+        "returned": 165
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 145
+      }
+    },
+    "elapsed_seconds": 4.29700000000048,
+    "file_name": "frames/exhibition_setup/exhibition_setup_002346.jpg",
+    "image_id": "exhibition_setup_002346",
+    "image_sha256": "690e2ff9f62989bd4f0b3014e74be8b454403d279dfd00c4e59ff3452d5c483c",
+    "sample_id": 129,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": false,
+        "returned": 46
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 16
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.453000000000429,
+    "file_name": "frames/it_office/it_office_000330.jpg",
+    "image_id": "it_office_000330",
+    "image_sha256": "3029bb441c9eec6106598cd25b3857c77aed757f3d0427b39529b7eee40889f3",
+    "sample_id": 130,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": false,
+        "returned": 47
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 22
+        },
+        "reached_cap": false,
+        "returned": 213
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 31
+        },
+        "reached_cap": false,
+        "returned": 262
+      }
+    },
+    "elapsed_seconds": 4.563000000000102,
+    "file_name": "frames/kindergarten/kindergarten_000345.jpg",
+    "image_id": "kindergarten_000345",
+    "image_sha256": "b4fbac8c6aab8b3489be5fa09d2e29bbcb0967ba0331554338b5ed9161338fa7",
+    "sample_id": 131,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 90
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 139
+      }
+    },
+    "elapsed_seconds": 3.7030000000004293,
+    "file_name": "frames/printing_store/printing_store_000636.jpg",
+    "image_id": "printing_store_000636",
+    "image_sha256": "d3e297b9eeaa08f008d71b1d77ec3b61c99ad2d8ee450dbf67b32860d8aff20c",
+    "sample_id": 132,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 12
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 174
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 212
+      }
+    },
+    "elapsed_seconds": 3.54700000000048,
+    "file_name": "frames/repair_store/repair_store_000557.jpg",
+    "image_id": "repair_store_000557",
+    "image_sha256": "68f936aa838f4e2e9cc8465effcafb05a084d3a94a87ebfd74c4115279aae86e",
+    "sample_id": 133,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 14
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 9
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 0
+      }
+    },
+    "elapsed_seconds": 3.655999999999949,
+    "file_name": "frames/street_grocery/street_grocery_000149.jpg",
+    "image_id": "street_grocery_000149",
+    "image_sha256": "d167748c1715e7a2cd56565729c5fed47172a49f9fe8804a4759e6b16534db0c",
+    "sample_id": 134,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 16
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 48
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 15
+      }
+    },
+    "elapsed_seconds": 3.655999999999949,
+    "file_name": "frames/tech_store/tech_store_000443.jpg",
+    "image_id": "tech_store_000443",
+    "image_sha256": "d3b6efcd45deec54fef21289c66154f02f8f00149fdce577245496ed69bb8610",
+    "sample_id": 135,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 7,
+          "outside_roi": 4
+        },
+        "reached_cap": false,
+        "returned": 32
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 20
+        },
+        "reached_cap": false,
+        "returned": 150
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 22
+        },
+        "reached_cap": false,
+        "returned": 232
+      }
+    },
+    "elapsed_seconds": 3.42200000000048,
+    "file_name": "frames/warehouse/warehouse_000765.jpg",
+    "image_id": "warehouse_000765",
+    "image_sha256": "4759815141346eb0e971345a0822c7d149f9a66b7298528b6f3c02010cab97a7",
+    "sample_id": 136,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 9,
+          "outside_roi": 14
+        },
+        "reached_cap": false,
+        "returned": 115
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 18
+        },
+        "reached_cap": false,
+        "returned": 217
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 295
+      }
+    },
+    "elapsed_seconds": 4.140999999999622,
+    "file_name": "frames/call_center/call_center_000405.jpg",
+    "image_id": "call_center_000405",
+    "image_sha256": "2addf8c967c64a1ebc43c2b0d7611cbb0820914b06e3547362586db143b301b1",
+    "sample_id": 137,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 28
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 43
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 64
+      }
+    },
+    "elapsed_seconds": 3.32799999999952,
+    "file_name": "frames/convenience_store/convenience_store_000713.jpg",
+    "image_id": "convenience_store_000713",
+    "image_sha256": "d2fcfd5b7061c32e0ea0f6685493734bd47722af6881a88c2685710f97d1f7ee",
+    "sample_id": 138,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 19
+        },
+        "reached_cap": false,
+        "returned": 24
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      }
+    },
+    "elapsed_seconds": 3.813000000000102,
+    "file_name": "frames/empty_store/empty_store_000233.jpg",
+    "image_id": "empty_store_000233",
+    "image_sha256": "6cbc90b111180379eb05c0e76db41516b427406ea3b4e0f8d5480a565f4939b6",
+    "sample_id": 139,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 60
+        },
+        "reached_cap": false,
+        "returned": 91
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 74
+        },
+        "reached_cap": false,
+        "returned": 212
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 31
+        },
+        "reached_cap": false,
+        "returned": 120
+      }
+    },
+    "elapsed_seconds": 6.234000000000378,
+    "file_name": "frames/exhibition/exhibition_000457.jpg",
+    "image_id": "exhibition_000457",
+    "image_sha256": "ea633af147dd34b91a6012b0cdc91cc160a72a92a7fe89adfd086da027a77b61",
+    "sample_id": 140,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 7
+        },
+        "reached_cap": false,
+        "returned": 35
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 26
+        },
+        "reached_cap": false,
+        "returned": 194
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 122
+      }
+    },
+    "elapsed_seconds": 4.20299999999952,
+    "file_name": "frames/exhibition_setup/exhibition_setup_002394.jpg",
+    "image_id": "exhibition_setup_002394",
+    "image_sha256": "b6317a83d9253c775066cb39f71f43f405b3bdf4bf12faa7eea6cf502711205c",
+    "sample_id": 141,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 47
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 20
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.217999999999847,
+    "file_name": "frames/it_office/it_office_000336.jpg",
+    "image_id": "it_office_000336",
+    "image_sha256": "b82f60db7e6c2d230dbe6e408921d03f4bb881f5a3dc4b47f7207a8198734e81",
+    "sample_id": 142,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": false,
+        "returned": 50
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 22
+        },
+        "reached_cap": false,
+        "returned": 204
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 33
+        },
+        "reached_cap": false,
+        "returned": 226
+      }
+    },
+    "elapsed_seconds": 4.859000000000378,
+    "file_name": "frames/kindergarten/kindergarten_000391.jpg",
+    "image_id": "kindergarten_000391",
+    "image_sha256": "a664743e276dee873687b14e082cf183683065b6b165c1934b99587f068d8352",
+    "sample_id": 143,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 13
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 93
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 136
+      }
+    },
+    "elapsed_seconds": 3.4840000000003783,
+    "file_name": "frames/printing_store/printing_store_000718.jpg",
+    "image_id": "printing_store_000718",
+    "image_sha256": "d1c5d3579e2b55e6cc26e2f836e042a88833ce28d204df7c2a4f57021e02b898",
+    "sample_id": 144,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 150
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 205
+      }
+    },
+    "elapsed_seconds": 3.5780000000004293,
+    "file_name": "frames/repair_store/repair_store_000620.jpg",
+    "image_id": "repair_store_000620",
+    "image_sha256": "553a626d261084c1aa60776a06276e2d7c70471d6823caa8e5d8306e0d63ae93",
+    "sample_id": 145,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 14
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 14
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 2
+      }
+    },
+    "elapsed_seconds": 3.532000000000153,
+    "file_name": "frames/street_grocery/street_grocery_000167.jpg",
+    "image_id": "street_grocery_000167",
+    "image_sha256": "77d51fba6b41704c44a3c4eeaabc2c454fe17c716fdc7d2c90577abe7be6ecd0",
+    "sample_id": 146,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 16
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 29
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 15
+      }
+    },
+    "elapsed_seconds": 3.82799999999952,
+    "file_name": "frames/tech_store/tech_store_000484.jpg",
+    "image_id": "tech_store_000484",
+    "image_sha256": "b1cfcebe9a5e59cf3bfd31caa3a6e0f56382925b71bf285c1818fbe4c710dffb",
+    "sample_id": 147,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 6,
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 37
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": false,
+        "returned": 172
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": false,
+        "returned": 217
+      }
+    },
+    "elapsed_seconds": 4.155999999999949,
+    "file_name": "frames/warehouse/warehouse_000797.jpg",
+    "image_id": "warehouse_000797",
+    "image_sha256": "7d00f0c40a6dc6277a2a2567323513f9d828472cb508d0e55351de8d8d81e993",
+    "sample_id": 148,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 9,
+          "outside_roi": 14
+        },
+        "reached_cap": false,
+        "returned": 110
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 253
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 10
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 6.67200000000048,
+    "file_name": "frames/call_center/call_center_000411.jpg",
+    "image_id": "call_center_000411",
+    "image_sha256": "c1b41ccdcd3910ed9207601ad44fcd4918442eab6b4c38d92f475187bebe2a71",
+    "sample_id": 149,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": false,
+        "returned": 22
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 70
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 91
+      }
+    },
+    "elapsed_seconds": 3.780999999999949,
+    "file_name": "frames/convenience_store/convenience_store_000818.jpg",
+    "image_id": "convenience_store_000818",
+    "image_sha256": "b3f2a35a243ca239c41783aa3ca0c8dfc07e144b910d8252eff1647697263fb5",
+    "sample_id": 150,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 20
+        },
+        "reached_cap": false,
+        "returned": 25
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 24
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 14
+      }
+    },
+    "elapsed_seconds": 3.719000000000051,
+    "file_name": "frames/empty_store/empty_store_000250.jpg",
+    "image_id": "empty_store_000250",
+    "image_sha256": "3511336e729e09ae3fe48a6368fd8f68f5ca1ca17025d2102d8cd16f11171a4a",
+    "sample_id": 151,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 56
+        },
+        "reached_cap": false,
+        "returned": 93
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 96
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 35
+        },
+        "reached_cap": false,
+        "returned": 167
+      }
+    },
+    "elapsed_seconds": 5.546999999999571,
+    "file_name": "frames/exhibition/exhibition_000485.jpg",
+    "image_id": "exhibition_000485",
+    "image_sha256": "a0a824a6eeb8accc1068d9c04d30a0eb5357204eae3f9b2b9c644b847238d7d4",
+    "sample_id": 152,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 8
+        },
+        "reached_cap": false,
+        "returned": 46
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 27
+        },
+        "reached_cap": false,
+        "returned": 220
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 156
+      }
+    },
+    "elapsed_seconds": 4.311999999999898,
+    "file_name": "frames/exhibition_setup/exhibition_setup_002518.jpg",
+    "image_id": "exhibition_setup_002518",
+    "image_sha256": "fd2864433b5ee92d7f0a049ce27fa2609d9f7a4f8f0745ed13a3c4f4ebe0b916",
+    "sample_id": 153,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 49
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 18
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.280999999999949,
+    "file_name": "frames/it_office/it_office_000363.jpg",
+    "image_id": "it_office_000363",
+    "image_sha256": "3366affe745356ebd09320653f0023201a023e6a28fc8e089ece79af6a43b6e6",
+    "sample_id": 154,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 50
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 28
+        },
+        "reached_cap": false,
+        "returned": 235
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 36
+        },
+        "reached_cap": false,
+        "returned": 231
+      }
+    },
+    "elapsed_seconds": 4.717999999999847,
+    "file_name": "frames/kindergarten/kindergarten_000395.jpg",
+    "image_id": "kindergarten_000395",
+    "image_sha256": "cd91870a669a787ce3008b68cf4b21156b3b34e213fb33f72bdc01d228490f6f",
+    "sample_id": 155,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 11
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 81
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 158
+      }
+    },
+    "elapsed_seconds": 2.561999999999898,
+    "file_name": "frames/printing_store/printing_store_000787.jpg",
+    "image_id": "printing_store_000787",
+    "image_sha256": "40073b096b98f9ce0010d7776b50852d7a8be19dd96c2cf26fc3f96e3af63c4b",
+    "sample_id": 156,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 11
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 144
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 206
+      }
+    },
+    "elapsed_seconds": 1.9530000000004293,
+    "file_name": "frames/repair_store/repair_store_000688.jpg",
+    "image_id": "repair_store_000688",
+    "image_sha256": "d5c4e96605eadf907459fdb2970161ed0250c3ec7631c7b56ce8d146365fe340",
+    "sample_id": 157,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 16
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 12
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 1
+      }
+    },
+    "elapsed_seconds": 2.155999999999949,
+    "file_name": "frames/street_grocery/street_grocery_000173.jpg",
+    "image_id": "street_grocery_000173",
+    "image_sha256": "5dc05b49097b40e42ded36121c8ec470fbfef0b8ba9b2e1ddf9740cd609da152",
+    "sample_id": 158,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 12
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 37
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 31
+      }
+    },
+    "elapsed_seconds": 2.2349999999996726,
+    "file_name": "frames/tech_store/tech_store_000499.jpg",
+    "image_id": "tech_store_000499",
+    "image_sha256": "d726f8670936b57e56efea81bc7914dc1eadf252b82a451160b9268444bfe383",
+    "sample_id": 159,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 6,
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 36
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 16
+        },
+        "reached_cap": false,
+        "returned": 147
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 20
+        },
+        "reached_cap": false,
+        "returned": 201
+      }
+    },
+    "elapsed_seconds": 4.171999999999571,
+    "file_name": "frames/warehouse/warehouse_000813.jpg",
+    "image_id": "warehouse_000813",
+    "image_sha256": "5e2aaf68e79c4ba8870a7e827b37045ddc7ad1cb40de8c733cf66f20a103e4ca",
+    "sample_id": 160,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 9,
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 93
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 7.655999999999949,
+    "file_name": "frames/call_center/call_center_000472.jpg",
+    "image_id": "call_center_000472",
+    "image_sha256": "10ee2c482a148c1a8990e272252dafadd36cd1872a42e94413622f31a7b7b835",
+    "sample_id": 161,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": false,
+        "returned": 22
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 28
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 80
+      }
+    },
+    "elapsed_seconds": 3.75,
+    "file_name": "frames/convenience_store/convenience_store_000906.jpg",
+    "image_id": "convenience_store_000906",
+    "image_sha256": "de6bdbb33ce7253902025179db7c2802a6525b5b11135c0658671c423f8c6f8d",
+    "sample_id": 162,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 23
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 22
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 18
+      }
+    },
+    "elapsed_seconds": 4.32799999999952,
+    "file_name": "frames/empty_store/empty_store_000286.jpg",
+    "image_id": "empty_store_000286",
+    "image_sha256": "a41cf2e285690f0062abc0d54162d94c984b3d9f7be92ffcd8675a0306038b27",
+    "sample_id": 163,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 64
+        },
+        "reached_cap": false,
+        "returned": 95
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 69
+        },
+        "reached_cap": false,
+        "returned": 231
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 44
+        },
+        "reached_cap": false,
+        "returned": 145
+      }
+    },
+    "elapsed_seconds": 3.657000000000153,
+    "file_name": "frames/exhibition/exhibition_000523.jpg",
+    "image_id": "exhibition_000523",
+    "image_sha256": "99f59ea5f98102c2eef778942c94d7098aabb53a6a7be04bf09981f70e24c384",
+    "sample_id": 164,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 10
+        },
+        "reached_cap": false,
+        "returned": 35
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 24
+        },
+        "reached_cap": false,
+        "returned": 112
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 107
+      }
+    },
+    "elapsed_seconds": 2.375,
+    "file_name": "frames/exhibition_setup/exhibition_setup_002708.jpg",
+    "image_id": "exhibition_setup_002708",
+    "image_sha256": "b4bfbc64290ab9777f968f5eb0b5a4cca718783613818a16cfed8529e63dd398",
+    "sample_id": 165,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 54
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 16
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 2.655999999999949,
+    "file_name": "frames/it_office/it_office_000408.jpg",
+    "image_id": "it_office_000408",
+    "image_sha256": "49a550580cca1e99f673a26278892b856beb81ceb7d8a92eeef5d066d19c740c",
+    "sample_id": 166,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 50
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 24
+        },
+        "reached_cap": false,
+        "returned": 203
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 36
+        },
+        "reached_cap": false,
+        "returned": 282
+      }
+    },
+    "elapsed_seconds": 4.813000000000102,
+    "file_name": "frames/kindergarten/kindergarten_000447.jpg",
+    "image_id": "kindergarten_000447",
+    "image_sha256": "435524ec1c9aff9e39adcaeabcef21e3965cfbcf331eddfc11d2d53c150a2294",
+    "sample_id": 167,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 89
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 4
+        },
+        "reached_cap": false,
+        "returned": 146
+      }
+    },
+    "elapsed_seconds": 3.625,
+    "file_name": "frames/printing_store/printing_store_000870.jpg",
+    "image_id": "printing_store_000870",
+    "image_sha256": "f40fab9150b7242a9c209b0124cb42a02f8131cb1047c58b16ead90b34967dc7",
+    "sample_id": 168,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 152
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 232
+      }
+    },
+    "elapsed_seconds": 3.657000000000153,
+    "file_name": "frames/repair_store/repair_store_000795.jpg",
+    "image_id": "repair_store_000795",
+    "image_sha256": "2b605c5b899a118af64319cfedef54c497d890fea3cd6788dcf4155f83db2585",
+    "sample_id": 169,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 15
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 6
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 0
+      }
+    },
+    "elapsed_seconds": 3.54700000000048,
+    "file_name": "frames/street_grocery/street_grocery_000186.jpg",
+    "image_id": "street_grocery_000186",
+    "image_sha256": "d5f57e1d6e2bce1486f61b091f885ef2aff940356ba3368b141dccfaca8cf3dc",
+    "sample_id": 170,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 15
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 27
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 11
+      }
+    },
+    "elapsed_seconds": 3.719000000000051,
+    "file_name": "frames/tech_store/tech_store_000579.jpg",
+    "image_id": "tech_store_000579",
+    "image_sha256": "b9942c3ba9fe0cf99fe5830f563c1410a494a05fa80d6045b3347dce65c60b61",
+    "sample_id": 171,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 6,
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 36
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 16
+        },
+        "reached_cap": false,
+        "returned": 133
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 15
+        },
+        "reached_cap": false,
+        "returned": 197
+      }
+    },
+    "elapsed_seconds": 4.155999999999949,
+    "file_name": "frames/warehouse/warehouse_000863.jpg",
+    "image_id": "warehouse_000863",
+    "image_sha256": "bdde5d73b94a8c889c3b7eaccbbc9398209313be91772576fe3a457b632d7dc2",
+    "sample_id": 172,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 10,
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 105
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 12
+        },
+        "reached_cap": false,
+        "returned": 279
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 7.203000000000429,
+    "file_name": "frames/call_center/call_center_000494.jpg",
+    "image_id": "call_center_000494",
+    "image_sha256": "9c979aabf767532eed2209dee2f2071a5079f1a8849f53e50d6ff2804f078a24",
+    "sample_id": 173,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 11
+        },
+        "reached_cap": false,
+        "returned": 29
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 40
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 74
+      }
+    },
+    "elapsed_seconds": 3.875,
+    "file_name": "frames/convenience_store/convenience_store_000953.jpg",
+    "image_id": "convenience_store_000953",
+    "image_sha256": "7c2d74fe77ce9350237071e6ec56cd3b814ea47855b916728fb5e0d591b603d6",
+    "sample_id": 174,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 23
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 19
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 21
+      }
+    },
+    "elapsed_seconds": 4.0,
+    "file_name": "frames/empty_store/empty_store_000292.jpg",
+    "image_id": "empty_store_000292",
+    "image_sha256": "598aa09e46d710bab59c2b681de0e2a694a0d2dd7964cfe424721174813ff1f1",
+    "sample_id": 175,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 61
+        },
+        "reached_cap": false,
+        "returned": 92
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 92
+        },
+        "reached_cap": false,
+        "returned": 259
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 33
+        },
+        "reached_cap": false,
+        "returned": 140
+      }
+    },
+    "elapsed_seconds": 6.514999999999418,
+    "file_name": "frames/exhibition/exhibition_000583.jpg",
+    "image_id": "exhibition_000583",
+    "image_sha256": "e387e5e36a40f6fba955e14267324776ca77af0ce33bcfb00bf85572de3d6140",
+    "sample_id": 176,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 8
+        },
+        "reached_cap": false,
+        "returned": 30
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 25
+        },
+        "reached_cap": false,
+        "returned": 154
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 110
+      }
+    },
+    "elapsed_seconds": 4.155999999999949,
+    "file_name": "frames/exhibition_setup/exhibition_setup_002824.jpg",
+    "image_id": "exhibition_setup_002824",
+    "image_sha256": "5964793a49a9517cc192090927f6a6f1bffe05b2f9df39dbfa5c78400e147e24",
+    "sample_id": 177,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 47
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 3.9539999999997235,
+    "file_name": "frames/it_office/it_office_000427.jpg",
+    "image_id": "it_office_000427",
+    "image_sha256": "ee02222d8e97c0c2cb8a8e50c697fa07cec9204f2d71afc7609238b5a7f7b837",
+    "sample_id": 178,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 51
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 21
+        },
+        "reached_cap": false,
+        "returned": 167
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 31
+        },
+        "reached_cap": false,
+        "returned": 239
+      }
+    },
+    "elapsed_seconds": 4.859000000000378,
+    "file_name": "frames/kindergarten/kindergarten_000496.jpg",
+    "image_id": "kindergarten_000496",
+    "image_sha256": "cc2d6c4f016ec9bd50c93d23433c29294c4fc6b465cb1385741766a2fd006ab9",
+    "sample_id": 179,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 11
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 4
+        },
+        "reached_cap": false,
+        "returned": 123
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 165
+      }
+    },
+    "elapsed_seconds": 3.625,
+    "file_name": "frames/printing_store/printing_store_000923.jpg",
+    "image_id": "printing_store_000923",
+    "image_sha256": "e48c63efdc306cb9c53e6f8a9cd0182299f85e5168fd5879578894da7ad0bbe3",
+    "sample_id": 180,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 159
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 214
+      }
+    },
+    "elapsed_seconds": 3.5780000000004293,
+    "file_name": "frames/repair_store/repair_store_000879.jpg",
+    "image_id": "repair_store_000879",
+    "image_sha256": "22760fa4dde1c25272128fdcc0305598553a6ffc649c6db5e227c1a770cd3453",
+    "sample_id": 181,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 14
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 19
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 6
+      }
+    },
+    "elapsed_seconds": 3.344000000000051,
+    "file_name": "frames/street_grocery/street_grocery_000208.jpg",
+    "image_id": "street_grocery_000208",
+    "image_sha256": "1f64ce504611ea8c7e84d020535ee436647df69e1f82eabd59b49f0d2e0501ba",
+    "sample_id": 182,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 18
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 20
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 10
+      }
+    },
+    "elapsed_seconds": 3.905999999999949,
+    "file_name": "frames/tech_store/tech_store_000626.jpg",
+    "image_id": "tech_store_000626",
+    "image_sha256": "8976a100581927d21d281381b5f2f9010d08cb1f81697380e8b36c5dd161c5ce",
+    "sample_id": 183,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 7,
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 40
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 107
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 18
+        },
+        "reached_cap": false,
+        "returned": 195
+      }
+    },
+    "elapsed_seconds": 4.140999999999622,
+    "file_name": "frames/warehouse/warehouse_000894.jpg",
+    "image_id": "warehouse_000894",
+    "image_sha256": "7e99d108030acdd887d0eda6198f4a8253c3abd271df7de18a9920a042d2049f",
+    "sample_id": 184,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 11,
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 102
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 16
+        },
+        "reached_cap": false,
+        "returned": 275
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 6.608999999999469,
+    "file_name": "frames/call_center/call_center_000542.jpg",
+    "image_id": "call_center_000542",
+    "image_sha256": "45516c64a5a9a850889a802cf899c05bb2bcc879f8836f5538ab9de2c103e066",
+    "sample_id": 185,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "convenience_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 22
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 53
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 70
+      }
+    },
+    "elapsed_seconds": 3.67200000000048,
+    "file_name": "frames/convenience_store/convenience_store_001035.jpg",
+    "image_id": "convenience_store_001035",
+    "image_sha256": "6c740a4fe09ca525acf0e36cfca7d3e04c1f1a2529478f2027d8fa864728ab1c",
+    "sample_id": 186,
+    "scene": "convenience_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 18
+        },
+        "reached_cap": false,
+        "returned": 23
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 43
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 23
+      }
+    },
+    "elapsed_seconds": 3.811999999999898,
+    "file_name": "frames/empty_store/empty_store_000326.jpg",
+    "image_id": "empty_store_000326",
+    "image_sha256": "82e0c51ab902f5f6254d7b26aba5140314bc78a972d8f0ed21c6dcb6f7fcefd0",
+    "sample_id": 187,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 50
+        },
+        "reached_cap": false,
+        "returned": 86
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 52
+        },
+        "reached_cap": false,
+        "returned": 199
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 56
+        },
+        "reached_cap": false,
+        "returned": 176
+      }
+    },
+    "elapsed_seconds": 5.640999999999622,
+    "file_name": "frames/exhibition/exhibition_000625.jpg",
+    "image_id": "exhibition_000625",
+    "image_sha256": "3632fe9b54849dcbf7c53f114b93971eec2f354b4e76bbc5e70810969dfee1b8",
+    "sample_id": 188,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition_setup",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 8
+        },
+        "reached_cap": false,
+        "returned": 29
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 24
+        },
+        "reached_cap": false,
+        "returned": 111
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 105
+      }
+    },
+    "elapsed_seconds": 3.969000000000051,
+    "file_name": "frames/exhibition_setup/exhibition_setup_002879.jpg",
+    "image_id": "exhibition_setup_002879",
+    "image_sha256": "0e60bd7c5231e09c45f8dc445eb8e0eacbf318169e240c98c22075277b6702e2",
+    "sample_id": 189,
+    "scene": "exhibition_setup",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 9
+        },
+        "reached_cap": false,
+        "returned": 54
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 12
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.280999999999949,
+    "file_name": "frames/it_office/it_office_000462.jpg",
+    "image_id": "it_office_000462",
+    "image_sha256": "df6a715fa268d2f8aa4dfe1c7654cc446ca5d4e17d0b18d8fa0c10f38b082038",
+    "sample_id": 190,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "kindergarten",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 5
+        },
+        "reached_cap": false,
+        "returned": 44
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 18
+        },
+        "reached_cap": false,
+        "returned": 129
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 31
+        },
+        "reached_cap": false,
+        "returned": 197
+      }
+    },
+    "elapsed_seconds": 4.608999999999469,
+    "file_name": "frames/kindergarten/kindergarten_000515.jpg",
+    "image_id": "kindergarten_000515",
+    "image_sha256": "0c10a902dc0fe673cb12d71450a035f1eab175bb69851f9b3debc0ab8c025fc5",
+    "sample_id": 191,
+    "scene": "kindergarten",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "printing_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 7
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 2
+        },
+        "reached_cap": false,
+        "returned": 92
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 128
+      }
+    },
+    "elapsed_seconds": 3.639999999999418,
+    "file_name": "frames/printing_store/printing_store_001039.jpg",
+    "image_id": "printing_store_001039",
+    "image_sha256": "3bd57cae15abcae1edfa17ae60e73a0b7dac458fff4b67083a79a1873ddebc3b",
+    "sample_id": 192,
+    "scene": "printing_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "repair_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 11
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 150
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 191
+      }
+    },
+    "elapsed_seconds": 3.594000000000051,
+    "file_name": "frames/repair_store/repair_store_000943.jpg",
+    "image_id": "repair_store_000943",
+    "image_sha256": "023236e7a0252297d14bdf74e2687a609a83a124ff054dd026ba9f912d6c5b66",
+    "sample_id": 193,
+    "scene": "repair_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "street_grocery",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 6
+        },
+        "reached_cap": false,
+        "returned": 17
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 21
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 1
+        },
+        "reached_cap": false,
+        "returned": 19
+      }
+    },
+    "elapsed_seconds": 3.655999999999949,
+    "file_name": "frames/street_grocery/street_grocery_000231.jpg",
+    "image_id": "street_grocery_000231",
+    "image_sha256": "5eb53f2c5c20c67c3d781d2e2ef4e0daf75ea72323afff7863538bd464737271",
+    "sample_id": 194,
+    "scene": "street_grocery",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "tech_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 7
+        },
+        "reached_cap": false,
+        "returned": 17
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 25
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 14
+      }
+    },
+    "elapsed_seconds": 3.6719999999995707,
+    "file_name": "frames/tech_store/tech_store_000639.jpg",
+    "image_id": "tech_store_000639",
+    "image_sha256": "b06f353fb0c1138556be1106afd5a8e784955aae861c52567f8f0b6dbab8628b",
+    "sample_id": 195,
+    "scene": "tech_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "warehouse",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 6,
+          "outside_roi": 3
+        },
+        "reached_cap": false,
+        "returned": 40
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 20
+        },
+        "reached_cap": false,
+        "returned": 131
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 16
+        },
+        "reached_cap": false,
+        "returned": 178
+      }
+    },
+    "elapsed_seconds": 3.0,
+    "file_name": "frames/warehouse/warehouse_000912.jpg",
+    "image_id": "warehouse_000912",
+    "image_sha256": "d910168dec9f91402bf42d09282e7e796fb3f7500765668ad7f91f55667ddf2a",
+    "sample_id": 196,
+    "scene": "warehouse",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "call_center",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_image": 10,
+          "outside_roi": 8
+        },
+        "reached_cap": false,
+        "returned": 95
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 265
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 8
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 2.9840000000003783,
+    "file_name": "frames/call_center/call_center_000590.jpg",
+    "image_id": "call_center_000590",
+    "image_sha256": "9f94a63f81f8d937acff4cfbf16164c29338b27d97bac015bc4c82326b14429c",
+    "sample_id": 197,
+    "scene": "call_center",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "empty_store",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 17
+        },
+        "reached_cap": false,
+        "returned": 23
+      },
+      "yolo1024": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 52
+      },
+      "yolo640": {
+        "exclusions": {},
+        "reached_cap": false,
+        "returned": 15
+      }
+    },
+    "elapsed_seconds": 2.5,
+    "file_name": "frames/empty_store/empty_store_000352.jpg",
+    "image_id": "empty_store_000352",
+    "image_sha256": "e9eb160f5b29595b2407522d22a65027c0afa63119624669f216517dab77ebee",
+    "sample_id": 198,
+    "scene": "empty_store",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "exhibition",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 58
+        },
+        "reached_cap": false,
+        "returned": 87
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 85
+        },
+        "reached_cap": false,
+        "returned": 221
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 70
+        },
+        "reached_cap": false,
+        "returned": 183
+      }
+    },
+    "elapsed_seconds": 5.921999999999571,
+    "file_name": "frames/exhibition/exhibition_000656.jpg",
+    "image_id": "exhibition_000656",
+    "image_sha256": "41ac578825933f71543c9b3f8b76cd705c7a150778df3f3bd34768dc0323c246",
+    "sample_id": 199,
+    "scene": "exhibition",
+    "stage": "complete",
+    "status": "complete"
+  },
+  {
+    "baseline_cache_identity_under_cap_verified": true,
+    "clip": "it_office",
+    "counts": {
+      "rapid": {
+        "exclusions": {
+          "outside_roi": 13
+        },
+        "reached_cap": false,
+        "returned": 61
+      },
+      "yolo1024": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": true,
+        "returned": 300
+      },
+      "yolo640": {
+        "exclusions": {
+          "outside_roi": 14
+        },
+        "reached_cap": true,
+        "returned": 300
+      }
+    },
+    "elapsed_seconds": 4.375,
+    "file_name": "frames/it_office/it_office_000478.jpg",
+    "image_id": "it_office_000478",
+    "image_sha256": "4c8835a01eebc115d99906a6a2f696204a751c3613963e8b399fe338619220cc",
+    "sample_id": 200,
+    "scene": "it_office",
+    "stage": "complete",
+    "status": "complete"
+  }
+]
