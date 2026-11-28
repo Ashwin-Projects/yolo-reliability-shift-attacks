@@ -119,7 +119,7 @@ def _summarize(scored, n_gt):
                 n_fp_ap=int(sum(not r['tp'] for r in scored)))
 
 
-def evaluate(frames, predictions, iou_threshold):
+def match_detections(frames, predictions, iou_threshold):
     """Globally match first, then attribute TP to GT bins and FP to prediction bins."""
     by_frame = collections.defaultdict(list)
     valid_ids = {f['sample_id'] for f in frames}
@@ -143,6 +143,11 @@ def evaluate(frames, predictions, iou_threshold):
                 used[best] = True
             radius = gts[best]['radius'] if tp else d['radius']
             scored.append(dict(score=d['score'], tp=bool(tp), bin=radial_bin(radius)))
+    return scored, gt_bins
+
+
+def evaluate(frames, predictions, iou_threshold):
+    scored, gt_bins = match_detections(frames, predictions, iou_threshold)
     overall = _summarize(scored, sum(gt_bins))
     bins = [_summarize([r for r in scored if r['bin'] == i], n) for i, n in enumerate(gt_bins)]
     return overall, bins
