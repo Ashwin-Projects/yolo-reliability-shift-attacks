@@ -16,6 +16,7 @@ weights/
 # model weights
 *.pt
 *.pth
+*.ckpt
 *.onnx
 
 # ultralytics output
