@@ -85,6 +85,14 @@ def prepare(frames, records, circles, threshold, model):
 
 
 def aggregate(frames, records, circles):
+    return aggregate_paired(
+        frames, records, circles, MODELS, "rapid",
+        (("yolo1024", "primary"), ("yolo640", "secondary")),
+    )
+
+
+def aggregate_paired(frames, records, circles, models, reference, comparators):
+    """Use the same clip draws, ground truth and matching for all supplied series."""
     groups = defaultdict(list)
     for i, f in enumerate(frames):
         groups["overall","all"].append(i)
@@ -95,7 +103,7 @@ def aggregate(frames, records, circles):
                 groups["circle_radius",name].append(i)
     metrics, comparisons, coverage = [], [], []
     for threshold in THRESHOLDS:
-        matches = {model: prepare(frames, records, circles, threshold, model) for model in MODELS}
+        matches = {model: prepare(frames, records, circles, threshold, model) for model in models}
         for model, blocks in matches.items():
             if threshold == .3:
                 coverage.append(dict(model=model, frames=sum(f["clip"] in circles for f in frames),
@@ -107,7 +115,7 @@ def aggregate(frames, records, circles):
             draws = bootstrap_weights(len(clips))
             radial = BIN_NAMES.index(key) if group == "circle_radius" else None
             statistics = {}
-            for model in MODELS:
+            for model in models:
                 gt = np.zeros(len(clips), dtype=np.int64)
                 entries = []
                 for i in indices:
@@ -126,8 +134,8 @@ def aggregate(frames, records, circles):
                 metrics.append(dict(group=group, key=key, frames=len(indices), clips=len(clips),
                                     model=model, iou=threshold, ap_name=f"AP{round(threshold*100)}",
                                     **point, ci={m: interval(s[m] for s in samples) for m in METRICS}))
-            for model, role in (("yolo1024","primary"), ("yolo640","secondary")):
-                rp, rs = statistics["rapid"]
+            for model, role in comparators:
+                rp, rs = statistics[reference]
                 yp, ys = statistics[model]
                 for metric in METRICS:
                     def difference(a,b):

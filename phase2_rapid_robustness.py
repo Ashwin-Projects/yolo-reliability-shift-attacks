@@ -109,9 +109,10 @@ def transform(image, condition, frame_id, seed):
 class Run:
     """Run one detector over paired frames. Callbacks own decoding and inference."""
 
-    def __init__(self, workspace, config, frames):
+    def __init__(self, workspace, config, frames, *, provenance=None):
         self.config = config
         self.frames = tuple(frames)
+        self._provenance = encode({} if provenance is None else provenance)
         if (not self.frames or any(
                 not isinstance(f, FrameSpec) or type(f.sample_id) is not int or
                 f.sample_id <= 0 or not isinstance(f.frame_id, str) or not f.frame_id or
@@ -127,11 +128,14 @@ class Run:
             raise ValueError("Workspace is inside the protected baseline")
         self.relative = Path("results/phase2_rapid/robustness_v1") / f"run-{config.run_id}"
         metadata = dict(schema=SCHEMA, protocol=PROTOCOL, config=asdict(config),
+                        provenance=self.provenance,
                         conditions={c: CONDITIONS[c] for c in config.conditions},
                         manifest=[asdict(f) for f in self.frames],
                         implementation={name: digest(Path(__file__).with_name(name).read_bytes())
                                         for name in (Path(__file__).name, "corruptions.py",
-                                                     "phase2_rapid_run.py", "phase2_rapid_geometry.py",
+                                                     "phase2_rapid.py", "phase2_rapid_run.py",
+                                                     "phase2_rapid_robustness_analysis.py",
+                                                     "phase2_rapid_geometry.py",
                                                      "phase2_feasibility.py")},
                         python=platform.python_version(),
                         opencv=cv2.__version__, opencv_build=digest(cv2.getBuildInformation().encode()),
@@ -146,6 +150,10 @@ class Run:
                 pass
         if manifest.read_bytes() != raw:
             raise ValueError(f"Incompatible run manifest: {manifest}")
+
+    @property
+    def provenance(self):
+        return json.loads(self._provenance)
 
     def _path(self, *parts):
         path = self.root / self.relative / Path(*parts)

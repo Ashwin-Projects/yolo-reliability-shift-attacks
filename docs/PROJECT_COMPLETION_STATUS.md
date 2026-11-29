@@ -6,11 +6,11 @@ Audit date: 2026-11-29. Initial branch rapid-comparison-protocol; HEAD 603ab3d.
 |---|---|---|
 | A audit | VERIFIED COMPLETE | Frozen inputs and protected artifacts verified against their recorded identities. Focused Phase 2 tests passed. |
 | B protocol | AWAITING APPROVAL | RAPID_ADVERSARIAL_PROTOCOL.md draft v0.2 specifies fixed conditions, seed encoding, preprocessing, paired analysis and pilot acceptance criteria. |
-| C infrastructure | AWAITING APPROVAL | General synthetic runner verified. Real-data and checkpoint wiring await approved scope. |
-| D readiness | NOT STARTED | Synthetic automated tests verified. Real-data readiness has not started and requires approval. |
-| E pilot | AWAITING APPROVAL | Proposed first 16 manifest rows; requires approved scope and readiness. |
+| C infrastructure | AWAITING APPROVAL | Frozen input bridge and runner verified with mocks. Real-data execution awaits approved scope. |
+| D readiness | NOT STARTED | Readiness procedure and identity validator prepared. Real-data readiness requires approval. |
+| E pilot | AWAITING APPROVAL | Procedure prepared for the first 16 frames (176 pairs per pass). Requires readiness and pilot approval. |
 | F full experiment | AWAITING APPROVAL | Requires successful pilot and explicit full-run approval. |
-| G analysis | NOT STARTED | Requires verified complete approved artifacts. |
+| G analysis | AWAITING APPROVAL | Paired scoring and JSON/CSV/SVG exports validated with synthetic fixtures. Research analysis requires approved complete artifacts. |
 | H final report | BLOCKED | Existing report retained; final robustness findings unavailable. |
 
 ## Verified inventory and discrepancies
@@ -36,4 +36,12 @@ Phase B draft refinement and the general portion of Phase C are complete. The ru
 
 Six new synthetic tests cover validation, transforms, serialization, failure and interruption recovery, paired scoring and baseline isolation. Phase 2 unittest discovery ran 44 passing tests with zero failures or errors and one class-level skip covering four opt-in integration methods. No real-data or checkpoint inference was run. This milestone changes RAPID_ADVERSARIAL_PROTOCOL.md, this tracker, phase2_rapid_robustness.py and tests/test_phase2_rapid_robustness.py.
 
-Next action: record the researcher decision on draft v0.2 and the applicable dataset and checkpoint usage scope before attempting real-data readiness.
+## Frozen integration preparation
+
+Draft v0.2 keeps the predetermined 11 conditions and the same seed. The review confirmed the BGR uint8 adapter contract and isolated identity control. It added objective readiness and pilot criteria, a resource-estimation procedure and the six outstanding approval decisions. White-box PGD remains unresolved. No usage, readiness, pilot or full-run approval was inferred.
+
+Since e8d3572, the bridge binds the frozen manifest to verified file bytes and decoded pixel hashes and links scoring metadata to each run manifest. The planned counts are 1 readiness, 176 pilot per pass and 2,200 full pairs. It reuses unchanged inference and geometry interfaces. Paired analysis uses the existing matcher, pooling and bootstrap draws, with scene, clip and radial rows and explicit undefined estimates. It exports reproducible JSON, CSV and SVG in the run directory. Tests used temporary fixtures and mock outputs. No real-data pixels or model inference ran.
+
+Phase 2 regression tests recorded 46 passes, zero failures, zero errors and one class-level skip covering four opt-in integration methods. Two new tests cover manifest plans and a synthetic end-to-end bridge, including identity, ROI, resume, incomplete-run rejection, metadata changes, radial coverage and deterministic exports. The protected baseline matches the evaluation commit per Git diff.
+
+Next action: record the researcher methodology decision, permitted WEPDTOF and checkpoint usage scope, and explicit one-frame readiness authorization in the protocol approval record.
