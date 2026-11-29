@@ -5,9 +5,9 @@ Audit date: 2026-11-29. Initial branch rapid-comparison-protocol; HEAD 603ab3d.
 | Phase | Status | Evidence / next dependency |
 |---|---|---|
 | A audit | VERIFIED COMPLETE | Frozen inputs and protected artifacts verified against their recorded identities. Focused Phase 2 tests passed. |
-| B protocol | AWAITING APPROVAL | RAPID_ADVERSARIAL_PROTOCOL.md draft v0.1 records proposed conditions, controls, statistics, gates and unresolved adversarial objective. |
-| C infrastructure | AWAITING APPROVAL | Methodology and usage scope required before implementation. |
-| D readiness | NOT STARTED | Depends on C; existing regression validation recorded below. |
+| B protocol | AWAITING APPROVAL | RAPID_ADVERSARIAL_PROTOCOL.md draft v0.2 specifies fixed conditions, seed encoding, preprocessing, paired analysis and pilot acceptance criteria. |
+| C infrastructure | AWAITING APPROVAL | General synthetic runner verified. Real-data and checkpoint wiring await approved scope. |
+| D readiness | NOT STARTED | Synthetic automated tests verified. Real-data readiness has not started and requires approval. |
 | E pilot | AWAITING APPROVAL | Proposed first 16 manifest rows; requires approved scope and readiness. |
 | F full experiment | AWAITING APPROVAL | Requires successful pilot and explicit full-run approval. |
 | G analysis | NOT STARTED | Requires verified complete approved artifacts. |
@@ -28,6 +28,12 @@ The existing loader verified the protocol, ordered manifest and ground truth, fi
 
 Python 3.12.5 in the existing venv has NumPy, OpenCV, Pillow and CPU PyTorch. Pytest is absent. The restricted test attempt hit a fixture I/O error and was stopped. Re-running Phase 2 unittest discovery with writable TEMP/TMP in an approved shell gave 38 passes, zero failures, zero errors and one class-level skip (four checkpoint integration methods, opt-in unset). No dependency installations or inference experiments. Whole-tree whitespace validation passed with read access to the aggregates.
 
-The older provenance document reflects an earlier unverified checksum status. The frozen protocol and local checks establish the technical identity. Checkpoint-specific permission remains unresolved, and possible source-footage overlap remains unexcluded. The draft protocol covers the required design and preserves PGD as an unresolved objective. New infrastructure, readiness, pilot and full evaluation await their applicable gates.
+The older provenance document reflects an earlier unverified checksum status. The frozen protocol and local checks establish the technical identity. Checkpoint-specific permission remains unresolved, and possible source-footage overlap remains unexcluded. The draft protocol covers the required design and preserves PGD as an unresolved objective. Real-data readiness, pilot and full evaluation await their applicable approvals.
 
-Next action: obtain a recorded decision on the draft non-adaptive methodology and applicable dataset/checkpoint usage scope. Follow AGENTS.md for future local commits.
+## Synthetic robustness milestone
+
+Phase B draft refinement and the general portion of Phase C are complete. The runner validates configuration and decoded input identities, applies fixed conditions, records timing and scored rows, and atomically publishes per-pair results and per-attempt failure records. Resume rejects incompatible manifests and damaged results. Scoring export requires every expected frame and condition pair. The normal RAPiD adapter and frozen scorer were reused without edits.
+
+Six new synthetic tests cover validation, transforms, serialization, failure and interruption recovery, paired scoring and baseline isolation. Phase 2 unittest discovery ran 44 passing tests with zero failures or errors and one class-level skip covering four opt-in integration methods. No real-data or checkpoint inference was run. This milestone changes RAPID_ADVERSARIAL_PROTOCOL.md, this tracker, phase2_rapid_robustness.py and tests/test_phase2_rapid_robustness.py.
+
+Next action: record the researcher decision on draft v0.2 and the applicable dataset and checkpoint usage scope before attempting real-data readiness.
