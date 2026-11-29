@@ -325,26 +325,40 @@ per-radius table normalised by each clip's fisheye image-circle radius
 (`results/phase2/feasibility_radius_circle.csv`, `circle_by_clip.csv`, `vis/circle_fits.jpg`).
 It uses the saved predictions and does not change the feasibility outputs or decision.
 
-## Phase 2 clean RAPiD report
+## Archived Phase 2 report and YOLO11n benchmark
 
 The [academic report](report/report.md#8-real-overhead-fisheye-evaluation) summarizes the frozen clean comparison, including the paired recall difference and the 172-frame radial subset. The [protocol and approval record](docs/RAPID_ADVERSARIAL_PROTOCOL.md#approval-record) document the approved non-adaptive design and the checkpoint terms still needed for execution.
 
-To rebuild all report formats and the clean recall SVG from Git commit `53a2ec6`, use the existing Python environment with the repository and report requirements installed:
+To rebuild all report formats from the archived clean and YOLO11n aggregates, use the existing Python environment with repository and report requirements installed:
 
 ```powershell
 .venv\Scripts\python.exe report/build_report.py --clean-only
 ```
 
-Use Python 3.12 in the existing environment or install the repository and report requirements into a fresh environment. Keep the Git history containing `53a2ec6` available and install Microsoft Edge or Chrome for PDF printing. The command updates `report/report.md`, `report/report.html`, `report/report.pdf` and the clean recall SVG. It reads committed aggregate and log artifacts and performs no model or dataset loading.
+Use Python 3.12 in the existing environment or install the repository and report requirements into a fresh environment. Keep the Git history containing `53a2ec6` available and install Microsoft Edge or Chrome for PDF printing. The command updates `report/report.md`, `report/report.html`, `report/report.pdf` and the two fisheye SVGs and YOLO11n aggregate CSVs. It reads committed aggregate and log artifacts and performs no model or dataset loading.
 
 | Deliverable | Location |
 |---|---|
 | Final report | [Markdown](report/report.md), [HTML](report/report.html), [PDF](report/report.pdf) |
 | Clean evaluation evidence | [Results and paired exports](results/phase2_rapid/full_v1/aggregate/summary.md), Git commit `53a2ec6` |
 | Frozen design and provenance | [Protocol v1.1](docs/rapid_protocol_v1.1.md), [RAPiD provenance](docs/PHASE2_RAPID_PROVENANCE.md), [dataset requirements](docs/PHASE2_DATASETS.md) |
-| Pending studies | [RAPiD approvals](docs/RAPID_ADVERSARIAL_PROTOCOL.md#approval-record), [alternative model feasibility](docs/ROBUSTNESS_MODEL_FEASIBILITY.md), [project status](docs/PROJECT_COMPLETION_STATUS.md) |
+| Separate YOLO11n benchmark | [Frozen v1 protocol](docs/YOLO11N_ROBUSTNESS_PROTOCOL.md), [aggregate JSON](report/data/yolo11n_v1.json), [metrics CSV](report/data/yolo11n_v1_metrics.csv), [paired CSV](report/data/yolo11n_v1_comparisons.csv) |
+| Pending RAPiD work | [RAPiD approvals](docs/RAPID_ADVERSARIAL_PROTOCOL.md#approval-record), [alternative model feasibility](docs/ROBUSTNESS_MODEL_FEASIBILITY.md), [project status](docs/PROJECT_COMPLETION_STATUS.md) |
 
-The focused synthetic and regression tests can be run with `python -m unittest discover -s tests -p "test_phase2*.py"`. Leave `RAPID_SOURCE_DIR` and `RAPID_TEST_ONE_FRAME` unset for archive-only work. The original RAPiD robustness execution remains pending checkpoint terms. The proposed separate YOLO11n study remains unexecuted.
+The focused synthetic and regression tests can be run with `python -m unittest discover -s tests -p "test_phase2*.py"`. Leave `RAPID_SOURCE_DIR` and `RAPID_TEST_ONE_FRAME` unset for archive-only work. The original RAPiD robustness execution remains pending checkpoint terms.
+
+The separate full YOLO11n study used the archived Ultralytics 8.4.200 CPU settings, eight threads and the verified COCO-pretrained `yolo11n.pt`. Full checkpoint, protocol, cache, dataset manifest and scoring-input identities are in the aggregate JSON alongside the source revision and runtime evidence. The original [WEPDTOF terms](https://vip.bu.edu/projects/vsns/cossy/datasets/wepdtof/download/) and [checkpoint evidence](docs/ROBUSTNESS_MODEL_FEASIBILITY.md) govern local use.
+
+For the authorized local run or a compatible resume, use the same Windows environment and frozen files. The second command verifies completed packets and re-aggregates without model inference. It checks the local inputs and checkpoint digest. The third command refreshes the shareable aggregate snapshot from the verified run.
+
+```powershell
+$env:MPLBACKEND = 'Agg'
+.venv\Scripts\python.exe phase2_yolo11n_robustness.py full
+.venv\Scripts\python.exe phase2_yolo11n_robustness.py full --analysis-only
+.venv\Scripts\python.exe report/yolo11n_robustness.py
+```
+
+The isolated, Git-ignored `results/phase2_yolo11n/robustness_v1/run-full/` contains the run manifest, 2,200 expected prediction packets under `frames/`, attempt timings, `validation.json`, and analysis exports under `analysis_v1/`. `full-console.log` is beside the run directory. A resume checks manifest and packet integrity and reuses valid packets. If a packet is damaged, retain it for audit before isolating the affected packet and resuming. Readiness and pilot runs stay in their own directories. No raw packets, datasets or weights are required to rebuild the report.
 
 ## Layout
 

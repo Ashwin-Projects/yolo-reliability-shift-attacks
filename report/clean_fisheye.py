@@ -135,7 +135,7 @@ WEPDTOF_REFERENCE = (
 )
 
 
-def with_clean_section(markdown, section):
+def with_clean_section(markdown, section, *, robustness=""):
     before = markdown.split("## Acknowledgements", 1)
     if len(before) != 2:
         raise ValueError("Missing acknowledgement section")
@@ -150,12 +150,25 @@ def with_clean_section(markdown, section):
     overview = ("A separate clean study compares RAPiD and YOLO11n on a frozen WEPDTOF sample. "
                 "RAPiD had higher pooled recall and recall varied by radial band. "
                 "The proposed WEPDTOF image-quality benchmark remains unexecuted.")
-    if overview not in body:
-        body = body.replace("\n## 1 Introduction", f"\n{overview}\n\n## 1 Introduction", 1)
+    completed = ("A separate clean study compares RAPiD and YOLO11n on a frozen WEPDTOF sample. "
+                 "RAPiD had higher pooled recall and recall varied by radial band. "
+                 "A completed YOLO11n study measures the effects of predetermined image-quality changes "
+                 "against its paired clean reference. RAPiD robustness remains unmeasured.")
+    body = body.replace(overview, "").replace(completed, "")
+    body = body.replace("\n## 1 Introduction",
+                        f"\n{completed if robustness else overview}\n\n## 1 Introduction", 1)
+    body = re.sub(r"\n{3,}", "\n\n", body)
     body = re.sub(r"(?m)^\*\*Preliminary results\*\*.*$",
                   "**Research report** | Preliminary COCO study and completed clean WEPDTOF comparison",
                   body)
-    text = f"{body}\n\n{section}\n## Acknowledgements{tail}".rstrip()
+    if robustness:
+        section = section.replace(
+            "A separately specified YOLO11n benchmark could measure sensitivity to fixed image-quality changes "
+            "on the same frames. Its outcomes would apply to that detector and protocol.",
+            "Section 10 reports the separate YOLO11n image-quality benchmark on the same frames. "
+            "Its outcomes apply to that detector and protocol.",
+        )
+    text = f"{body}\n\n{section}\n{robustness}\n## Acknowledgements{tail}".rstrip()
     if WEPDTOF_REFERENCE not in text:
         text += "\n\n" + WEPDTOF_REFERENCE
     return text + "\n"

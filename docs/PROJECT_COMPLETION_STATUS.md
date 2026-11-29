@@ -74,8 +74,29 @@ For 2,200 pairs, scaling the slower pilot by 200/16 projects 14.0 minutes of pro
 
 Phase 2 regressions: 47 passed, zero failures, zero errors, one class-level skip covering four opt-in RAPiD methods. The protected clean baseline and final clean report remain unchanged. The original RAPiD study remains blocked on checkpoint terms, and white-box PGD remains unresolved.
 
-Next action: review the YOLO11n pilot evidence and decide whether to authorize a separate full 2,200-pair YOLO11n run.
+The pilot was accepted and led to the full-run authorization below.
 
 ## YOLO11n full-run authorization
 
 Ashwin Lakshminarasimhan approved the separate full offline 2,200-pair evaluation after accepting readiness, pilot and repeat evidence. Frozen protocol v1 remains at c4c5210. The new entry point validates the original manifest digests and saved pass records rather than repeating inference. The authorized planning budget is approximately 25 minutes wall time, 100 MiB of storage and 1.5 GiB RAM.
+
+## Completed YOLO11n full benchmark
+
+**VERIFIED COMPLETE.** Entry point commit `bd46a1b`. Frozen YOLO11n protocol v1 has SHA-256 `7d6eefeceae09fa9f8eabf3e7bd6c4ba7d5aeb8300068bddfb9ff744b632b0a6`. The validated run manifest digest is `f5ca510cd6246f0aa8a97f7ce9c9c75ead3a5ef6edb8578c5ed37a9e99a6af39`. The archive records the pinned dataset manifest, checkpoint, cache, environment, implementation and scoring-input identities.
+
+| Quantity | Measured |
+|---|---:|
+| Expected and accepted pairs | 2,200 / 2,200 |
+| Failed and skipped pairs | 0 / 0 |
+| Verification-resumed packets | 2,200 |
+| Total runner wall and process CPU | 16.86 / 59.16 min |
+| Setup, processing and analysis wall | 18.93 / 763.38 / 165.80 s |
+| Processing CPU | 3365.28 s |
+| Peak working set | 732.8 MiB |
+| Local run artifacts, excluding console log | 74.91 MiB |
+
+All 200 identity controls matched the archived native order, coordinates, scores and flags within v1 tolerances. Every packet passed digest and configuration checks. Resume verified byte preservation. Clean overall counts, estimates and bootstrap intervals at both IoUs matched the original YOLO11n 1024 aggregates exactly. At IoU 0.30 clean recall was 18.61% (357/1,918). The primary pointwise 95% intervals included zero for 7 conditions, lay below it for 2 and above it for 1. Both blur recall intervals included zero.
+
+The [aggregate archive](../report/data/yolo11n_v1.json) and CSVs include 748 pooled estimate rows and 2,040 paired metric rows. The [seven-page report](../report/report.pdf) includes pooled metrics, primary contrasts, bootstrap intervals and measured resources. Two archive-only builds reproduced Markdown, HTML, CSV and SVG byte for byte. The PDF passed seven-page layout, table caption, SVG and cross-format numerical checks. A separate analysis-only invocation resumed all 2,200 packets, performed zero inference and verified that its JSON, CSV and SVG bytes matched the original saved analysis. Phase 2 regressions recorded 47 passes, zero failures, zero errors and one opt-in RAPiD class skip. The original study remains independent. RAPiD robustness is unmeasured and white-box PGD remains unresolved.
+
+Next action: use the completed benchmark as the reference for a separately pre-registered evaluation on independent cameras if extending generalizability.

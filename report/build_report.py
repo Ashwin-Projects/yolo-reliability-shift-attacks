@@ -18,6 +18,7 @@ from pathlib import Path
 import markdown
 import pandas as pd
 from clean_fisheye import clean_section, with_clean_section
+from yolo11n_robustness import yolo_section
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -330,6 +331,8 @@ def keep_together(html):
     break cannot separate them."""
     block = r"(?:<p>.*?</p>|<ul>.*?</ul>|<table>.*?</table>)"
     html = re.sub(rf"(<h2>.*?</h2>\s*{block})", r'<div class="keep">\1</div>', html, flags=re.S)
+    html = re.sub(r"(<p><em>Table [2-5]\.[^<]*</em></p>\s*<table>.*?</table>)",
+                  r'<div class="keep">\1</div>', html, flags=re.S)
     return re.sub(r"(<p><img [^>]*></p>\s*<p><em>.*?</em></p>)", r'<div class="keep">\1</div>',
                   html, flags=re.S)
 
@@ -345,7 +348,8 @@ def main():
         v = numbers()
         report_figures()
         source = TEMPLATE.format(title=TITLE, **v)
-    md_text = with_clean_section(source, clean_section())
+    robustness = yolo_section()
+    md_text = with_clean_section(source, clean_section(), robustness=robustness)
     md_text = re.sub(r"\A# .*", f"# {TITLE}", md_text, count=1)
     (REPORT / "report.md").write_text(md_text, encoding="utf-8", newline="\n")
     body = keep_together(markdown.markdown(md_text, extensions=["tables"]))

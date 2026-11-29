@@ -8,7 +8,7 @@
 
 In headcounts and surveillance, a person the detector misses is often the costly error. We ask whether a detector's confidence reveals such misses. We evaluate YOLO11n (CPU, person class only) on 500 COCO val2017 images under 14 synthetic shifts, including a synthetic equidistant fisheye, and on 100 images under a white-box PGD attack with a random-noise control. Under shift, recall at confidence ≥ 0.25 falls from 0.656 to as low as 0.059, while precision stays between 0.747 and 0.873. The detector is underconfident in all 15 clean and shifted conditions; per-detection calibration metrics cannot account for the missed people, because a missed person produces no detection to evaluate. The share of misses recoverable at confidence ≥ 0.05 falls from 0.476 to 0.097. PGD with ε = 4/255 removes all person detections in 96/96 images, random noise of size 8/255 in 0/96. Main limitations: one small model, few images, synthetic fisheye and a non-adaptive attacker.
 
-A separate clean study compares RAPiD and YOLO11n on a frozen WEPDTOF sample. RAPiD had higher pooled recall and recall varied by radial band. The proposed WEPDTOF image-quality benchmark remains unexecuted.
+A separate clean study compares RAPiD and YOLO11n on a frozen WEPDTOF sample. RAPiD had higher pooled recall and recall varied by radial band. A completed YOLO11n study measures the effects of predetermined image-quality changes against its paired clean reference. RAPiD robustness remains unmeasured.
 
 ## 1 Introduction
 
@@ -151,7 +151,56 @@ The COCO study shows why detection confidence alone cannot account for missed pe
 
 **Ethics and licensing.** WEPDTOF contains people recorded in overhead views. The published dataset terms limit use to non-commercial research, with attribution. This report reproduces aggregate data only. The exact RAPiD checkpoint terms remain unresolved. See the [approval record](../docs/RAPID_ADVERSARIAL_PROTOCOL.md#approval-record) for the evidence and execution decision.
 
-**Future work.** A separately specified YOLO11n benchmark could measure sensitivity to fixed image-quality changes on the same frames. Its outcomes would apply to that detector and protocol. Fit-for-purpose validation on independent cameras and source footage is also needed. The approved RAPiD image-quality study awaits the checkpoint usage terms, and RAPiD white-box PGD remains unresolved.
+**Future work.** Section 10 reports the separate YOLO11n image-quality benchmark on the same frames. Its outcomes apply to that detector and protocol. Fit-for-purpose validation on independent cameras and source footage is also needed. The approved RAPiD image-quality study awaits the checkpoint usage terms, and RAPiD white-box PGD remains unresolved.
+
+## 10 Separate YOLO11n image-quality benchmark
+
+**Objective and provenance.** Test whether fixed changes in image quality alter the performance of the frozen COCO-pretrained YOLO11n Detect checkpoint on real overhead fisheye footage. The working hypothesis concerns loss of spatial detail under blur. The existing 1024-pixel rectangular CPU pipeline used unchanged weights with SHA-256 `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1` and eight CPU threads. The [protocol v1](../docs/YOLO11N_ROBUSTNESS_PROTOCOL.md) binds the ordered 200-frame WEPDTOF sample, the 172-frame radial subset, all eleven conditions and the transform seed.
+
+**Method.** Compare each modified condition with the paired archived clean YOLO11n predictions after validating the fresh identity controls. Use the frozen upright matching and ROI rules, confidence 0.25 for pooled recall and precision, and 101-point AP with the frozen score floor. The primary endpoint is recall change at IoU 0.30. Intervals use 1,000 shared clip bootstrap draws. These are pointwise intervals without multiplicity adjustment. Scene, clip and radial summaries are exploratory. Relative change is undefined at a zero clean denominator.
+
+**Completion.** The first-frame readiness check and both independent 16-frame pilot passes met their acceptance criteria. The full run accepted 2,200 of 2,200 pairs, with 0 failed and 0 skipped. All 200 identity controls matched the archived predictions within the frozen tolerances. A verification resume accepted all 2,200 packets without changing them. The clean reference at IoU 0.30 matched 357 of 1,918 eligible ground-truth annotations.
+
+*Table 4. Pooled YOLO11n performance by condition. The clean reference uses the same 200 frames.*
+
+| Condition | Recall 0.30 (%) | Precision 0.30 (%) | AP30 (%) | Recall 0.50 (%) | Precision 0.50 (%) | AP50 (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| Archived clean | 18.61 | 88.81 | 44.30 | 15.12 | 72.14 | 29.23 |
+| Gaussian noise SD 2 | 18.61 | 91.07 | 44.59 | 15.22 | 74.49 | 29.32 |
+| Gaussian noise SD 8 | 18.04 | 91.05 | 43.56 | 14.70 | 74.21 | 29.24 |
+| Gaussian blur sigma 1 | 19.76 | 86.73 | 43.73 | 15.75 | 69.11 | 28.35 |
+| Gaussian blur sigma 2 | 18.72 | 82.34 | 39.57 | 14.65 | 64.45 | 25.44 |
+| Brightness x0.8 | 18.93 | 89.19 | 44.52 | 15.48 | 72.97 | 29.26 |
+| Brightness x1.2 | 18.77 | 88.02 | 43.91 | 14.96 | 70.17 | 29.04 |
+| Contrast x0.8 | 17.73 | 90.67 | 42.74 | 14.34 | 73.33 | 28.59 |
+| Contrast x1.2 | 20.70 | 87.44 | 46.04 | 16.53 | 69.82 | 30.53 |
+| JPEG quality 90 | 18.77 | 88.24 | 43.88 | 15.12 | 71.08 | 28.63 |
+| JPEG quality 50 | 16.84 | 89.23 | 41.94 | 13.71 | 72.65 | 27.77 |
+
+*Table 5. Primary paired recall comparisons at IoU 0.30. TP and FP use confidence 0.25 and the common 1,918-annotation denominator. Intervals and absolute changes are in percentage points (pp).*
+
+| Condition | TP | FP | Recall change (pp) | Paired 95% interval (pp) | Relative change (%) |
+|---|---:|---:|---:|---:|---:|
+| Gaussian noise SD 2 | 357 | 35 | 0.00 | [-0.51, +0.51] | 0.00 |
+| Gaussian noise SD 8 | 346 | 34 | -0.57 | [-2.09, +0.77] | -3.08 |
+| Gaussian blur sigma 1 | 379 | 58 | +1.15 | [-1.04, +3.44] | +6.16 |
+| Gaussian blur sigma 2 | 359 | 77 | +0.10 | [-4.19, +3.89] | +0.56 |
+| Brightness x0.8 | 363 | 44 | +0.31 | [-0.67, +1.44] | +1.68 |
+| Brightness x1.2 | 360 | 49 | +0.16 | [-0.52, +0.90] | +0.84 |
+| Contrast x0.8 | 340 | 35 | -0.89 | [-1.88, -0.32] | -4.76 |
+| Contrast x1.2 | 397 | 57 | +2.09 | [+0.77, +3.68] | +11.20 |
+| JPEG quality 90 | 360 | 48 | +0.16 | [-0.50, +0.79] | +0.84 |
+| JPEG quality 50 | 323 | 39 | -1.77 | [-3.96, -0.21] | -9.52 |
+
+![Paired recall and precision changes at IoU 0.30](figures/fig_yolo11n_image_quality.svg)
+
+*Figure 4. Modified minus archived clean at IoU 0.30 and confidence 0.25. Markers show pooled differences. Horizontal lines show pointwise 95% paired clip intervals. Axes are labeled separately to preserve readability.*
+
+**Discussion.** At blur sigma 1 and 2, paired recall changed by +1.15 and +0.10 percentage points, while AP30 changed by -0.58 and -4.73 points. This separates thresholded detection from performance across confidence levels. Of the 10 primary pointwise intervals, 2 were wholly below zero, 1 wholly above zero and 7 included zero. The magnitudes describe these fixed transformations. One general COCO detector, 16 clips, possible shared training footage, upright geometry and a low clean recall denominator limit interpretation. RAPiD robustness remains unmeasured, and white-box PGD remains a separate unresolved question.
+
+**Resource use and reproduction.** The validated invocation took 16.86 minutes wall time and 59.16 process CPU minutes. Processing used 12.72 minutes wall time, peak working set was 732.8 MiB, and local run artifacts occupied 74.91 MiB. The archive-only build uses the tracked [aggregate JSON](data/yolo11n_v1.json) and regenerates the [metrics CSV](data/yolo11n_v1_metrics.csv), [paired CSV](data/yolo11n_v1_comparisons.csv) and figure. See the [README](../README.md) for configuration identity, analysis and resume commands.
+
+**Research scope.** Individual offline non-commercial evaluation used the documented AGPL-3.0 YOLO11n asset and attributed WEPDTOF research data. The report and aggregate exports contain no images or individual predictions. A future study should use independent sites and pre-register additional conditions before evaluation.
 
 ## Acknowledgements
 

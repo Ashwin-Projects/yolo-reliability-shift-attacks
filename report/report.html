@@ -25,7 +25,7 @@ code { font-size: 8.6pt; }
 <p><strong>Research report</strong> | Preliminary COCO study and completed clean WEPDTOF comparison</p>
 <div class="keep"><h2>Abstract</h2>
 <p>In headcounts and surveillance, a person the detector misses is often the costly error. We ask whether a detector's confidence reveals such misses. We evaluate YOLO11n (CPU, person class only) on 500 COCO val2017 images under 14 synthetic shifts, including a synthetic equidistant fisheye, and on 100 images under a white-box PGD attack with a random-noise control. Under shift, recall at confidence ≥ 0.25 falls from 0.656 to as low as 0.059, while precision stays between 0.747 and 0.873. The detector is underconfident in all 15 clean and shifted conditions; per-detection calibration metrics cannot account for the missed people, because a missed person produces no detection to evaluate. The share of misses recoverable at confidence ≥ 0.05 falls from 0.476 to 0.097. PGD with ε = 4/255 removes all person detections in 96/96 images, random noise of size 8/255 in 0/96. Main limitations: one small model, few images, synthetic fisheye and a non-adaptive attacker.</p></div>
-<p>A separate clean study compares RAPiD and YOLO11n on a frozen WEPDTOF sample. RAPiD had higher pooled recall and recall varied by radial band. The proposed WEPDTOF image-quality benchmark remains unexecuted.</p>
+<p>A separate clean study compares RAPiD and YOLO11n on a frozen WEPDTOF sample. RAPiD had higher pooled recall and recall varied by radial band. A completed YOLO11n study measures the effects of predetermined image-quality changes against its paired clean reference. RAPiD robustness remains unmeasured.</p>
 <div class="keep"><h2>1 Introduction</h2>
 <p>People counting, occupancy monitoring and surveillance rely on person detectors. In these uses a missed person (a false negative) is often the costly error: a headcount comes out too low, or a person in a restricted area goes unreported. A detector's confidence score is the usual signal of how far to trust its output, and calibration studies ask whether the confidence of an emitted box matches its probability of being correct. A missed person, however, produces no box and therefore no confidence.</p></div>
 <p>This report asks: when the input to a person detector degrades, through common corruptions, fisheye-like lens distortion or adversarial perturbation, do its confidence scores, or simple test-time signals derived from them, indicate that people are being missed? We study this for one small detector (YOLO11n) on COCO person images. The results are preliminary and are meant to decide where a fuller study should focus.</p>
@@ -244,7 +244,7 @@ code { font-size: 8.6pt; }
 <div class="keep"><h2>8 Real overhead fisheye evaluation</h2>
 <p><strong>Research question.</strong> Does a fisheye-specific detector improve clean-image person detection on a fixed WEPDTOF sample, and how does recall vary with radial position? The study compares RAPiD at 1024 pixels with YOLO11n at 1024 and 640 pixels on the same 200 ordered frames from 14 scenes and 16 clips [11]. The RAPiD detector predicts rotated boxes. Its locally verified checkpoint is <code>pL1_MWHB1024_Mar11_4000.ckpt</code> from release v0.1, evaluated on CPU using upstream revision <code>3e55294e0e419166bf152a15271c6b2fbd75b5cd</code> [10]. See the <a href="../docs/rapid_protocol_v1.1.md">frozen comparison protocol</a> for the checkpoint and manifest hashes.</p></div>
 <p><strong>Evaluation.</strong> The shared scorer uses clipped upright enclosing boxes, the frozen ROI rules, confidence-ordered one-to-one matching and a 300-detection cap applied before ROI exclusion. Precision and recall use confidence 0.25. The 101-point AP uses a score floor of 0.001. The intervals in brackets are percentile 95% intervals from 1,000 clip bootstrap resamples. The two columns of thresholded counts refer to matched true positives and unmatched false positives.</p>
-<p><em>Table 2. Clean detector comparison on the full frozen sample.</em></p>
+<div class="keep"><p><em>Table 2. Clean detector comparison on the full frozen sample.</em></p>
 <table>
 <thead>
 <tr>
@@ -320,10 +320,10 @@ code { font-size: 8.6pt; }
 <td style="text-align: right;">24.15 [18.42, 29.68]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Main result.</strong> At IoU 0.30, RAPiD recall exceeded YOLO11n 1024 by 35.51 percentage points (paired 95% interval 27.38 to 44.01). RAPiD met the frozen 50% point-estimate rule (mechanical decision <strong>ACCEPT</strong>). The interval for RAPiD recall spans 50%, so the study does not establish recall above that threshold on unseen clips. The clean logs record 0 failures and 842.08 seconds of summed frame processing, excluding model setup and aggregation.</p>
 <p><strong>Radial position.</strong> On the 172 frames with fixed fisheye circle estimates, RAPiD recall at IoU 0.30 decreased from the inner to the outer band. These are descriptive group differences. Scene composition, person size, pose, and occlusion may vary with position.</p>
-<p><em>Table 3. RAPiD recall at IoU 0.30 within the circle-covered subset.</em></p>
+<div class="keep"><p><em>Table 3. RAPiD recall at IoU 0.30 within the circle-covered subset.</em></p>
 <table>
 <thead>
 <tr>
@@ -353,7 +353,7 @@ code { font-size: 8.6pt; }
 <td style="text-align: right;">41.69 [30.43, 59.14]</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="keep"><p><img alt="Clean recall with clip bootstrap intervals by model and radial band" src="figures/fig_rapid_clean_recall.svg" /></p>
 <p><em>Figure 3. Recall at confidence 0.25 and IoU 0.30. Points are pooled estimates and bars are 95% clip bootstrap intervals. Panel A uses all 200 frames. Panel B uses the 172-frame radial subset.</em></p></div>
 <p><strong>Scope and limitations.</strong> The results cover one frozen sample, one RAPiD checkpoint and CPU inference. Possible training or source-footage overlap has not been ruled out. The comparison is distinct from the published WEPDTOF benchmark. The researcher approved the non-adaptive robustness design on 29 November 2026. Real-data readiness, pilot and full robustness evaluation remain pending because checkpoint usage terms for the exact asset could not be verified. White-box PGD remains a separate unresolved question. The clean comparison establishes no robustness outcome.</p>
@@ -361,7 +361,226 @@ code { font-size: 8.6pt; }
 <div class="keep"><h2>9 Discussion and conclusion</h2>
 <p>The COCO study shows why detection confidence alone cannot account for missed people. The completed WEPDTOF comparison shows higher pooled clean recall for RAPiD than for YOLO11n on the same archived sample. The radial differences show where recall varied in this dataset. The models differ in training data, architecture and box representation, so this comparison cannot isolate the contribution of rotation-aware prediction.</p></div>
 <p><strong>Ethics and licensing.</strong> WEPDTOF contains people recorded in overhead views. The published dataset terms limit use to non-commercial research, with attribution. This report reproduces aggregate data only. The exact RAPiD checkpoint terms remain unresolved. See the <a href="../docs/RAPID_ADVERSARIAL_PROTOCOL.md#approval-record">approval record</a> for the evidence and execution decision.</p>
-<p><strong>Future work.</strong> A separately specified YOLO11n benchmark could measure sensitivity to fixed image-quality changes on the same frames. Its outcomes would apply to that detector and protocol. Fit-for-purpose validation on independent cameras and source footage is also needed. The approved RAPiD image-quality study awaits the checkpoint usage terms, and RAPiD white-box PGD remains unresolved.</p>
+<p><strong>Future work.</strong> Section 10 reports the separate YOLO11n image-quality benchmark on the same frames. Its outcomes apply to that detector and protocol. Fit-for-purpose validation on independent cameras and source footage is also needed. The approved RAPiD image-quality study awaits the checkpoint usage terms, and RAPiD white-box PGD remains unresolved.</p>
+<div class="keep"><h2>10 Separate YOLO11n image-quality benchmark</h2>
+<p><strong>Objective and provenance.</strong> Test whether fixed changes in image quality alter the performance of the frozen COCO-pretrained YOLO11n Detect checkpoint on real overhead fisheye footage. The working hypothesis concerns loss of spatial detail under blur. The existing 1024-pixel rectangular CPU pipeline used unchanged weights with SHA-256 <code>0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1</code> and eight CPU threads. The <a href="../docs/YOLO11N_ROBUSTNESS_PROTOCOL.md">protocol v1</a> binds the ordered 200-frame WEPDTOF sample, the 172-frame radial subset, all eleven conditions and the transform seed.</p></div>
+<p><strong>Method.</strong> Compare each modified condition with the paired archived clean YOLO11n predictions after validating the fresh identity controls. Use the frozen upright matching and ROI rules, confidence 0.25 for pooled recall and precision, and 101-point AP with the frozen score floor. The primary endpoint is recall change at IoU 0.30. Intervals use 1,000 shared clip bootstrap draws. These are pointwise intervals without multiplicity adjustment. Scene, clip and radial summaries are exploratory. Relative change is undefined at a zero clean denominator.</p>
+<p><strong>Completion.</strong> The first-frame readiness check and both independent 16-frame pilot passes met their acceptance criteria. The full run accepted 2,200 of 2,200 pairs, with 0 failed and 0 skipped. All 200 identity controls matched the archived predictions within the frozen tolerances. A verification resume accepted all 2,200 packets without changing them. The clean reference at IoU 0.30 matched 357 of 1,918 eligible ground-truth annotations.</p>
+<div class="keep"><p><em>Table 4. Pooled YOLO11n performance by condition. The clean reference uses the same 200 frames.</em></p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align: right;">Recall 0.30 (%)</th>
+<th style="text-align: right;">Precision 0.30 (%)</th>
+<th style="text-align: right;">AP30 (%)</th>
+<th style="text-align: right;">Recall 0.50 (%)</th>
+<th style="text-align: right;">Precision 0.50 (%)</th>
+<th style="text-align: right;">AP50 (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Archived clean</td>
+<td style="text-align: right;">18.61</td>
+<td style="text-align: right;">88.81</td>
+<td style="text-align: right;">44.30</td>
+<td style="text-align: right;">15.12</td>
+<td style="text-align: right;">72.14</td>
+<td style="text-align: right;">29.23</td>
+</tr>
+<tr>
+<td>Gaussian noise SD 2</td>
+<td style="text-align: right;">18.61</td>
+<td style="text-align: right;">91.07</td>
+<td style="text-align: right;">44.59</td>
+<td style="text-align: right;">15.22</td>
+<td style="text-align: right;">74.49</td>
+<td style="text-align: right;">29.32</td>
+</tr>
+<tr>
+<td>Gaussian noise SD 8</td>
+<td style="text-align: right;">18.04</td>
+<td style="text-align: right;">91.05</td>
+<td style="text-align: right;">43.56</td>
+<td style="text-align: right;">14.70</td>
+<td style="text-align: right;">74.21</td>
+<td style="text-align: right;">29.24</td>
+</tr>
+<tr>
+<td>Gaussian blur sigma 1</td>
+<td style="text-align: right;">19.76</td>
+<td style="text-align: right;">86.73</td>
+<td style="text-align: right;">43.73</td>
+<td style="text-align: right;">15.75</td>
+<td style="text-align: right;">69.11</td>
+<td style="text-align: right;">28.35</td>
+</tr>
+<tr>
+<td>Gaussian blur sigma 2</td>
+<td style="text-align: right;">18.72</td>
+<td style="text-align: right;">82.34</td>
+<td style="text-align: right;">39.57</td>
+<td style="text-align: right;">14.65</td>
+<td style="text-align: right;">64.45</td>
+<td style="text-align: right;">25.44</td>
+</tr>
+<tr>
+<td>Brightness x0.8</td>
+<td style="text-align: right;">18.93</td>
+<td style="text-align: right;">89.19</td>
+<td style="text-align: right;">44.52</td>
+<td style="text-align: right;">15.48</td>
+<td style="text-align: right;">72.97</td>
+<td style="text-align: right;">29.26</td>
+</tr>
+<tr>
+<td>Brightness x1.2</td>
+<td style="text-align: right;">18.77</td>
+<td style="text-align: right;">88.02</td>
+<td style="text-align: right;">43.91</td>
+<td style="text-align: right;">14.96</td>
+<td style="text-align: right;">70.17</td>
+<td style="text-align: right;">29.04</td>
+</tr>
+<tr>
+<td>Contrast x0.8</td>
+<td style="text-align: right;">17.73</td>
+<td style="text-align: right;">90.67</td>
+<td style="text-align: right;">42.74</td>
+<td style="text-align: right;">14.34</td>
+<td style="text-align: right;">73.33</td>
+<td style="text-align: right;">28.59</td>
+</tr>
+<tr>
+<td>Contrast x1.2</td>
+<td style="text-align: right;">20.70</td>
+<td style="text-align: right;">87.44</td>
+<td style="text-align: right;">46.04</td>
+<td style="text-align: right;">16.53</td>
+<td style="text-align: right;">69.82</td>
+<td style="text-align: right;">30.53</td>
+</tr>
+<tr>
+<td>JPEG quality 90</td>
+<td style="text-align: right;">18.77</td>
+<td style="text-align: right;">88.24</td>
+<td style="text-align: right;">43.88</td>
+<td style="text-align: right;">15.12</td>
+<td style="text-align: right;">71.08</td>
+<td style="text-align: right;">28.63</td>
+</tr>
+<tr>
+<td>JPEG quality 50</td>
+<td style="text-align: right;">16.84</td>
+<td style="text-align: right;">89.23</td>
+<td style="text-align: right;">41.94</td>
+<td style="text-align: right;">13.71</td>
+<td style="text-align: right;">72.65</td>
+<td style="text-align: right;">27.77</td>
+</tr>
+</tbody>
+</table></div>
+<div class="keep"><p><em>Table 5. Primary paired recall comparisons at IoU 0.30. TP and FP use confidence 0.25 and the common 1,918-annotation denominator. Intervals and absolute changes are in percentage points (pp).</em></p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">Recall change (pp)</th>
+<th style="text-align: right;">Paired 95% interval (pp)</th>
+<th style="text-align: right;">Relative change (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gaussian noise SD 2</td>
+<td style="text-align: right;">357</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">[-0.51, +0.51]</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>Gaussian noise SD 8</td>
+<td style="text-align: right;">346</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">-0.57</td>
+<td style="text-align: right;">[-2.09, +0.77]</td>
+<td style="text-align: right;">-3.08</td>
+</tr>
+<tr>
+<td>Gaussian blur sigma 1</td>
+<td style="text-align: right;">379</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">+1.15</td>
+<td style="text-align: right;">[-1.04, +3.44]</td>
+<td style="text-align: right;">+6.16</td>
+</tr>
+<tr>
+<td>Gaussian blur sigma 2</td>
+<td style="text-align: right;">359</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">+0.10</td>
+<td style="text-align: right;">[-4.19, +3.89]</td>
+<td style="text-align: right;">+0.56</td>
+</tr>
+<tr>
+<td>Brightness x0.8</td>
+<td style="text-align: right;">363</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">+0.31</td>
+<td style="text-align: right;">[-0.67, +1.44]</td>
+<td style="text-align: right;">+1.68</td>
+</tr>
+<tr>
+<td>Brightness x1.2</td>
+<td style="text-align: right;">360</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">+0.16</td>
+<td style="text-align: right;">[-0.52, +0.90]</td>
+<td style="text-align: right;">+0.84</td>
+</tr>
+<tr>
+<td>Contrast x0.8</td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">-0.89</td>
+<td style="text-align: right;">[-1.88, -0.32]</td>
+<td style="text-align: right;">-4.76</td>
+</tr>
+<tr>
+<td>Contrast x1.2</td>
+<td style="text-align: right;">397</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">+2.09</td>
+<td style="text-align: right;">[+0.77, +3.68]</td>
+<td style="text-align: right;">+11.20</td>
+</tr>
+<tr>
+<td>JPEG quality 90</td>
+<td style="text-align: right;">360</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">+0.16</td>
+<td style="text-align: right;">[-0.50, +0.79]</td>
+<td style="text-align: right;">+0.84</td>
+</tr>
+<tr>
+<td>JPEG quality 50</td>
+<td style="text-align: right;">323</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">-1.77</td>
+<td style="text-align: right;">[-3.96, -0.21]</td>
+<td style="text-align: right;">-9.52</td>
+</tr>
+</tbody>
+</table></div>
+<div class="keep"><p><img alt="Paired recall and precision changes at IoU 0.30" src="figures/fig_yolo11n_image_quality.svg" /></p>
+<p><em>Figure 4. Modified minus archived clean at IoU 0.30 and confidence 0.25. Markers show pooled differences. Horizontal lines show pointwise 95% paired clip intervals. Axes are labeled separately to preserve readability.</em></p></div>
+<p><strong>Discussion.</strong> At blur sigma 1 and 2, paired recall changed by +1.15 and +0.10 percentage points, while AP30 changed by -0.58 and -4.73 points. This separates thresholded detection from performance across confidence levels. Of the 10 primary pointwise intervals, 2 were wholly below zero, 1 wholly above zero and 7 included zero. The magnitudes describe these fixed transformations. One general COCO detector, 16 clips, possible shared training footage, upright geometry and a low clean recall denominator limit interpretation. RAPiD robustness remains unmeasured, and white-box PGD remains a separate unresolved question.</p>
+<p><strong>Resource use and reproduction.</strong> The validated invocation took 16.86 minutes wall time and 59.16 process CPU minutes. Processing used 12.72 minutes wall time, peak working set was 732.8 MiB, and local run artifacts occupied 74.91 MiB. The archive-only build uses the tracked <a href="data/yolo11n_v1.json">aggregate JSON</a> and regenerates the <a href="data/yolo11n_v1_metrics.csv">metrics CSV</a>, <a href="data/yolo11n_v1_comparisons.csv">paired CSV</a> and figure. See the <a href="../README.md">README</a> for configuration identity, analysis and resume commands.</p>
+<p><strong>Research scope.</strong> Individual offline non-commercial evaluation used the documented AGPL-3.0 YOLO11n asset and attributed WEPDTOF research data. The report and aggregate exports contain no images or individual predictions. A future study should use independent sites and pre-register additional conditions before evaluation.</p>
 <div class="keep"><h2>Acknowledgements</h2>
 <p>All design decisions, analyses and conclusions are the author's; every result was independently re-audited, and all problems found are documented in RESEARCH_LOG.md.</p></div>
 <h2>References</h2><div class="references">
