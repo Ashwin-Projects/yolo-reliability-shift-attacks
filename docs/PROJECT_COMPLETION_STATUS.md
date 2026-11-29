@@ -104,3 +104,5 @@ Next action: use the completed benchmark as the reference for a separately pre-r
 ## Submission review of the completed scope
 
 The [final review](FINAL_RESEARCH_REVIEW.md) records the archive-only replay, independent reconstruction of 40 paired intervals and the clean primary interval, AP checks and seven-page manuscript inspection. The full report build now resolves the actual preliminary archive commit. Corrections affect presentation and reproduction. Experimental findings and frozen protocols are unchanged. The complete Phase 2 regression run passed 47 methods with one separate opt-in class skip. The two completed WEPDTOF studies are ready for scoped submission review. RAPiD robustness, white-box evaluation on WEPDTOF and cross-camera replication remain open.
+
+The [research hurdles log](../RESEARCH_LOG.md) now summarizes the project from early experiments through submission review and points to the original detailed log in Git.
