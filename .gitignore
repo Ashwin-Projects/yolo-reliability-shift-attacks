@@ -60,3 +60,6 @@ results_confirmatory/data/
 
 # Copies of WEPDTOF annotations written by --stage phase2_feasibility (kept on disk, not committed)
 results/phase2/**/ground_truth.json
+
+# Private YOLO11n robustness run artifacts
+/results/phase2_yolo11n/robustness_v1/

@@ -61,8 +61,11 @@ class ExperimentConfig:
     detector_id: str
     conditions: tuple[str, ...] = tuple(CONDITIONS)
     seed: int = 2026
+    protocol: str = PROTOCOL
 
     def __post_init__(self):
+        if self.protocol not in (PROTOCOL, "yolo11n-v1"):
+            raise ValueError("Unknown robustness protocol")
         labels = (self.run_id, self.dataset_id, self.detector_id)
         if not all(isinstance(x, str) and LABEL.fullmatch(x) for x in labels):
             raise ValueError("Expected safe lowercase run, dataset and detector identifiers")
@@ -79,7 +82,7 @@ def _is_image(image):
             and image.ndim == 3 and image.shape[2] == 3 and image.size > 0)
 
 
-def transform(image, condition, frame_id, seed):
+def transform(image, condition, frame_id, seed, *, protocol=PROTOCOL):
     """Transform an original-resolution BGR uint8 frame for the existing adapter."""
     if not _is_image(image):
         raise ValueError("Expected a nonempty BGR uint8 image")
@@ -87,7 +90,7 @@ def transform(image, condition, frame_id, seed):
     if family == "identity":
         result = image.copy()
     elif family == "noise":
-        key = encode([PROTOCOL, condition, frame_id, seed])
+        key = encode([protocol, condition, frame_id, seed])
         rng = np.random.Generator(np.random.PCG64(int(digest(key), 16)))
         noise = rng.normal(0, value, size=image.shape).astype(np.float32)
         result = _to_uint8(image.astype(np.float32) + noise)
@@ -126,8 +129,9 @@ class Run:
                == ("results", "phase2_rapid", "full_v1")
                for parent in (self.root, *self.root.parents)):
             raise ValueError("Workspace is inside the protected baseline")
-        self.relative = Path("results/phase2_rapid/robustness_v1") / f"run-{config.run_id}"
-        metadata = dict(schema=SCHEMA, protocol=PROTOCOL, config=asdict(config),
+        study = "phase2_yolo11n" if config.protocol == "yolo11n-v1" else "phase2_rapid"
+        self.relative = Path("results") / study / "robustness_v1" / f"run-{config.run_id}"
+        metadata = dict(schema=SCHEMA, protocol=config.protocol, config=asdict(config),
                         provenance=self.provenance,
                         conditions={c: CONDITIONS[c] for c in config.conditions},
                         manifest=[asdict(f) for f in self.frames],
@@ -180,7 +184,7 @@ class Run:
             raise ValueError(f"Invalid completed result: {path}") from exc
         return record
 
-    def execute(self, load, predict):
+    def execute(self, load, predict, *, score=scoring_predictions):
         """Retry failed or absent pairs. Keep each failure and each successful result."""
         counts = dict(completed=0, resumed=0, failed=0)
         for frame in self.frames:
@@ -207,12 +211,13 @@ class Run:
                             raise ValueError("Input format or manifest pixel digest mismatch")
                         image, roi = candidate, mask
                     stage = "transform"
-                    modified = transform(image, condition, frame.frame_id, self.config.seed)
+                    modified = transform(image, condition, frame.frame_id, self.config.seed,
+                                         protocol=self.config.protocol)
                     modified_digest = pixel_digest(modified)
                     stage = "predict"
                     detections = predict(modified)
                     stage = "scoring"
-                    rows = list(comparison_rows(scoring_predictions(
+                    rows = list(comparison_rows(score(
                         detections, sample_id=frame.sample_id,
                         width=image.shape[1], height=image.shape[0], roi=roi)))
                     record.update(status="complete", rows=rows, image_digest=modified_digest,

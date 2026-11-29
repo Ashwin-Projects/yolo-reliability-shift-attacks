@@ -115,7 +115,7 @@ def check_identity(record_rows, clean_rows, *, atol=1e-6):
             raise ValueError("Identity native predictions or scoring flags differ")
 
 
-def analyze(run, frames, circles):
+def analyze(run, frames, circles, *, reference_rows=None):
     """Pool complete paired cases. Undefined estimates remain None."""
     frames = tuple(frames)
     if run.provenance.get("scoring_inputs_sha256") != scoring_identity(frames, circles):
@@ -124,8 +124,12 @@ def analyze(run, frames, circles):
             (f.sample_id, f.frame_id) for f in run.frames]:
         raise ValueError("Scoring frame identity or order differs from run")
     models = run.config.conditions
+    records = run.scoring_records()
+    if reference_rows is not None:
+        for record, reference in zip(records, reference_rows, strict=True):
+            record["models"]["identity"] = reference
     metrics, differences, coverage = aggregate_paired(
-        frames, run.scoring_records(), circles, models, "identity",
+        frames, records, circles, models, "identity",
         tuple((c, "modified") for c in models if c != "identity"),
     )
     for row in differences:
@@ -143,12 +147,12 @@ def analyze(run, frames, circles):
     return dict(run_digest=run.run_digest, metrics=metrics, comparisons=differences, circle_coverage=coverage)
 
 
-def write_analysis(run, frames, circles):
+def write_analysis(run, frames, circles, *, reference_rows=None):
     """Publish deterministic JSON, CSV and overall recall SVG without overwriting."""
     from matplotlib import rc_context
     from matplotlib.figure import Figure
 
-    result = analyze(run, frames, circles)
+    result = analyze(run, frames, circles, reference_rows=reference_rows)
     table = StringIO(newline="")
     fields = ("group", "key", "iou", "metric", "condition", "identity", "modified",
               "delta_pp", "relative_pct", "ci_low_pp", "ci_high_pp", "finite")
