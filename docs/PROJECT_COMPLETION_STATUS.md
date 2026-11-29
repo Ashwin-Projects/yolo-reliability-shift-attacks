@@ -4,7 +4,7 @@ Audit date: 2026-11-29. Initial branch rapid-comparison-protocol; HEAD 603ab3d.
 
 | Phase | Status | Evidence / next dependency |
 |---|---|---|
-| A audit | IN PROGRESS | Git inspected; manifest 200 frames, 14 scenes, 16 clips and normalized hash verified. Checkpoint size/hash and upstream revision verified. Protected aggregate access prevents full artifact verification. |
+| A audit | VERIFIED COMPLETE | Frozen inputs and protected artifacts verified against their recorded identities. Focused Phase 2 tests passed. |
 | B protocol | AWAITING APPROVAL | RAPID_ADVERSARIAL_PROTOCOL.md draft v0.1 records proposed conditions, controls, statistics, gates and unresolved adversarial objective. |
 | C infrastructure | AWAITING APPROVAL | Methodology and usage scope required before implementation. |
 | D readiness | NOT STARTED | Depends on C; existing regression validation recorded below. |
@@ -18,13 +18,16 @@ Existing modules: phase2_rapid adapter, phase2_rapid_geometry conversion/scoring
 
 Manifest LF SHA256: 7d7b991b4947b3c6217643036a7c3d35acb538efbc3cb20dcbc6013aeada5359. Checkpoint: 246416300 bytes, SHA256 9da85a06000d66856c43c0b10629b35eedde09b0d91f5544478c6a4833a4813e. Upstream HEAD: 3e55294e0e419166bf152a15271c6b2fbd75b5cd. Environment: existing .venv, torch 2.15.0+cpu; no installations.
 
-Initial Git status reports five deleted/inaccessible protected aggregate files (circle_coverage.json, comparisons.json, decision.json, metrics.json, summary.md). Permission errors prevent interpreting this as actual deletion. Do not restore, stage or overwrite them. Full byte-level baseline preservation and numerical verification remain unverified. No protected artifacts intentionally modified. Older provenance document says checksum unverified; later frozen protocol and this local check supersede that historical technical status, not the unresolved permission status.
+## Phase A verification and repository policy
 
-## Validation and resume
-Pytest invocation could not start: pytest absent. Used existing unittest discovery instead; see follow-up validation entry. git diff --check encountered protected-file permission errors, so whole-tree verification is incomplete. Only the new protocol and this tracker are intended changes. Existing report/README retained rather than asserting completed new experiments. No new experimental findings, no external publication, no push.
+The prior protocol and tracker milestone is commit `273e1e9`. The Phase A closeout and permanent policy are recorded by the commit that adds this entry and AGENTS.md. The completed evaluation is commit `53a2ec6`; its protected tree is `5f66a77855541720aa651a1a6c272079f2a91861`.
 
-Next action: resolve read access to the five protected aggregate files, then finish baseline integrity verification before approving new experimental scope. Do not repeat the Git inventory or checkpoint hashing unnecessarily. Preserve the original 172-frame radial restriction and all frozen settings. Checkpoint permission remains unresolved; local research-use decision is not legal clearance.
+The restricted shell denied listing and reading the aggregate directory. An approved read-only shell found all five files in place (circle_coverage.json, comparisons.json, decision.json, metrics.json and summary.md) and reported a clean baseline diff. The checkout matched all 207 committed blobs: 200 byte-for-byte and seven after CRLF normalization. No recovery writes or permission changes were required.
 
-Commit policy: user explicitly authorized local commits, author Ashwin Lakshminarasimhan only, no coauthors and no pushes. Exclude pre-existing protected-file status from commits.
+The existing loader verified the protocol, ordered manifest and ground truth, fixed circles and both saved YOLO caches. All 200 local image digests and 32 annotation/ROI digests matched. The 200 frame logs matched the manifest in order, each marked complete. The failure log was empty. The archived overall metrics match the reported values at both IoUs. RAPiD recall at IoU 0.30 was 1,038/1,918 (54.12%). This clears the frozen 50% rule and matches the archived ACCEPT decision, with a 95% clip interval of 44.43% to 65.55%. The interval crosses the threshold. Recall for the fixed 172-frame radial subset was 83.16%, 68.94% and 41.69% from inner to outer.
 
-Validation outcome: unittest discovery was stopped after several minutes without a summary to conserve resources; passing/failing/skipped counts are unknown. No test assertions changed. Full regression remains outstanding. Staged documentation whitespace check passed.
+Python 3.12.5 in the existing venv has NumPy, OpenCV, Pillow and CPU PyTorch. Pytest is absent. The restricted test attempt hit a fixture I/O error and was stopped. Re-running Phase 2 unittest discovery with writable TEMP/TMP in an approved shell gave 38 passes, zero failures, zero errors and one class-level skip (four checkpoint integration methods, opt-in unset). No dependency installations or inference experiments. Whole-tree whitespace validation passed with read access to the aggregates.
+
+The older provenance document reflects an earlier unverified checksum status. The frozen protocol and local checks establish the technical identity. Checkpoint-specific permission remains unresolved, and possible source-footage overlap remains unexcluded. The draft protocol covers the required design and preserves PGD as an unresolved objective. New infrastructure, readiness, pilot and full evaluation await their applicable gates.
+
+Next action: obtain a recorded decision on the draft non-adaptive methodology and applicable dataset/checkpoint usage scope. Follow AGENTS.md for future local commits.
