@@ -1,4 +1,4 @@
-"""Authorized offline YOLO11n readiness and 16-frame pilot; no full-run entry point."""
+"""Authorized offline YOLO11n readiness, pilot and full evaluation."""
 
 import argparse
 from collections import defaultdict
@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import subprocess
 import time
+from uuid import uuid4
 
 import cv2
 import numpy as np
@@ -94,11 +95,13 @@ def open_run(stage):
         raise ValueError("Archived YOLO configuration, package or checkpoint mismatch")
     hashes, circles = frozen_spatial_inputs()
     readiness = stage == "readiness"
-    frames = frames[:1 if readiness else 16]
+    frames = frames[:{"readiness": 1, "pilot": 16, "repeat": 16, "full": 200}[stage]]
     inputs = FrameInputs(frames, hashes)
     provenance = inputs.provenance(circles)
+    revision = (["git", "log", "-1", "--format=%H", "--", Path(__file__).name]
+                if stage == "full" else ["git", "rev-parse", "HEAD"])
     provenance.update(checkpoint_sha256=WEIGHTS, source_commit=None, repository_revision=subprocess.check_output(
-        ["git", "rev-parse", "HEAD"], cwd=BASE, text=True).strip(),
+        revision, cwd=BASE, text=True).strip(),
         protocol_sha256=digest((BASE / "docs/YOLO11N_ROBUSTNESS_PROTOCOL.md").read_bytes().replace(b"\r\n", b"\n")),
         entry_point_sha256=sha256(__file__), settings=SETTINGS, packages=meta["packages"],
         cpu_threads=8, clean_cache_sha256=CACHES[1024])
@@ -110,6 +113,24 @@ def open_run(stage):
         cached[row["sample_id"]].append(row)
     reference = [list(comparison_rows(cached[f["sample_id"]])) for f in frames]
     return run, inputs, frames, circles, reference
+
+
+def verify_pilot_evidence(workspace):
+    """Check accepted pilot manifests without reopening them with the new runner."""
+    base = workspace / "results/phase2_yolo11n/robustness_v1"
+    expected = {
+        "readiness": ("30661c62b81d2ec85b886fe11b606bd0a98b14f45eefc05f9e215e05a8051326", 1),
+        "pilot": ("57d977c845b3bedf48b27722c2d025f8cef938efd9814c3ebffe7cb2ab526390", 176),
+        "repeat": ("8b0e34a859f3b2b4f73c270d6ed424f578b13b702e36075a1a02511f1e114403", 176),
+    }
+    for name, (identity, count) in expected.items():
+        out = base / f"run-{name}"
+        evidence = json.loads((out / "validation.json").read_bytes())
+        if (sha256(out / "manifest.json") != identity or evidence["run_digest"] != identity
+                or not evidence["passed"] or evidence["pairs"] != count
+                or evidence["failures"] or evidence["resumed"] != count
+                or (name == "repeat" and not evidence["independent_repeat_verified"])):
+            raise ValueError(f"Accepted {name} evidence does not match")
 
 
 def verify_identity(run, reference):
@@ -145,9 +166,12 @@ def unexpected_call(*args):
     raise AssertionError("A complete run must not decode or infer during resume")
 
 
-def execute(stage):
-    wall, cpu = time.perf_counter(), time.process_time()
-    if stage != "readiness":
+def execute(stage, *, analysis_only=False):
+    started_wall, started_cpu = time.perf_counter(), time.process_time()
+    wall, cpu = started_wall, started_cpu
+    if stage == "full":
+        verify_pilot_evidence(BASE)
+    elif stage != "readiness":
         ready, _, _, _, reference = open_run("readiness")
         evidence = json.loads(ready._path("validation.json").read_bytes())
         if not evidence["passed"] or evidence["run_digest"] != ready.run_digest:
@@ -163,10 +187,24 @@ def execute(stage):
             raise ValueError("Buffered and archived file decoders differ")
     pairs = [(f, c) for f in run.frames for c in run.config.conditions]
     missing = any(run._read(f, c) is None for f, c in pairs)
+    if analysis_only and (missing or not run._path("validation.json").is_file()):
+        raise ValueError("Analysis-only mode requires an already validated full run")
     predict = offline_model() if missing else unexpected_call
     setup_wall, setup_cpu = time.perf_counter() - wall, time.process_time() - cpu
     wall, cpu = time.perf_counter(), time.process_time()
-    counts = run.execute(inputs.load, predict, score=upright_rows)
+    def progress(counts):
+        done = counts["completed"] + counts["resumed"] + counts["failed"]
+        if done and done % 110 == 0:
+            print(f"{stage}: {done}/{len(pairs)} pairs accounted for", flush=True)
+
+    try:
+        counts = run.execute(inputs.load, predict, score=upright_rows,
+                             progress=progress if stage == "full" and missing else None)
+    finally:
+        if stage == "full" and missing:
+            publish(run._path("attempts", f"{uuid4().hex}.json"), encode(dict(
+                processing_wall=time.perf_counter() - wall, processing_cpu=time.process_time() - cpu,
+                setup_wall=setup_wall, setup_cpu=setup_cpu, peak_working_set_bytes=peak_working_set())))
     process_wall, process_cpu = time.perf_counter() - wall, time.process_time() - cpu
     print(f"{stage}: {counts}", flush=True)
     failures = list(run._path("failures").glob("*/*.json"))
@@ -205,6 +243,13 @@ def execute(stage):
     evidence = dict(passed=True, run_digest=run.run_digest, pairs=len(pairs), failures=len(failures),
                     resumed=resumed["resumed"], independent_repeat_verified=stage == "repeat",
                     packet_bytes_by_condition=per_condition_bytes, resources=energy)
+    if stage == "full":
+        evidence.update(expected_pairs=len(pairs), skipped_pairs=0, invocation_counts=counts,
+                        total_wall=time.perf_counter() - started_wall,
+                        total_cpu=time.process_time() - started_cpu,
+                        inference_attempts=[
+                            json.loads(p.read_bytes()) for p in sorted(run._path("attempts").glob("*.json"))
+                        ])
     path = run._path("validation.json")
     if not path.exists():
         publish(path, encode(evidence))
@@ -213,5 +258,9 @@ def execute(stage):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("readiness", "pilot", "repeat"))
-    execute(parser.parse_args().stage)
+    parser.add_argument("stage", choices=("readiness", "pilot", "repeat", "full"))
+    parser.add_argument("--analysis-only", action="store_true")
+    args = parser.parse_args()
+    if args.analysis_only and args.stage != "full":
+        parser.error("--analysis-only requires full")
+    execute(args.stage, analysis_only=args.analysis_only)

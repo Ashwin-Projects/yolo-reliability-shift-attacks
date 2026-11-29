@@ -75,3 +75,7 @@ For 2,200 pairs, scaling the slower pilot by 200/16 projects 14.0 minutes of pro
 Phase 2 regressions: 47 passed, zero failures, zero errors, one class-level skip covering four opt-in RAPiD methods. The protected clean baseline and final clean report remain unchanged. The original RAPiD study remains blocked on checkpoint terms, and white-box PGD remains unresolved.
 
 Next action: review the YOLO11n pilot evidence and decide whether to authorize a separate full 2,200-pair YOLO11n run.
+
+## YOLO11n full-run authorization
+
+Ashwin Lakshminarasimhan approved the separate full offline 2,200-pair evaluation after accepting readiness, pilot and repeat evidence. Frozen protocol v1 remains at c4c5210. The new entry point validates the original manifest digests and saved pass records rather than repeating inference. The authorized planning budget is approximately 25 minutes wall time, 100 MiB of storage and 1.5 GiB RAM.

@@ -184,10 +184,12 @@ class Run:
             raise ValueError(f"Invalid completed result: {path}") from exc
         return record
 
-    def execute(self, load, predict, *, score=scoring_predictions):
+    def execute(self, load, predict, *, score=scoring_predictions, progress=None):
         """Retry failed or absent pairs. Keep each failure and each successful result."""
         counts = dict(completed=0, resumed=0, failed=0)
         for frame in self.frames:
+            if progress is not None:
+                progress(counts)
             pending = []
             for condition in self.config.conditions:
                 if self._read(frame, condition) is None:
