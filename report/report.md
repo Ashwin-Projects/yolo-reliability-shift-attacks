@@ -2,13 +2,13 @@
 
 **Ashwin Lakshminarasimhan**, VIT Vellore
 
-**Research report** | Preliminary COCO study and completed clean WEPDTOF comparison
+**Research report** | Preliminary COCO study and two completed WEPDTOF evaluations
 
 ## Abstract
 
 In headcounts and surveillance, a person the detector misses is often the costly error. We ask whether a detector's confidence reveals such misses. We evaluate YOLO11n (CPU, person class only) on 500 COCO val2017 images under 14 synthetic shifts, including a synthetic equidistant fisheye, and on 100 images under a white-box PGD attack with a random-noise control. Under shift, recall at confidence ≥ 0.25 falls from 0.656 to as low as 0.059, while precision stays between 0.747 and 0.873. The detector is underconfident in all 15 clean and shifted conditions; per-detection calibration metrics cannot account for the missed people, because a missed person produces no detection to evaluate. The share of misses recoverable at confidence ≥ 0.05 falls from 0.476 to 0.097. PGD with ε = 4/255 removes all person detections in 96/96 images, random noise of size 8/255 in 0/96. Main limitations: one small model, few images, synthetic fisheye and a non-adaptive attacker.
 
-A separate clean study compares RAPiD and YOLO11n on a frozen WEPDTOF sample. RAPiD had higher pooled recall and recall varied by radial band. A completed YOLO11n study measures the effects of predetermined image-quality changes against its paired clean reference. RAPiD robustness remains unmeasured.
+A separate clean study compares RAPiD and YOLO11n on a frozen WEPDTOF sample. RAPiD had higher pooled recall and recall varied by radial band. The separate YOLO11n study found that both blur recall intervals included zero while AP30 declined at both blur levels. RAPiD robustness remains unmeasured.
 
 ## 1 Introduction
 
@@ -20,7 +20,7 @@ This report asks: when the input to a person detector degrades, through common c
 
 Michaelis et al. [1] showed that object detectors lose substantial accuracy under common image corruptions; our shift conditions follow the same idea with a small set of corruptions. Calibration of detectors is commonly measured with the detection expected calibration error (D-ECE) of Küppers et al. [2], which we use, and Huseljic et al. [3] systematically evaluated uncertainty calibration in pretrained detectors. Park et al. [4] point out that per-prediction calibration does not account for missed objects and study image-level uncertainty for detection transformers; our first finding is an empirical demonstration of this point for a YOLO detector under distribution shift, not a new observation.
 
-Adversarial attacks on person detection are well established: Thys et al. [5] hid persons from a detector with printed adversarial patches. We use projected gradient descent (PGD) [6] in the digital domain. Nesti et al. [7] detect adversarial examples through input transformations, defense perturbations and voting; our fifth finding is consistent with this known effect. Athalye et al. [8] showed that attacks optimised over a distribution of transformations (EOT) stay effective under such transformations, so an adaptive attacker would likely defeat the signals tested here. For wide-angle imagery, Zhang et al. [9] craft distortion-aware adversarial perturbations for 360° images from perspective views, and Duan et al. [10] address rotation-aware people detection in real overhead fisheye images.
+Adversarial attacks on person detection are well established: Thys et al. [5] hid persons from a detector with printed adversarial patches. We use projected gradient descent (PGD) [6] in the digital domain. Nesti et al. [7] detect adversarial examples through input transformations, defense perturbations and voting; our fifth finding is consistent with this known effect. Athalye et al. [8] showed that attacks optimised over a distribution of transformations (EOT) stay effective under such transformations, but this study did not evaluate adaptive attacks. For wide-angle imagery, Zhang et al. [9] craft distortion-aware adversarial perturbations for 360° images from perspective views, and Duan et al. [10] address rotation-aware people detection in real overhead fisheye images.
 
 ## 3 Method
 
@@ -44,7 +44,7 @@ Adversarial attacks on person detection are well established: Thys et al. [5] hi
 - Risk-coverage: false-positive fraction among the detections kept when ranking by a score.
 - View signals: consistency = mean over two views (horizontal flip, input size 576) of a detection's best IoU with a detection in that view; view disagreement = mean relative change in the number of detections across views.
 
-**Audit.** The code was checked by an independent second agent; every issue found and its fix are recorded in RESEARCH_LOG.md.
+**Audit trail.** The preliminary implementation and corrections are documented in RESEARCH_LOG.md.
 
 ## 4 Results
 
@@ -78,9 +78,9 @@ Adversarial attacks on person detection are well established: Thys et al. [5] hi
 
 **F3 View consistency does not beat confidence under natural shift.** For separating true from false positives, confidence reaches AUROC 0.823 to 0.865 and view consistency 0.728 to 0.793 in the 14 of 15 clean and shifted conditions where confidence is better. Consistency is higher only for jpeg_s3 (0.776 vs 0.726). At image level (pooled over 7,498 condition-image observations from 500 source images; descriptive only), mean confidence is more strongly associated with the miss rate (Spearman -0.706) than view disagreement is (0.245).
 
-**F4 PGD suppresses all person detections at confidence ≥ 0.25 on the 100-image subset; random noise of equal size does not.** With ε = 4/255, all 96 of the 96 images that had at least one person detection at 0.25 lose all of them (mean persons per image 3.95 → 0.00); ε = 8/255 gives 96/96. Uniform noise of size 8/255 removes all persons in 0/96 images (3.95 → 3.87 persons per image), and mAP50 moves from 0.794 to 0.783, compared with 0.018 (ε = 4/255) and 0.000 (ε = 8/255) under PGD. The effect comes from the optimised direction of the perturbation, not from its size.
+**F4 PGD suppresses all person detections at confidence ≥ 0.25 on the 100-image subset; the random-noise control does not.** With ε = 4/255, all 96 of the 96 images that had at least one person detection at 0.25 lose all of them (mean persons per image 3.95 → 0.00); ε = 8/255 gives 96/96. Uniform noise of size 8/255 removes all persons in 0/96 images (3.95 → 3.87 persons per image), and mAP50 moves from 0.794 to 0.783, compared with 0.018 (ε = 4/255) and 0.000 (ε = 8/255) under PGD. This comparison concerns the tested perturbations and control on this subset.
 
-**F5 Against this non-adaptive attacker, simple views partly undo the attack.** On PGD images, recall at 0.25 is 0 in the original view, but 0.494 with a horizontal flip and 0.481 at input size 576 for ε = 4/255 (0.356 and 0.408 for ε = 8/255), against 0.663 on the clean images. View disagreement separates pgd_eps8 images from clean images with AUROC 0.835 and from random-noise images with 0.831. This is consistent with the known effect used for detection by input transformations [7]. The attack was not optimised over these views, and an adaptive EOT attack [8] would likely remove the effect. Mean confidence separates attacked from clean images almost perfectly (raw AUROC 0.020, 0.980 with the sign flipped) only because attacked images have no detections; it flags any image without confident detections in the same way.
+**F5 Against this non-adaptive attacker, simple views partly undo the attack.** On PGD images, recall at 0.25 is 0 in the original view, but 0.494 with a horizontal flip and 0.481 at input size 576 for ε = 4/255 (0.356 and 0.408 for ε = 8/255), against 0.663 on the clean images. View disagreement separates pgd_eps8 images from clean images with AUROC 0.835 and from random-noise images with 0.831. This is consistent with the known effect used for detection by input transformations [7]. The attack was not optimised over these views, and performance under adaptive evaluation remains unknown. Mean confidence separates attacked from clean images almost perfectly (raw AUROC 0.020, 0.980 with the sign flipped) only because attacked images have no detections; it flags any image without confident detections in the same way.
 
 ## 5 Limitations
 
@@ -97,7 +97,7 @@ The preliminary COCO study used synthetic shifts and a separate digital PGD comp
 
 ## 7 Reproducibility
 
-Code, all result CSVs and the prediction caches are in a local git repository (results frozen at commit `a4e3e1d`). `reproduce.bat` (Windows) and `reproduce.sh` run all stages and rebuild `results/summary.md`; rerunning them from the caches reproduced all 100 result CSVs byte-identically. `RESEARCH_LOG.md` records every problem, fix and design decision. CPU runtimes as measured on the machine that produced the results (from the README):
+Code, all result CSVs and the prediction caches are in a local git repository (results frozen at commit `131b6e8`). `reproduce.bat` (Windows) and `reproduce.sh` run all stages and rebuild `results/summary.md`; rerunning them from the caches reproduced all 100 result CSVs byte-identically. `RESEARCH_LOG.md` records every problem, fix and design decision. CPU runtimes as measured on the machine that produced the results (from the README):
 
 | Stage | Full | From cache |
 |---|---|---|
@@ -110,7 +110,7 @@ Code, all result CSVs and the prediction caches are in a local git repository (r
 
 ## 8 Real overhead fisheye evaluation
 
-**Research question.** Does a fisheye-specific detector improve clean-image person detection on a fixed WEPDTOF sample, and how does recall vary with radial position? The study compares RAPiD at 1024 pixels with YOLO11n at 1024 and 640 pixels on the same 200 ordered frames from 14 scenes and 16 clips [11]. The RAPiD detector predicts rotated boxes. Its locally verified checkpoint is `pL1_MWHB1024_Mar11_4000.ckpt` from release v0.1, evaluated on CPU using upstream revision `3e55294e0e419166bf152a15271c6b2fbd75b5cd` [10]. See the [frozen comparison protocol](../docs/rapid_protocol_v1.1.md) for the checkpoint and manifest hashes.
+**Research question.** Does a fisheye-specific detector improve clean-image person detection on a fixed WEPDTOF sample, and how does recall vary with radial position? The study compares RAPiD at 1024 pixels with YOLO11n at 1024 and 640 pixels on the same 200 ordered frames from 14 scenes and 16 clips [11]. Sampling used seed 0, balanced scene and clip quotas, and one random frame per temporal stratum, independent of detections. RAPiD predicts rotated boxes. Its locally verified checkpoint is `pL1_MWHB1024_Mar11_4000.ckpt` from release v0.1, evaluated on CPU using upstream revision `3e55294e0e419166bf152a15271c6b2fbd75b5cd` [10]. See the [frozen comparison protocol](../docs/rapid_protocol_v1.1.md) for the checkpoint and manifest hashes.
 
 **Evaluation.** The shared scorer uses clipped upright enclosing boxes, the frozen ROI rules, confidence-ordered one-to-one matching and a 300-detection cap applied before ROI exclusion. Precision and recall use confidence 0.25. The 101-point AP uses a score floor of 0.001. The intervals in brackets are percentile 95% intervals from 1,000 clip bootstrap resamples. The two columns of thresholded counts refer to matched true positives and unmatched false positives.
 
@@ -145,7 +145,7 @@ Code, all result CSVs and the prediction caches are in a local git repository (r
 
 **Reproduction from archived outputs.** Run `python report/build_report.py --clean-only` from the repository root with the existing environment. It reads only committed aggregate and log JSON from `53a2ec6` and regenerates these tables and the figure. Neither the checkpoint nor dataset files are needed.
 
-## 9 Discussion and conclusion
+## 9 Clean-study discussion
 
 The COCO study shows why detection confidence alone cannot account for missed people. The completed WEPDTOF comparison shows higher pooled clean recall for RAPiD than for YOLO11n on the same archived sample. The radial differences show where recall varied in this dataset. The models differ in training data, architecture and box representation, so this comparison cannot isolate the contribution of rotation-aware prediction.
 
@@ -177,7 +177,7 @@ The COCO study shows why detection confidence alone cannot account for missed pe
 | JPEG quality 90 | 18.77 | 88.24 | 43.88 | 15.12 | 71.08 | 28.63 |
 | JPEG quality 50 | 16.84 | 89.23 | 41.94 | 13.71 | 72.65 | 27.77 |
 
-*Table 5. Primary paired recall comparisons at IoU 0.30. TP and FP use confidence 0.25 and the common 1,918-annotation denominator. Intervals and absolute changes are in percentage points (pp).*
+*Table 5. Primary paired recall comparisons at IoU 0.30. Counts use confidence 0.25. Recall divides TP by 1,918 eligible annotations. Precision divides TP by TP + FP. Intervals and absolute changes are in percentage points (pp).*
 
 | Condition | TP | FP | Recall change (pp) | Paired 95% interval (pp) | Relative change (%) |
 |---|---:|---:|---:|---:|---:|
@@ -196,7 +196,7 @@ The COCO study shows why detection confidence alone cannot account for missed pe
 
 *Figure 4. Modified minus archived clean at IoU 0.30 and confidence 0.25. Markers show pooled differences. Horizontal lines show pointwise 95% paired clip intervals. Axes are labeled separately to preserve readability.*
 
-**Discussion.** At blur sigma 1 and 2, paired recall changed by +1.15 and +0.10 percentage points, while AP30 changed by -0.58 and -4.73 points. This separates thresholded detection from performance across confidence levels. Of the 10 primary pointwise intervals, 2 were wholly below zero, 1 wholly above zero and 7 included zero. The magnitudes describe these fixed transformations. One general COCO detector, 16 clips, possible shared training footage, upright geometry and a low clean recall denominator limit interpretation. RAPiD robustness remains unmeasured, and white-box PGD remains a separate unresolved question.
+**Discussion.** At blur sigma 1 and 2, paired recall changed by +1.15 and +0.10 percentage points, while AP30 changed by -0.58 and -4.73 points. This separates thresholded detection from performance across confidence levels. Of the 10 primary pointwise intervals, 2 were wholly below zero, 1 wholly above zero and 7 included zero. The magnitudes describe these fixed transformations. The blur intervals allow both gains and losses in recall. Sixteen clips from 14 scenes provide limited independent information, particularly where clips share a scene. Relative changes are sensitive to the low clean recall. The findings concern one checkpoint, upright geometry and this sample. RAPiD robustness remains unmeasured, and white-box PGD remains a separate unresolved question.
 
 **Resource use and reproduction.** The validated invocation took 16.86 minutes wall time and 59.16 process CPU minutes. Processing used 12.72 minutes wall time, peak working set was 732.8 MiB, and local run artifacts occupied 74.91 MiB. The archive-only build uses the tracked [aggregate JSON](data/yolo11n_v1.json) and regenerates the [metrics CSV](data/yolo11n_v1_metrics.csv), [paired CSV](data/yolo11n_v1_comparisons.csv) and figure. See the [README](../README.md) for configuration identity, analysis and resume commands.
 
@@ -204,7 +204,7 @@ The COCO study shows why detection confidence alone cannot account for missed pe
 
 ## Acknowledgements
 
-All design decisions, analyses and conclusions are the author's; every result was independently re-audited, and all problems found are documented in RESEARCH_LOG.md.
+The author is responsible for the design decisions, analyses and conclusions. RESEARCH_LOG.md records the preliminary study history.
 
 ## References
 
@@ -214,7 +214,7 @@ All design decisions, analyses and conclusions are the author's; every result wa
 
 [3] Huseljic et al. Systematic Evaluation of Uncertainty Calibration in Pretrained Object Detectors. International Journal of Computer Vision, vol. 133, pp. 1033–1047, 2025.
 
-[4] Park, Sobolewski, Azizan. Quantifying the Reliability of Predictions in Detection Transformers: Object-Level Calibration and Image-Level Uncertainty. arXiv:2412.01782v3, 2024.
+[4] Park, Sobolewski, Azizan. Uncertainty Quantification in Detection Transformers: Object-Level Calibration and Image-Level Reliability. [arXiv:2412.01782v4](https://arxiv.org/abs/2412.01782v4), 2026.
 
 [5] Thys et al. Fooling Automated Surveillance Cameras: Adversarial Patches to Attack Person Detection. CVPR Workshops, 2019.
 

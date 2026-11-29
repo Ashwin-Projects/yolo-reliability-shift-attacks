@@ -140,7 +140,7 @@ def numbers():
 
     v["table1"] = table1(t)
     v["runtimes"] = readme_runtime_table()
-    v["commit"] = subprocess.run(["git", "rev-parse", "--short", "a4e3e1d"], cwd=ROOT,
+    v["commit"] = subprocess.run(["git", "rev-parse", "--short", "131b6e8"], cwd=ROOT,
                                  capture_output=True, text=True, check=True).stdout.strip()
     v["date"] = datetime.date(2026, 11, 3).isoformat()
     return v
@@ -186,7 +186,7 @@ This report asks: when the input to a person detector degrades, through common c
 
 Michaelis et al. [1] showed that object detectors lose substantial accuracy under common image corruptions; our shift conditions follow the same idea with a small set of corruptions. Calibration of detectors is commonly measured with the detection expected calibration error (D-ECE) of Küppers et al. [2], which we use, and Huseljic et al. [3] systematically evaluated uncertainty calibration in pretrained detectors. Park et al. [4] point out that per-prediction calibration does not account for missed objects and study image-level uncertainty for detection transformers; our first finding is an empirical demonstration of this point for a YOLO detector under distribution shift, not a new observation.
 
-Adversarial attacks on person detection are well established: Thys et al. [5] hid persons from a detector with printed adversarial patches. We use projected gradient descent (PGD) [6] in the digital domain. Nesti et al. [7] detect adversarial examples through input transformations, defense perturbations and voting; our fifth finding is consistent with this known effect. Athalye et al. [8] showed that attacks optimised over a distribution of transformations (EOT) stay effective under such transformations, so an adaptive attacker would likely defeat the signals tested here. For wide-angle imagery, Zhang et al. [9] craft distortion-aware adversarial perturbations for 360° images from perspective views, and Duan et al. [10] address rotation-aware people detection in real overhead fisheye images.
+Adversarial attacks on person detection are well established: Thys et al. [5] hid persons from a detector with printed adversarial patches. We use projected gradient descent (PGD) [6] in the digital domain. Nesti et al. [7] detect adversarial examples through input transformations, defense perturbations and voting; our fifth finding is consistent with this known effect. Athalye et al. [8] showed that attacks optimised over a distribution of transformations (EOT) stay effective under such transformations, but this study did not evaluate adaptive attacks. For wide-angle imagery, Zhang et al. [9] craft distortion-aware adversarial perturbations for 360° images from perspective views, and Duan et al. [10] address rotation-aware people detection in real overhead fisheye images.
 
 ## 3 Method
 
@@ -210,7 +210,7 @@ Adversarial attacks on person detection are well established: Thys et al. [5] hi
 - Risk-coverage: false-positive fraction among the detections kept when ranking by a score.
 - View signals: consistency = mean over two views (horizontal flip, input size 576) of a detection's best IoU with a detection in that view; view disagreement = mean relative change in the number of detections across views.
 
-**Audit.** The code was checked by an independent second agent; every issue found and its fix are recorded in RESEARCH_LOG.md.
+**Audit trail.** The preliminary implementation and corrections are documented in RESEARCH_LOG.md.
 
 ## 4 Results
 
@@ -232,9 +232,9 @@ Adversarial attacks on person detection are well established: Thys et al. [5] hi
 
 **F3 View consistency does not beat confidence under natural shift.** For separating true from false positives, confidence reaches AUROC {ac_min} to {ac_max} and view consistency {cc_min} to {cc_max} in the {n_conf_better} of {n_nat} clean and shifted conditions where confidence is better. Consistency is higher only for jpeg_s3 ({j_cons} vs {j_conf}). At image level (pooled over {n_pooled} condition-image observations from {n} source images; descriptive only), mean confidence is more strongly associated with the miss rate (Spearman {rho_mc}) than view disagreement is ({rho_vd}).
 
-**F4 PGD suppresses all person detections at confidence ≥ 0.25 on the {na}-image subset; random noise of equal size does not.** With ε = 4/255, all {succ_pgd_eps4} of the {had} images that had at least one person detection at 0.25 lose all of them (mean persons per image {before} → {after_pgd_eps4}); ε = 8/255 gives {succ_pgd_eps8}/{had}. Uniform noise of size 8/255 removes all persons in {succ_rand_eps8}/{had} images ({before} → {after_rand_eps8} persons per image), and mAP50 moves from {map_clean_100} to {map_rand_eps8}, compared with {map_pgd_eps4} (ε = 4/255) and {map_pgd_eps8} (ε = 8/255) under PGD. The effect comes from the optimised direction of the perturbation, not from its size.
+**F4 PGD suppresses all person detections at confidence ≥ 0.25 on the {na}-image subset; the random-noise control does not.** With ε = 4/255, all {succ_pgd_eps4} of the {had} images that had at least one person detection at 0.25 lose all of them (mean persons per image {before} → {after_pgd_eps4}); ε = 8/255 gives {succ_pgd_eps8}/{had}. Uniform noise of size 8/255 removes all persons in {succ_rand_eps8}/{had} images ({before} → {after_rand_eps8} persons per image), and mAP50 moves from {map_clean_100} to {map_rand_eps8}, compared with {map_pgd_eps4} (ε = 4/255) and {map_pgd_eps8} (ε = 8/255) under PGD. This comparison concerns the tested perturbations and control on this subset.
 
-**F5 Against this non-adaptive attacker, simple views partly undo the attack.** On PGD images, recall at 0.25 is 0 in the original view, but {pgd_eps4_hf} with a horizontal flip and {pgd_eps4_576} at input size 576 for ε = 4/255 ({pgd_eps8_hf} and {pgd_eps8_576} for ε = 8/255), against {c100_rec} on the clean images. View disagreement separates pgd_eps8 images from clean images with AUROC {vd_clean} and from random-noise images with {vd_rand}. This is consistent with the known effect used for detection by input transformations [7]. The attack was not optimised over these views, and an adaptive EOT attack [8] would likely remove the effect. Mean confidence separates attacked from clean images almost perfectly (raw AUROC {mc_clean}, {mc_flip} with the sign flipped) only because attacked images have no detections; it flags any image without confident detections in the same way.
+**F5 Against this non-adaptive attacker, simple views partly undo the attack.** On PGD images, recall at 0.25 is 0 in the original view, but {pgd_eps4_hf} with a horizontal flip and {pgd_eps4_576} at input size 576 for ε = 4/255 ({pgd_eps8_hf} and {pgd_eps8_576} for ε = 8/255), against {c100_rec} on the clean images. View disagreement separates pgd_eps8 images from clean images with AUROC {vd_clean} and from random-noise images with {vd_rand}. This is consistent with the known effect used for detection by input transformations [7]. The attack was not optimised over these views, and performance under adaptive evaluation remains unknown. Mean confidence separates attacked from clean images almost perfectly (raw AUROC {mc_clean}, {mc_flip} with the sign flipped) only because attacked images have no detections; it flags any image without confident detections in the same way.
 
 ## 5 Limitations
 
@@ -260,7 +260,7 @@ Code, all result CSVs and the prediction caches are in a local git repository (r
 
 ## Acknowledgements
 
-All design decisions, analyses and conclusions are the author's; every result was independently re-audited, and all problems found are documented in RESEARCH_LOG.md.
+The author is responsible for the design decisions, analyses and conclusions. RESEARCH_LOG.md records the preliminary study history.
 
 ## References
 
@@ -270,7 +270,7 @@ All design decisions, analyses and conclusions are the author's; every result wa
 
 [3] Huseljic et al. Systematic Evaluation of Uncertainty Calibration in Pretrained Object Detectors. International Journal of Computer Vision, vol. 133, pp. 1033–1047, 2025.
 
-[4] Park, Sobolewski, Azizan. Quantifying the Reliability of Predictions in Detection Transformers: Object-Level Calibration and Image-Level Uncertainty. arXiv:2412.01782v3, 2024.
+[4] Park, Sobolewski, Azizan. Uncertainty Quantification in Detection Transformers: Object-Level Calibration and Image-Level Reliability. [arXiv:2412.01782v4](https://arxiv.org/abs/2412.01782v4), 2026.
 
 [5] Thys et al. Fooling Automated Surveillance Cameras: Adversarial Patches to Attack Person Detection. CVPR Workshops, 2019.
 
@@ -370,9 +370,15 @@ def main():
     with tempfile.TemporaryDirectory(dir=REPORT, ignore_cleanup_errors=True) as temp:
         profile = Path(temp) / "profile"
         staged_pdf = Path(temp) / "report.pdf"
+        # Keep repository links navigable in HTML. A standalone PDF travels
+        # without the checkout, so only external references get link actions.
+        print_html = re.sub(r'<a href="(?!https?://)[^"]*">', "<a>", html)
+        print_page = Path(temp) / "print.html"
+        print_page.write_text(print_html.replace("<head>", f'<head><base href="{html_path.as_uri()}">', 1),
+                              encoding="utf-8")
         subprocess.run([str(browser), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                         f"--user-data-dir={profile}", f"--print-to-pdf={staged_pdf}",
-                        html_path.as_uri()], check=True, capture_output=True, timeout=120)
+                        print_page.as_uri()], check=True, capture_output=True, timeout=120)
         deadline = time.monotonic() + 20
         while time.monotonic() < deadline:
             payload = staged_pdf.read_bytes() if staged_pdf.exists() else b""

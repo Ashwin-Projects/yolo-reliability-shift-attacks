@@ -162,8 +162,6 @@ def signed(value):
 
 
 def yolo_section():
-    if not ARCHIVE.exists():
-        return ""
     bundle = json.loads(ARCHIVE.read_bytes())
     overall, pairs = validate_aggregates(bundle)
     export_csv(bundle["statistics"])
@@ -205,7 +203,7 @@ def yolo_section():
 
 {chr(10).join(table)}
 
-*Table 5. Primary paired recall comparisons at IoU 0.30. TP and FP use confidence 0.25 and the common {baseline['n_gt']:,}-annotation denominator. Intervals and absolute changes are in percentage points (pp).*
+*Table 5. Primary paired recall comparisons at IoU 0.30. Counts use confidence 0.25. Recall divides TP by {baseline['n_gt']:,} eligible annotations. Precision divides TP by TP + FP. Intervals and absolute changes are in percentage points (pp).*
 
 {chr(10).join(contrasts)}
 
@@ -213,7 +211,7 @@ def yolo_section():
 
 *Figure 4. Modified minus archived clean at IoU 0.30 and confidence 0.25. Markers show pooled differences. Horizontal lines show pointwise 95% paired clip intervals. Axes are labeled separately to preserve readability.*
 
-**Discussion.** At blur sigma 1 and 2, paired recall changed by {signed(blur[0]['delta_pp'])} and {signed(blur[1]['delta_pp'])} percentage points, while AP30 changed by {signed(blur_ap[0])} and {signed(blur_ap[1])} points. This separates thresholded detection from performance across confidence levels. Of the {len(primary)} primary pointwise intervals, {below} were wholly below zero, {above} wholly above zero and {spans} included zero. The magnitudes describe these fixed transformations. One general COCO detector, 16 clips, possible shared training footage, upright geometry and a low clean recall denominator limit interpretation. RAPiD robustness remains unmeasured, and white-box PGD remains a separate unresolved question.
+**Discussion.** At blur sigma 1 and 2, paired recall changed by {signed(blur[0]['delta_pp'])} and {signed(blur[1]['delta_pp'])} percentage points, while AP30 changed by {signed(blur_ap[0])} and {signed(blur_ap[1])} points. This separates thresholded detection from performance across confidence levels. Of the {len(primary)} primary pointwise intervals, {below} were wholly below zero, {above} wholly above zero and {spans} included zero. The magnitudes describe these fixed transformations. The blur intervals allow both gains and losses in recall. Sixteen clips from 14 scenes provide limited independent information, particularly where clips share a scene. Relative changes are sensitive to the low clean recall. The findings concern one checkpoint, upright geometry and this sample. RAPiD robustness remains unmeasured, and white-box PGD remains a separate unresolved question.
 
 **Resource use and reproduction.** The validated invocation took {v['total_wall']/60:.2f} minutes wall time and {v['total_cpu']/60:.2f} process CPU minutes. Processing used {runtime['processing_wall']/60:.2f} minutes wall time, peak working set was {runtime['peak_working_set_bytes']/2**20:.1f} MiB, and local run artifacts occupied {storage:.2f} MiB. The archive-only build uses the tracked [aggregate JSON](data/yolo11n_v1.json) and regenerates the [metrics CSV](data/yolo11n_v1_metrics.csv), [paired CSV](data/yolo11n_v1_comparisons.csv) and figure. See the [README](../README.md) for configuration identity, analysis and resume commands.
 

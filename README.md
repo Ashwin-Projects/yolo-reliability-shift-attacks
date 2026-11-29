@@ -340,6 +340,7 @@ Use Python 3.12 in the existing environment or install the repository and report
 | Deliverable | Location |
 |---|---|
 | Final report | [Markdown](report/report.md), [HTML](report/report.html), [PDF](report/report.pdf) |
+| Submission review | [Findings, corrections, statistical checks and reproducibility limits](docs/FINAL_RESEARCH_REVIEW.md) |
 | Clean evaluation evidence | [Results and paired exports](results/phase2_rapid/full_v1/aggregate/summary.md), Git commit `53a2ec6` |
 | Frozen design and provenance | [Protocol v1.1](docs/rapid_protocol_v1.1.md), [RAPiD provenance](docs/PHASE2_RAPID_PROVENANCE.md), [dataset requirements](docs/PHASE2_DATASETS.md) |
 | Separate YOLO11n benchmark | [Frozen v1 protocol](docs/YOLO11N_ROBUSTNESS_PROTOCOL.md), [aggregate JSON](report/data/yolo11n_v1.json), [metrics CSV](report/data/yolo11n_v1_metrics.csv), [paired CSV](report/data/yolo11n_v1_comparisons.csv) |

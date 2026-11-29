@@ -92,7 +92,7 @@ def clean_section():
     runtime = sum(row["elapsed_seconds"] for row in logs)
     return f"""## 8 Real overhead fisheye evaluation
 
-**Research question.** Does a fisheye-specific detector improve clean-image person detection on a fixed WEPDTOF sample, and how does recall vary with radial position? The study compares RAPiD at 1024 pixels with YOLO11n at 1024 and 640 pixels on the same {frames} ordered frames from {scenes} scenes and {clips} clips [11]. The RAPiD detector predicts rotated boxes. Its locally verified checkpoint is `pL1_MWHB1024_Mar11_4000.ckpt` from release v0.1, evaluated on CPU using upstream revision `3e55294e0e419166bf152a15271c6b2fbd75b5cd` [10]. See the [frozen comparison protocol](../docs/rapid_protocol_v1.1.md) for the checkpoint and manifest hashes.
+**Research question.** Does a fisheye-specific detector improve clean-image person detection on a fixed WEPDTOF sample, and how does recall vary with radial position? The study compares RAPiD at 1024 pixels with YOLO11n at 1024 and 640 pixels on the same {frames} ordered frames from {scenes} scenes and {clips} clips [11]. Sampling used seed 0, balanced scene and clip quotas, and one random frame per temporal stratum, independent of detections. RAPiD predicts rotated boxes. Its locally verified checkpoint is `pL1_MWHB1024_Mar11_4000.ckpt` from release v0.1, evaluated on CPU using upstream revision `3e55294e0e419166bf152a15271c6b2fbd75b5cd` [10]. See the [frozen comparison protocol](../docs/rapid_protocol_v1.1.md) for the checkpoint and manifest hashes.
 
 **Evaluation.** The shared scorer uses clipped upright enclosing boxes, the frozen ROI rules, confidence-ordered one-to-one matching and a 300-detection cap applied before ROI exclusion. Precision and recall use confidence 0.25. The 101-point AP uses a score floor of 0.001. The intervals in brackets are percentile 95% intervals from {decision['resamples']:,} clip bootstrap resamples. The two columns of thresholded counts refer to matched true positives and unmatched false positives.
 
@@ -116,7 +116,7 @@ def clean_section():
 
 **Reproduction from archived outputs.** Run `python report/build_report.py --clean-only` from the repository root with the existing environment. It reads only committed aggregate and log JSON from `{BASELINE}` and regenerates these tables and the figure. Neither the checkpoint nor dataset files are needed.
 
-## 9 Discussion and conclusion
+## 9 Clean-study discussion
 
 The COCO study shows why detection confidence alone cannot account for missed people. The completed WEPDTOF comparison shows higher pooled clean recall for RAPiD than for YOLO11n on the same archived sample. The radial differences show where recall varied in this dataset. The models differ in training data, architecture and box representation, so this comparison cannot isolate the contribution of rotation-aware prediction.
 
@@ -152,14 +152,14 @@ def with_clean_section(markdown, section, *, robustness=""):
                 "The proposed WEPDTOF image-quality benchmark remains unexecuted.")
     completed = ("A separate clean study compares RAPiD and YOLO11n on a frozen WEPDTOF sample. "
                  "RAPiD had higher pooled recall and recall varied by radial band. "
-                 "A completed YOLO11n study measures the effects of predetermined image-quality changes "
-                 "against its paired clean reference. RAPiD robustness remains unmeasured.")
+                 "The separate YOLO11n study found that both blur recall intervals included zero "
+                 "while AP30 declined at both blur levels. RAPiD robustness remains unmeasured.")
     body = body.replace(overview, "").replace(completed, "")
     body = body.replace("\n## 1 Introduction",
                         f"\n{completed if robustness else overview}\n\n## 1 Introduction", 1)
     body = re.sub(r"\n{3,}", "\n\n", body)
     body = re.sub(r"(?m)^\*\*Preliminary results\*\*.*$",
-                  "**Research report** | Preliminary COCO study and completed clean WEPDTOF comparison",
+                  "**Research report** | Preliminary COCO study and two completed WEPDTOF evaluations",
                   body)
     if robustness:
         section = section.replace(
