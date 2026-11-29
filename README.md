@@ -297,7 +297,7 @@ not committed.
 
 The WEPDTOF CPU feasibility check is complete: 200 seed-0 frames across 14 scenes and
 16 clips, using YOLO11n at 640 and 1024. Under the fixed rule, Phase 2 must use a
-fisheye-specific detector (RAPiD), which will be designed separately. Full overall and
+fisheye-specific detector. The completed RAPiD comparison is described below. Full overall and
 radial tables, runtime and six visualizations are in
 [docs/PHASE2_FEASIBILITY_RESULTS.md](docs/PHASE2_FEASIBILITY_RESULTS.md).
 
@@ -324,6 +324,18 @@ implementation: [docs/PHASE2_FEASIBILITY_DESIGN.md](docs/PHASE2_FEASIBILITY_DESI
 per-radius table normalised by each clip's fisheye image-circle radius
 (`results/phase2/feasibility_radius_circle.csv`, `circle_by_clip.csv`, `vis/circle_fits.jpg`).
 It uses the saved predictions and does not change the feasibility outputs or decision.
+
+## Phase 2 clean RAPiD report
+
+The [academic report](report/report.md#8-real-overhead-fisheye-evaluation) summarizes the frozen clean comparison, including the paired recall difference and the 172-frame radial subset. The [protocol and approval record](docs/RAPID_ADVERSARIAL_PROTOCOL.md#approval-record) document the approved non-adaptive design and the checkpoint terms still needed for execution.
+
+To rebuild the clean tables and SVG from Git commit `53a2ec6`, use the existing Python environment with the repository and report requirements installed:
+
+```powershell
+.venv\Scripts\python.exe report/build_report.py --clean-only
+```
+
+This updates `report/report.md`, `report/report.html` and the clean recall figure. The archived Git objects are sufficient. This path performs no model or dataset loading. The earlier PDF is a snapshot of the preliminary report.
 
 ## Layout
 

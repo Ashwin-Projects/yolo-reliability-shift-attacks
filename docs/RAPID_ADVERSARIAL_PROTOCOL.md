@@ -1,6 +1,6 @@
 ﻿# RAPiD controlled robustness protocol
 
-Draft v0.2. Researcher approval and applicable institutional and usage approvals are required before real-data execution.
+Draft v0.2. Researcher-approved on 29 November 2026. The execution freeze and real-data runs await checkpoint usage evidence.
 
 ## Questions and hypotheses
 NEW PROPOSAL: quantify whether fixed image-quality changes alter pooled detection recall, precision and AP, and whether paired changes differ by scene, clip and radial band. Hypotheses: degradation can reduce recall; its magnitude may differ across radial bands. These are proposed, not confirmed. Report all conditions, including improvements.
@@ -44,15 +44,19 @@ The eleven conditions, their order and master seed are bound by `frozen_plan`. T
 
 ## Approval record
 
-| Decision | Status | Evidence required before execution |
-|---|---|---|
-| Research methodology | Pending | Dated researcher decision referencing draft v0.2, the 11 conditions, seed, endpoints and acceptance criteria. |
-| WEPDTOF usage | Pending confirmation for robustness runs | Document permitted processing, retention and reporting scope and any applicable institutional requirements. |
-| RAPiD checkpoint usage | Unresolved | Written evidence establishing permission for the scoped checkpoint use. The prior local non-commercial decision does not establish legal clearance. |
-| Real-data readiness | Pending | Explicit approval for the one-frame identity check after the scope decisions above. |
-| Pilot execution | Pending | Explicit approval for the 16-frame pilot and repeat after signed-off readiness. |
-| Full evaluation | Pending | Separate explicit approval after pilot review and resource sign-off. |
+Decision maker: Ashwin Lakshminarasimhan, 29 November 2026. Evidence: the researcher's decision supplied in the project conversation. The scope is individual, offline, non-commercial academic research.
 
-For each decision record the decision maker, date, evidence reference, scope and any conditions. Stop on incompatible input or run identity, incomplete outputs or permission conflict. Keep derived outputs within approved scope. Do not redistribute weights or restricted data.
+| Decision | Recorded status |
+|---|---|
+| Research methodology | Approved as drafted, including all 11 conditions, the fixed seed, metrics and acceptance criteria. |
+| WEPDTOF usage | Boston University's download page expressly permits non-commercial research with frames and annotations. Its licence label omits the non-commercial qualifier, but the link resolves to CC BY-NC 4.0. The proposed local study fits the stated dataset scope. Credit Tezcan et al., retain the licence link, identify any changes if sharing permitted material, and keep source frames and annotations private under the project scope. |
+| RAPiD checkpoint usage | Unresolved for `pL1_MWHB1024_Mar11_4000.ckpt`. The evidence below supports intended evaluation of the published weights but does not clearly establish terms for this asset. |
+| Real-data readiness | Researcher authorized the one-frame offline identity check, conditional on applicable usage terms. The checkpoint condition remains unmet. |
+| Pilot execution | Researcher conditionally authorized the predetermined 16-frame pilot and repeat after readiness passes and applicable usage requirements are met. |
+| Full evaluation | Deferred until pilot review. Separate approval is required. |
+
+**Published terms reviewed.** The [WEPDTOF download page](https://vip.bu.edu/projects/vsns/cossy/datasets/wepdtof/download/) links [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The pinned RAPiD checkout's `LICENSE` is modified MIT and grants rights to software and associated documentation subject to a source-code non-commercial restriction and notice preservation. The [official README](https://github.com/duanzhiihao/RAPiD) links the weights and gives evaluation instructions. The [v0.1 release](https://github.com/duanzhiihao/RAPiD/releases/tag/v0.1) describes the weights and their provenance without stating asset usage terms. The [Boston University RAPiD page](https://vip.bu.edu/projects/vsns/cossy/fisheye/rapid/) describes a form for its source-code download channel. No completion record or evidence resolving its applicability to the GitHub acquisition was available. The historical local non-commercial checkpoint decision does not establish checkpoint rights. An applicable published grant would suffice for the checkpoint evidence requirement. No institutional determination was provided.
+
+**Execution decision.** Hold checkpoint inference and the execution freeze. Continue reporting on verified archived clean aggregates. Keep restricted data, derivatives and model weights within the project scope and preserve upstream notices and citations.
 
 Deliver isolated infrastructure, tests, pilot record, complete approved results, artifact-derived paired tables/plots and updates to the existing report and README. Preserve limitations: one WEPDTOF sample, one checkpoint, possible training/source-footage overlap, unestablished dataset independence, CPU environment, limited camera/model generalizability, radial subset restriction, and uncertainty. Clean acceptance is not robustness evidence or proof of recall above 50% on unseen clips.

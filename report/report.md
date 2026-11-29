@@ -109,6 +109,39 @@ Code, all result CSVs and the prediction caches are in a local git repository (r
 | `--stage attack --gradcheck 5` | 63 s | n/a |
 | `reproduce.sh`, all stages + summary | ≈ 4,270 s (≈ 71 min, excl. download) | 290 s |
 
+## 8 Real overhead fisheye evaluation
+
+**Research question.** Does a fisheye-specific detector improve clean-image person detection on a fixed WEPDTOF sample, and how does recall vary with radial position? The study compares RAPiD at 1024 pixels with YOLO11n at 1024 and 640 pixels on the same 200 ordered frames from 14 scenes and 16 clips [11]. The RAPiD detector predicts rotated boxes. Its locally verified checkpoint is `pL1_MWHB1024_Mar11_4000.ckpt` from release v0.1, evaluated on CPU using upstream revision `3e55294e0e419166bf152a15271c6b2fbd75b5cd` [10]. See the [frozen comparison protocol](../docs/rapid_protocol_v1.1.md) for the checkpoint and manifest hashes.
+
+**Evaluation.** The shared scorer uses clipped upright enclosing boxes, the frozen ROI rules, confidence-ordered one-to-one matching and a 300-detection cap applied before ROI exclusion. Precision and recall use confidence 0.25. The 101-point AP uses a score floor of 0.001. The intervals in brackets are percentile 95% intervals from 1,000 clip bootstrap resamples. The two columns of thresholded counts refer to matched true positives and unmatched false positives.
+
+| Model | IoU | Eligible GT | TP | FP | Recall (%) | Precision (%) | AP (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RAPiD 1024 | 0.3 | 1918 | 1038 | 68 | 54.12 [44.43, 65.55] | 93.85 [88.63, 98.36] | 76.66 [68.69, 83.01] |
+| YOLO11n 1024 | 0.3 | 1918 | 357 | 45 | 18.61 [11.79, 26.91] | 88.81 [78.83, 96.46] | 44.30 [37.29, 52.79] |
+| YOLO11n 640 | 0.3 | 1918 | 216 | 22 | 11.26 [6.00, 17.78] | 90.76 [85.03, 95.31] | 37.63 [28.43, 45.41] |
+| RAPiD 1024 | 0.5 | 1918 | 989 | 117 | 51.56 [42.13, 62.83] | 89.42 [84.86, 93.77] | 67.47 [60.09, 74.15] |
+| YOLO11n 1024 | 0.5 | 1918 | 290 | 112 | 15.12 [9.67, 22.65] | 72.14 [63.66, 80.94] | 29.23 [24.05, 36.54] |
+| YOLO11n 640 | 0.5 | 1918 | 182 | 56 | 9.49 [5.05, 15.16] | 76.47 [67.04, 85.35] | 24.15 [18.42, 29.68] |
+
+**Main result.** At IoU 0.30, RAPiD recall exceeded YOLO11n 1024 by 35.51 percentage points (paired 95% interval 27.38 to 44.01). RAPiD met the frozen 50% point-estimate rule (mechanical decision **ACCEPT**). The interval for RAPiD recall spans 50%, so the study does not establish recall above that threshold on unseen clips. The clean logs record 0 failures and 842.08 seconds of summed frame processing, excluding model setup and aggregation.
+
+**Radial position.** On the 172 frames with fixed fisheye circle estimates, RAPiD recall at IoU 0.30 decreased from the inner to the outer band. These are descriptive group differences. Scene composition, person size, pose, and occlusion may vary with position.
+
+| Radial band | Eligible GT | TP | Recall (%) |
+|---|---:|---:|---:|
+| Inner ([0,0.33)) | 95 | 79 | 83.16 [59.08, 96.97] |
+| Middle ([0.33,0.66)) | 808 | 557 | 68.94 [57.94, 76.43] |
+| Outer ([0.66,1]) | 854 | 356 | 41.69 [30.43, 59.14] |
+
+![Clean recall with clip bootstrap intervals by model and radial band](figures/fig_rapid_clean_recall.svg)
+
+*Figure 3. Recall at confidence 0.25 and IoU 0.30. Points are pooled estimates and bars are 95% clip bootstrap intervals. Panel A uses all 200 frames. Panel B uses the 172-frame radial subset.*
+
+**Scope and limitations.** The results cover one frozen sample, one RAPiD checkpoint and CPU inference. Possible training or source-footage overlap has not been ruled out. The comparison is distinct from the published WEPDTOF benchmark. The researcher approved the non-adaptive robustness design on 29 November 2026. Real-data readiness, pilot and full robustness evaluation remain pending because checkpoint usage terms for the exact asset could not be verified. White-box PGD remains a separate unresolved question. The clean comparison establishes no robustness outcome.
+
+**Reproduction from archived outputs.** Run `python report/build_report.py --clean-only` from the repository root with the existing environment. It reads only committed aggregate and log JSON from `53a2ec6` and regenerates these tables and the figure. Neither the checkpoint nor dataset files are needed.
+
 ## Acknowledgements
 
 All design decisions, analyses and conclusions are the author's; every result was independently re-audited, and all problems found are documented in RESEARCH_LOG.md.
@@ -134,3 +167,5 @@ All design decisions, analyses and conclusions are the author's; every result wa
 [9] Zhang et al. 360-Attack: Distortion-Aware Perturbations from Perspective-Views. CVPR, 2022.
 
 [10] Duan et al. RAPiD: Rotation-Aware People Detection in Overhead Fisheye Images. CVPR Workshops, 2020.
+
+[11] Tezcan, Duan, Cokbas, Ishwar and Konrad. [WEPDTOF: A Dataset and Benchmark Algorithms for In-the-Wild People Detection and Tracking from Overhead Fisheye Cameras](https://openaccess.thecvf.com/content/WACV2022/html/Tezcan_WEPDTOF_A_Dataset_and_Benchmark_Algorithms_for_In-the-Wild_People_Detection_WACV_2022_paper.html). WACV, 2022.

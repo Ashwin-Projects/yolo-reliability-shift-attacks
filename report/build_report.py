@@ -1,10 +1,11 @@
-"""Build report/report.md, report.html and report.pdf from the result CSVs.
+"""Build the report from result CSVs and archived clean-evaluation aggregates.
 
-Every number in the report is read from results/*.csv, results/bins, results/fisheye,
-config.py or the README runtime table; none is typed. Claims made in the text
+Preliminary results are read from results/*.csv, results/bins, results/fisheye,
+config.py or the README runtime table. Claims made in the preliminary text
 (monotonic decrease, no overconfident bin, ...) are asserted against the data.
 PDF: headless Microsoft Edge (or Chrome) prints the HTML rendering.
 """
+import argparse
 import datetime
 import math
 import re
@@ -16,6 +17,7 @@ from pathlib import Path
 
 import markdown
 import pandas as pd
+from clean_fisheye import clean_section, with_clean_section
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -330,15 +332,25 @@ def keep_together(html):
 
 
 def main():
-    v = numbers()
-    report_figures()
-    md_text = TEMPLATE.format(title=TITLE, **v)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--clean-only", action="store_true",
+                        help="Update Markdown and HTML using archived Phase 2 aggregates")
+    args = parser.parse_args()
+    if args.clean_only:
+        source = (REPORT / "report.md").read_text(encoding="utf-8")
+    else:
+        v = numbers()
+        report_figures()
+        source = TEMPLATE.format(title=TITLE, **v)
+    md_text = with_clean_section(source, clean_section())
     (REPORT / "report.md").write_text(md_text, encoding="utf-8", newline="\n")
     body = keep_together(markdown.markdown(md_text, extensions=["tables"]))
     html = (f"<!doctype html><html><head><meta charset='utf-8'><title>{TITLE}</title>"
             f"<style>{CSS}</style></head><body>{body}</body></html>")
     html_path = REPORT / "report.html"
     html_path.write_text(html, encoding="utf-8")
+    if args.clean_only:
+        return
     browser = next(b for b in BROWSERS if b.exists())
     pdf_path = REPORT / "report.pdf"
     pdf_path.unlink(missing_ok=True)

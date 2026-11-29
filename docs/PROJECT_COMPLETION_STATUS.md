@@ -5,13 +5,13 @@ Audit date: 2026-11-29. Initial branch rapid-comparison-protocol; HEAD 603ab3d.
 | Phase | Status | Evidence / next dependency |
 |---|---|---|
 | A audit | VERIFIED COMPLETE | Frozen inputs and protected artifacts verified against their recorded identities. Focused Phase 2 tests passed. |
-| B protocol | AWAITING APPROVAL | RAPID_ADVERSARIAL_PROTOCOL.md draft v0.2 specifies fixed conditions, seed encoding, preprocessing, paired analysis and pilot acceptance criteria. |
+| B protocol | BLOCKED | Draft v0.2 approved by the researcher. Checkpoint usage evidence is required for the execution freeze. |
 | C infrastructure | AWAITING APPROVAL | Frozen input bridge and runner verified with mocks. Real-data execution awaits approved scope. |
-| D readiness | NOT STARTED | Readiness procedure and identity validator prepared. Real-data readiness requires approval. |
-| E pilot | AWAITING APPROVAL | Procedure prepared for the first 16 frames (176 pairs per pass). Requires readiness and pilot approval. |
+| D readiness | NOT STARTED | Readiness procedure and identity validator prepared. Researcher authorized readiness conditionally. Checkpoint usage remains unresolved. |
+| E pilot | AWAITING APPROVAL | Procedure prepared for the first 16 frames (176 pairs per pass). Researcher conditionally authorized both passes. Requires applicable usage terms and readiness sign-off. |
 | F full experiment | AWAITING APPROVAL | Requires successful pilot and explicit full-run approval. |
 | G analysis | AWAITING APPROVAL | Paired scoring and JSON/CSV/SVG exports validated with synthetic fixtures. Research analysis requires approved complete artifacts. |
-| H final report | BLOCKED | Existing report retained; final robustness findings unavailable. |
+| H final report | BLOCKED | Clean report tables, figure and reproduction completed. Robustness findings remain pending. |
 
 ## Verified inventory and discrepancies
 Existing modules: phase2_rapid adapter, phase2_rapid_geometry conversion/scoring interface, phase2_feasibility dataset/ROI/matching, phase2_rapid_run frozen resumable runner, phase2_rapid_aggregate bootstrap, phase2_circle radial geometry, and associated tests. Earlier attack.py/corruptions.py do not establish a RAPiD adversarial pipeline. Existing status report records completed clean comparison and earlier milestones; no clean inference rerun.
@@ -44,4 +44,10 @@ Since e8d3572, the bridge binds the frozen manifest to verified file bytes and d
 
 Phase 2 regression tests recorded 46 passes, zero failures, zero errors and one class-level skip covering four opt-in integration methods. Two new tests cover manifest plans and a synthetic end-to-end bridge, including identity, ROI, resume, incomplete-run rejection, metadata changes, radial coverage and deterministic exports. The protected baseline matches the evaluation commit per Git diff.
 
-Next action: record the researcher methodology decision, permitted WEPDTOF and checkpoint usage scope, and explicit one-frame readiness authorization in the protocol approval record.
+## Researcher decision and archived reporting
+
+On 29 November 2026 Ashwin Lakshminarasimhan approved draft v0.2 and authorized readiness and the pilot subject to the conditions in the protocol approval record. The published WEPDTOF terms support the individual non-commercial research scope. The RAPiD code grant and published asset evaluation instructions leave the exact checkpoint usage terms unresolved. The full run is deferred. No inference ran, and there are no readiness, pilot or resource measurements.
+
+The report now includes the clean comparison, paired recall difference, radial analysis, limitations and archive-only reproduction. The Markdown and HTML report and recall SVG are generated from immutable aggregate and log artifacts in 53a2ec6. Two archive-only builds produced identical Markdown, HTML and SVG bytes. No inference regression tests were rerun because the detector and scoring code are unchanged. The protected baseline was not rewritten.
+
+Next action: resume readiness only if published terms applicable to the exact checkpoint and scoped use become available.

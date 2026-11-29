@@ -241,6 +241,121 @@ code { font-size: 8.6pt; }
 </tr>
 </tbody>
 </table>
+<div class="keep"><h2>8 Real overhead fisheye evaluation</h2>
+<p><strong>Research question.</strong> Does a fisheye-specific detector improve clean-image person detection on a fixed WEPDTOF sample, and how does recall vary with radial position? The study compares RAPiD at 1024 pixels with YOLO11n at 1024 and 640 pixels on the same 200 ordered frames from 14 scenes and 16 clips [11]. The RAPiD detector predicts rotated boxes. Its locally verified checkpoint is <code>pL1_MWHB1024_Mar11_4000.ckpt</code> from release v0.1, evaluated on CPU using upstream revision <code>3e55294e0e419166bf152a15271c6b2fbd75b5cd</code> [10]. See the <a href="../docs/rapid_protocol_v1.1.md">frozen comparison protocol</a> for the checkpoint and manifest hashes.</p></div>
+<p><strong>Evaluation.</strong> The shared scorer uses clipped upright enclosing boxes, the frozen ROI rules, confidence-ordered one-to-one matching and a 300-detection cap applied before ROI exclusion. Precision and recall use confidence 0.25. The 101-point AP uses a score floor of 0.001. The intervals in brackets are percentile 95% intervals from 1,000 clip bootstrap resamples. The two columns of thresholded counts refer to matched true positives and unmatched false positives.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">IoU</th>
+<th style="text-align: right;">Eligible GT</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">Recall (%)</th>
+<th style="text-align: right;">Precision (%)</th>
+<th style="text-align: right;">AP (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAPiD 1024</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">1918</td>
+<td style="text-align: right;">1038</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">54.12 [44.43, 65.55]</td>
+<td style="text-align: right;">93.85 [88.63, 98.36]</td>
+<td style="text-align: right;">76.66 [68.69, 83.01]</td>
+</tr>
+<tr>
+<td>YOLO11n 1024</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">1918</td>
+<td style="text-align: right;">357</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">18.61 [11.79, 26.91]</td>
+<td style="text-align: right;">88.81 [78.83, 96.46]</td>
+<td style="text-align: right;">44.30 [37.29, 52.79]</td>
+</tr>
+<tr>
+<td>YOLO11n 640</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">1918</td>
+<td style="text-align: right;">216</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">11.26 [6.00, 17.78]</td>
+<td style="text-align: right;">90.76 [85.03, 95.31]</td>
+<td style="text-align: right;">37.63 [28.43, 45.41]</td>
+</tr>
+<tr>
+<td>RAPiD 1024</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1918</td>
+<td style="text-align: right;">989</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">51.56 [42.13, 62.83]</td>
+<td style="text-align: right;">89.42 [84.86, 93.77]</td>
+<td style="text-align: right;">67.47 [60.09, 74.15]</td>
+</tr>
+<tr>
+<td>YOLO11n 1024</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1918</td>
+<td style="text-align: right;">290</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">15.12 [9.67, 22.65]</td>
+<td style="text-align: right;">72.14 [63.66, 80.94]</td>
+<td style="text-align: right;">29.23 [24.05, 36.54]</td>
+</tr>
+<tr>
+<td>YOLO11n 640</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1918</td>
+<td style="text-align: right;">182</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">9.49 [5.05, 15.16]</td>
+<td style="text-align: right;">76.47 [67.04, 85.35]</td>
+<td style="text-align: right;">24.15 [18.42, 29.68]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Main result.</strong> At IoU 0.30, RAPiD recall exceeded YOLO11n 1024 by 35.51 percentage points (paired 95% interval 27.38 to 44.01). RAPiD met the frozen 50% point-estimate rule (mechanical decision <strong>ACCEPT</strong>). The interval for RAPiD recall spans 50%, so the study does not establish recall above that threshold on unseen clips. The clean logs record 0 failures and 842.08 seconds of summed frame processing, excluding model setup and aggregation.</p>
+<p><strong>Radial position.</strong> On the 172 frames with fixed fisheye circle estimates, RAPiD recall at IoU 0.30 decreased from the inner to the outer band. These are descriptive group differences. Scene composition, person size, pose, and occlusion may vary with position.</p>
+<table>
+<thead>
+<tr>
+<th>Radial band</th>
+<th style="text-align: right;">Eligible GT</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">Recall (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inner ([0,0.33))</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">83.16 [59.08, 96.97]</td>
+</tr>
+<tr>
+<td>Middle ([0.33,0.66))</td>
+<td style="text-align: right;">808</td>
+<td style="text-align: right;">557</td>
+<td style="text-align: right;">68.94 [57.94, 76.43]</td>
+</tr>
+<tr>
+<td>Outer ([0.66,1])</td>
+<td style="text-align: right;">854</td>
+<td style="text-align: right;">356</td>
+<td style="text-align: right;">41.69 [30.43, 59.14]</td>
+</tr>
+</tbody>
+</table>
+<div class="keep"><p><img alt="Clean recall with clip bootstrap intervals by model and radial band" src="figures/fig_rapid_clean_recall.svg" /></p>
+<p><em>Figure 3. Recall at confidence 0.25 and IoU 0.30. Points are pooled estimates and bars are 95% clip bootstrap intervals. Panel A uses all 200 frames. Panel B uses the 172-frame radial subset.</em></p></div>
+<p><strong>Scope and limitations.</strong> The results cover one frozen sample, one RAPiD checkpoint and CPU inference. Possible training or source-footage overlap has not been ruled out. The comparison is distinct from the published WEPDTOF benchmark. The researcher approved the non-adaptive robustness design on 29 November 2026. Real-data readiness, pilot and full robustness evaluation remain pending because checkpoint usage terms for the exact asset could not be verified. White-box PGD remains a separate unresolved question. The clean comparison establishes no robustness outcome.</p>
+<p><strong>Reproduction from archived outputs.</strong> Run <code>python report/build_report.py --clean-only</code> from the repository root with the existing environment. It reads only committed aggregate and log JSON from <code>53a2ec6</code> and regenerates these tables and the figure. Neither the checkpoint nor dataset files are needed.</p>
 <div class="keep"><h2>Acknowledgements</h2>
 <p>All design decisions, analyses and conclusions are the author's; every result was independently re-audited, and all problems found are documented in RESEARCH_LOG.md.</p></div>
 <div class="keep"><h2>References</h2>
@@ -253,4 +368,5 @@ code { font-size: 8.6pt; }
 <p>[7] Nesti et al. Detecting Adversarial Examples by Input Transformations, Defense Perturbations, and Voting. arXiv:2101.11466, 2021.</p>
 <p>[8] Athalye et al. Synthesizing Robust Adversarial Examples. ICML, 2018.</p>
 <p>[9] Zhang et al. 360-Attack: Distortion-Aware Perturbations from Perspective-Views. CVPR, 2022.</p>
-<p>[10] Duan et al. RAPiD: Rotation-Aware People Detection in Overhead Fisheye Images. CVPR Workshops, 2020.</p></body></html>
+<p>[10] Duan et al. RAPiD: Rotation-Aware People Detection in Overhead Fisheye Images. CVPR Workshops, 2020.</p>
+<p>[11] Tezcan, Duan, Cokbas, Ishwar and Konrad. <a href="https://openaccess.thecvf.com/content/WACV2022/html/Tezcan_WEPDTOF_A_Dataset_and_Benchmark_Algorithms_for_In-the-Wild_People_Detection_WACV_2022_paper.html">WEPDTOF: A Dataset and Benchmark Algorithms for In-the-Wild People Detection and Tracking from Overhead Fisheye Cameras</a>. WACV, 2022.</p></body></html>
