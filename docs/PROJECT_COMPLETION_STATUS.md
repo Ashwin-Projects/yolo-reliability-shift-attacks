@@ -56,4 +56,22 @@ Updated the existing report with a unified abstract, scope, discussion, conclusi
 
 The local and archived YOLO11n detection checkpoint SHA-256 matches the publisher's AGPL-3.0 asset. It is the recommended candidate for a separately authorized offline image-quality benchmark. No suitable purpose-built overhead checkpoint was verified. See [the feasibility review](ROBUSTNESS_MODEL_FEASIBILITY.md) for evidence, CPU and integration implications, and scientific limits. No weights were downloaded, no inference ran, and the separate benchmark has not been authorized or executed. Original RAPiD execution remains blocked on checkpoint terms. White-box PGD remains unresolved.
 
-Next action: authorize a separate YOLO11n 1024 non-adaptive readiness and pilot protocol on the frozen WEPDTOF sample.
+## Separate YOLO11n 1024 study
+
+Ashwin Lakshminarasimhan authorized the separate offline study on 29 November 2026. [Protocol v1](YOLO11N_ROBUSTNESS_PROTOCOL.md) was frozen at commit `c4c5210`. The entry point reuses the archived YOLO CPU settings, upright geometry, frozen clip bootstrap and validated resumable runner. The checkpoint matched the archive and publisher asset. Full-scale execution still requires separate approval.
+
+| Stage | Status | Complete pairs | Failures | Setup s | Processing wall s | Processing CPU s | Analysis s | Peak working set MiB | Local artifacts MiB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| readiness | VERIFIED COMPLETE | 1 | 0 | 2.58 | 9.40 | 9.12 | 0.00 | 409.4 | 0.07 |
+| pilot | VERIFIED COMPLETE | 176 | 0 | 4.47 | 67.39 | 269.39 | 26.67 | 706.4 | 6.81 |
+| repeat | VERIFIED COMPLETE | 176 | 0 | 3.87 | 65.37 | 265.62 | 35.51 | 715.2 | 6.81 |
+
+Readiness matched the archived first frame within frozen tolerances. All 16 pilot identity controls matched their archived rows. All 352 pilot and repeat packets passed validation and resumed without rewrites. Independent passes matched transformed-pixel hashes, predictions within tolerance, ranks and exclusions. Paired statistics were identical apart from the run identity. CSV and SVG were byte-identical. Overall, scene, clip and radial exports were present. Pilot results are methodological checks, with inference restricted to the fixed pilot sample.
+
+At IoU 0.30 the archived pilot reference had 24/138 matched eligible annotations (17.39% recall) across 16 clips. Local evidence, including per-condition storage and JSON/CSV/SVG exports, is in `results/phase2_yolo11n/robustness_v1/run-{readiness,pilot,repeat}/`. The raw records are Git-ignored.
+
+For 2,200 pairs, scaling the slower pilot by 200/16 projects 14.0 minutes of processing and 56.1 CPU minutes at eight configured threads, plus setup and aggregation. Plan for about 25 minutes wall time including aggregation and verification. The full bootstrap may scale differently. Projected packet storage is 72.8 MiB. Reserve 100 MiB for one pass and its exports and 1.5 GiB RAM for headroom. These are estimates from the pilot, not full-run measurements.
+
+Phase 2 regressions: 47 passed, zero failures, zero errors, one class-level skip covering four opt-in RAPiD methods. The protected clean baseline and final clean report remain unchanged. The original RAPiD study remains blocked on checkpoint terms, and white-box PGD remains unresolved.
+
+Next action: review the YOLO11n pilot evidence and decide whether to authorize a separate full 2,200-pair YOLO11n run.
