@@ -261,7 +261,7 @@ starting loss and the number of persons does not increase.
 
 ## Report
 
-`report/build_report.py` builds `report/report.md`, `report/report.html` and `report/report.pdf` from the result CSVs, `config.py` and the runtime table above; every number in the report is read from these files. It needs `pip install -r report/requirements.txt` (markdown) and prints the PDF with headless Microsoft Edge or Chrome.
+`report/build_report.py` builds `report/report.md`, `report/report.html` and `report/report.pdf` from the preliminary result CSVs, archived clean evaluation, configuration and recorded runtimes. It needs `pip install -r report/requirements.txt` (markdown) and prints the PDF with headless Microsoft Edge or Chrome.
 
 ## Study 2 status
 
@@ -329,13 +329,22 @@ It uses the saved predictions and does not change the feasibility outputs or dec
 
 The [academic report](report/report.md#8-real-overhead-fisheye-evaluation) summarizes the frozen clean comparison, including the paired recall difference and the 172-frame radial subset. The [protocol and approval record](docs/RAPID_ADVERSARIAL_PROTOCOL.md#approval-record) document the approved non-adaptive design and the checkpoint terms still needed for execution.
 
-To rebuild the clean tables and SVG from Git commit `53a2ec6`, use the existing Python environment with the repository and report requirements installed:
+To rebuild all report formats and the clean recall SVG from Git commit `53a2ec6`, use the existing Python environment with the repository and report requirements installed:
 
 ```powershell
 .venv\Scripts\python.exe report/build_report.py --clean-only
 ```
 
-This updates `report/report.md`, `report/report.html` and the clean recall figure. The archived Git objects are sufficient. This path performs no model or dataset loading. The earlier PDF is a snapshot of the preliminary report.
+Use Python 3.12 in the existing environment or install the repository and report requirements into a fresh environment. Keep the Git history containing `53a2ec6` available and install Microsoft Edge or Chrome for PDF printing. The command updates `report/report.md`, `report/report.html`, `report/report.pdf` and the clean recall SVG. It reads committed aggregate and log artifacts and performs no model or dataset loading.
+
+| Deliverable | Location |
+|---|---|
+| Final report | [Markdown](report/report.md), [HTML](report/report.html), [PDF](report/report.pdf) |
+| Clean evaluation evidence | [Results and paired exports](results/phase2_rapid/full_v1/aggregate/summary.md), Git commit `53a2ec6` |
+| Frozen design and provenance | [Protocol v1.1](docs/rapid_protocol_v1.1.md), [RAPiD provenance](docs/PHASE2_RAPID_PROVENANCE.md), [dataset requirements](docs/PHASE2_DATASETS.md) |
+| Pending studies | [RAPiD approvals](docs/RAPID_ADVERSARIAL_PROTOCOL.md#approval-record), [alternative model feasibility](docs/ROBUSTNESS_MODEL_FEASIBILITY.md), [project status](docs/PROJECT_COMPLETION_STATUS.md) |
+
+The focused synthetic and regression tests can be run with `python -m unittest discover -s tests -p "test_phase2*.py"`. Leave `RAPID_SOURCE_DIR` and `RAPID_TEST_ONE_FRAME` unset for archive-only work. The original RAPiD robustness execution remains pending checkpoint terms. The proposed separate YOLO11n study remains unexecuted.
 
 ## Layout
 

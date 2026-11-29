@@ -1,0 +1,23 @@
+# Alternative detector feasibility
+
+Reviewed 29 November 2026. The original RAPiD robustness study remains pending. This review did not download weights, install software, or run inference.
+
+## Recommended separate benchmark: YOLO11n Detect
+
+The [official Ultralytics source](https://github.com/ultralytics/ultralytics) and [YOLO11 documentation](https://docs.ultralytics.com/models/yolo11/) identify the nano detection model. The [publisher's model card](https://huggingface.co/Ultralytics/YOLO11) labels the published weights AGPL-3.0 and documents COCO pretraining for the detection models. The [exact published file](https://huggingface.co/Ultralytics/YOLO11/blob/main/yolo11n.pt) reports SHA-256 `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1`. This matches both the local file and the archived WEPDTOF metadata.
+
+The [AGPL-3.0 text](https://github.com/ultralytics/ultralytics/blob/main/LICENSE), section 2, permits running the unmodified covered work and distinguishes private execution from conveying copies. The [publisher's licensing guidance](https://www.ultralytics.com/license) also calls for AGPL compliance or an Enterprise license and describes broader open-source expectations for integrated projects. The recommendation is limited to individual offline evaluation of unchanged upstream weights with no network service, distribution of a combined work, or redistribution of dataset material. Review applicable terms before any sharing or deployment. This is evidence about the YOLO11n asset only.
+
+- **Suitability and representation.** This is a general COCO detector with a person class and upright boxes. The asset does not emit rotated boxes. The archived comparison demonstrates that the existing CPU path runs on WEPDTOF. Its low clean recall makes relative changes unstable where baseline recall approaches zero.
+- **Training provenance.** COCO is documented. The reviewed model card does not list WEPDTOF training. Possible shared imagery or source footage is unverified.
+- **Integration.** Reuse the existing YOLO11n 1024 CPU predictor and freeze its version, preprocessing, confidence, NMS and box cap. Feed native upright predictions into the shared scorer with the same ordered frames, ground truth, ROI, and fixed radial subset. Use a distinct manifest, output directory, and within-model identity control. Verify identity against the archived YOLO11n baseline before running the predetermined pilot.
+- **Scientific comparability.** The design estimates paired changes for YOLO11n on the frozen sample. Keep absolute percentage-point changes, denominators and clip bootstrap intervals primary. Historical clean RAPiD metrics provide context. They cannot serve as a modified-condition comparator or evidence of RAPiD robustness. A model-specific protocol and new researcher authorization are required.
+
+## Fisheye specialists screened
+
+| Candidate | Primary evidence and technical fit | Availability, licensing and integration disposition |
+|---|---|---|
+| LOAF rotation-equivariant detector | [Official implementation](https://github.com/BUPT-PRIV/LOAF) and [ICCV paper](https://openaccess.thecvf.com/content/ICCV2023/html/Yang_Large-Scale_Person_Detection_and_Localization_Using_Overhead_Fisheye_Cameras_ICCV_2023_paper.html). Designed for overhead people, predicts radius-aligned boxes, and is trained on LOAF with ImageNet initialization in the documented setup. The paper also evaluates on other fisheye datasets. Any candidate checkpoint would need split and source-overlap checks. | The official instructions expect a local checkpoint and show custom CUDA operators and an older CUDA environment. No official downloadable trained asset with explicit usage terms or supported CPU path was verified. Converting its boxes to the shared upright representation would require adapter and geometry checks. |
+| FUSEye | [Official implementation](https://github.com/Su-wenya/FUSEye) adapts COCO-pretrained YOLO26-x to automotive WoodScape views. Detects people with upright boxes. Overhead transfer and source overlap are unverified. | The [weights notes](https://github.com/Su-wenya/FUSEye/blob/main/weights/README.md) say no public archive release is linked. The code license does not establish separate terms for the adapted components. Multi-view inference and fusion would require a new adapter and CPU validation. |
+
+No purpose-built overhead fisheye checkpoint meeting the availability, usage evidence and CPU requirements was verified in this focused review. YOLO11n is the recommended separate baseline when the question is sensitivity to image quality on overhead footage. It is not a substitute for the original RAPiD experiment.

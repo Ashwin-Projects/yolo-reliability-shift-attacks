@@ -28,8 +28,7 @@ RES = ROOT / "results"
 BROWSERS = [Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
             Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")]
 
-TITLE = ("Does a Person Detector Know What It Misses? A Preliminary Study of Confidence "
-         "Reliability under Corruptions, Fisheye Distortion and Adversarial Attacks")
+TITLE = "Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion"
 SHIFT = list(config.SHIFT_CONDITIONS)
 NATURAL = ["clean"] + SHIFT  # 15 conditions on 500 images
 TABLE1 = ["clean", "gaussian_blur_s3", "gaussian_noise_s3", "low_light_s3", "jpeg_s3",
@@ -286,8 +285,8 @@ All design decisions, analyses and conclusions are the author's; every result wa
 """
 
 CSS = """
-@page { size: A4; margin: 14mm 15mm 14mm 15mm; }
-body { font-family: Cambria, Georgia, serif; font-size: 9.4pt; line-height: 1.3; color: #111; }
+@page { size: A4; margin: 13mm 15mm; }
+body { font-family: Cambria, Georgia, serif; font-size: 9.4pt; line-height: 1.26; color: #111; }
 h1 { font-size: 14.5pt; line-height: 1.22; margin: 0 0 4px 0; }
 h2 { font-size: 11pt; margin: 9px 0 3px 0; }
 p { margin: 3px 0 5px 0; text-align: justify; }
@@ -297,10 +296,14 @@ table { border-collapse: collapse; margin: 4px 0 6px 0; font-size: 8.4pt; width:
 th, td { border-bottom: 1px solid #bbb; padding: 1.5px 5px; text-align: right; }
 th:first-child, td:first-child { text-align: left; }
 th { border-bottom: 1.5px solid #333; }
-img { display: block; margin: 4px auto 0 auto; }
+img { display: block; max-width: 100%; height: auto; margin: 4px auto 0 auto; }
 img[alt="Figure 1"] { width: 7.0in; }
 img[alt="Figure 2"] { width: 4.2in; }
 .keep { break-inside: avoid; page-break-inside: avoid; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+.references { column-count: 2; column-gap: 16pt; font-size: 8.1pt; }
+.references p { break-inside: avoid; text-align: left; }
 em { font-size: 8.6pt; }
 code { font-size: 8.6pt; }
 """
@@ -334,7 +337,7 @@ def keep_together(html):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--clean-only", action="store_true",
-                        help="Update Markdown and HTML using archived Phase 2 aggregates")
+                        help="Update all report formats without rebuilding the preliminary analysis")
     args = parser.parse_args()
     if args.clean_only:
         source = (REPORT / "report.md").read_text(encoding="utf-8")
@@ -343,32 +346,41 @@ def main():
         report_figures()
         source = TEMPLATE.format(title=TITLE, **v)
     md_text = with_clean_section(source, clean_section())
+    md_text = re.sub(r"\A# .*", f"# {TITLE}", md_text, count=1)
     (REPORT / "report.md").write_text(md_text, encoding="utf-8", newline="\n")
     body = keep_together(markdown.markdown(md_text, extensions=["tables"]))
+    head, heading, references = body.partition("<h2>References</h2>")
+    if heading:
+        # keep_together may have wrapped the heading and its first entry.
+        if head.endswith('<div class="keep">'):
+            head = head.removesuffix('<div class="keep">')
+            references = references.replace("</div>", "", 1)
+        body = f'{head}{heading}<div class="references">{references}</div>'
     html = (f"<!doctype html><html><head><meta charset='utf-8'><title>{TITLE}</title>"
             f"<style>{CSS}</style></head><body>{body}</body></html>")
     html_path = REPORT / "report.html"
     html_path.write_text(html, encoding="utf-8")
-    if args.clean_only:
-        return
     browser = next(b for b in BROWSERS if b.exists())
     pdf_path = REPORT / "report.pdf"
-    pdf_path.unlink(missing_ok=True)
-    # a separate profile keeps headless Edge from handing off to a running browser instance
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+    # Print to a temporary file so a failed build preserves the previous PDF.
+    with tempfile.TemporaryDirectory(dir=REPORT, ignore_cleanup_errors=True) as temp:
+        profile = Path(temp) / "profile"
+        staged_pdf = Path(temp) / "report.pdf"
         subprocess.run([str(browser), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                        f"--user-data-dir={profile}", f"--print-to-pdf={pdf_path}",
+                        f"--user-data-dir={profile}", f"--print-to-pdf={staged_pdf}",
                         html_path.as_uri()], check=True, capture_output=True, timeout=120)
-        # msedge.exe returns at once and the PDF is written a few seconds later
-        size, deadline = -1, time.time() + 120
-        while time.time() < deadline:
-            if pdf_path.exists() and pdf_path.stat().st_size == size > 0:
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline:
+            payload = staged_pdf.read_bytes() if staged_pdf.exists() else b""
+            if payload.startswith(b"%PDF-") and payload.rstrip().endswith(b"%%EOF"):
                 break
-            size = pdf_path.stat().st_size if pdf_path.exists() else -1
             time.sleep(1)
         else:
-            raise RuntimeError(f"{browser.name} did not write {pdf_path} within 120 s")
-    n_pages = len(re.findall(rb"/Type\s*/Page[^s]", pdf_path.read_bytes()))
+            raise RuntimeError(f"{browser.name} did not produce a complete PDF")
+        n_pages = len(re.findall(rb"/Type\s*/Page[^s]", payload))
+        if not n_pages:
+            raise RuntimeError("The rendered report contains no pages")
+        staged_pdf.replace(pdf_path)
     print(f"Wrote {REPORT / 'report.md'}, {html_path}, {pdf_path} ({n_pages} pages)")
 
 

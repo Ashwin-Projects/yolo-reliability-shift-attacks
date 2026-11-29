@@ -1,6 +1,6 @@
-<!doctype html><html><head><meta charset='utf-8'><title>Does a Person Detector Know What It Misses? A Preliminary Study of Confidence Reliability under Corruptions, Fisheye Distortion and Adversarial Attacks</title><style>
-@page { size: A4; margin: 14mm 15mm 14mm 15mm; }
-body { font-family: Cambria, Georgia, serif; font-size: 9.4pt; line-height: 1.3; color: #111; }
+<!doctype html><html><head><meta charset='utf-8'><title>Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion</title><style>
+@page { size: A4; margin: 13mm 15mm; }
+body { font-family: Cambria, Georgia, serif; font-size: 9.4pt; line-height: 1.26; color: #111; }
 h1 { font-size: 14.5pt; line-height: 1.22; margin: 0 0 4px 0; }
 h2 { font-size: 11pt; margin: 9px 0 3px 0; }
 p { margin: 3px 0 5px 0; text-align: justify; }
@@ -10,17 +10,22 @@ table { border-collapse: collapse; margin: 4px 0 6px 0; font-size: 8.4pt; width:
 th, td { border-bottom: 1px solid #bbb; padding: 1.5px 5px; text-align: right; }
 th:first-child, td:first-child { text-align: left; }
 th { border-bottom: 1.5px solid #333; }
-img { display: block; margin: 4px auto 0 auto; }
+img { display: block; max-width: 100%; height: auto; margin: 4px auto 0 auto; }
 img[alt="Figure 1"] { width: 7.0in; }
 img[alt="Figure 2"] { width: 4.2in; }
 .keep { break-inside: avoid; page-break-inside: avoid; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+.references { column-count: 2; column-gap: 16pt; font-size: 8.1pt; }
+.references p { break-inside: avoid; text-align: left; }
 em { font-size: 8.6pt; }
 code { font-size: 8.6pt; }
-</style></head><body><h1>Does a Person Detector Know What It Misses? A Preliminary Study of Confidence Reliability under Corruptions, Fisheye Distortion and Adversarial Attacks</h1>
+</style></head><body><h1>Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion</h1>
 <p><strong>Ashwin Lakshminarasimhan</strong>, VIT Vellore</p>
-<p><strong>Preliminary results</strong> · 2026-11-03 · all numbers produced by the code and data of commit <code>a4e3e1d</code></p>
+<p><strong>Research report</strong> | Preliminary COCO study and completed clean WEPDTOF comparison</p>
 <div class="keep"><h2>Abstract</h2>
 <p>In headcounts and surveillance, a person the detector misses is often the costly error. We ask whether a detector's confidence reveals such misses. We evaluate YOLO11n (CPU, person class only) on 500 COCO val2017 images under 14 synthetic shifts, including a synthetic equidistant fisheye, and on 100 images under a white-box PGD attack with a random-noise control. Under shift, recall at confidence ≥ 0.25 falls from 0.656 to as low as 0.059, while precision stays between 0.747 and 0.873. The detector is underconfident in all 15 clean and shifted conditions; per-detection calibration metrics cannot account for the missed people, because a missed person produces no detection to evaluate. The share of misses recoverable at confidence ≥ 0.05 falls from 0.476 to 0.097. PGD with ε = 4/255 removes all person detections in 96/96 images, random noise of size 8/255 in 0/96. Main limitations: one small model, few images, synthetic fisheye and a non-adaptive attacker.</p></div>
+<p>A separate clean study compares RAPiD and YOLO11n on a frozen WEPDTOF sample. RAPiD had higher pooled recall and recall varied by radial band. The proposed WEPDTOF image-quality benchmark remains unexecuted.</p>
 <div class="keep"><h2>1 Introduction</h2>
 <p>People counting, occupancy monitoring and surveillance rely on person detectors. In these uses a missed person (a false negative) is often the costly error: a headcount comes out too low, or a person in a restricted area goes unreported. A detector's confidence score is the usual signal of how far to trust its output, and calibration studies ask whether the confidence of an emitted box matches its probability of being correct. A missed person, however, produces no box and therefore no confidence.</p></div>
 <p>This report asks: when the input to a person detector degrades, through common corruptions, fisheye-like lens distortion or adversarial perturbation, do its confidence scores, or simple test-time signals derived from them, indicate that people are being missed? We study this for one small detector (YOLO11n) on COCO person images. The results are preliminary and are meant to decide where a fuller study should focus.</p>
@@ -191,13 +196,8 @@ code { font-size: 8.6pt; }
 <li>At low thresholds many boxes are emitted (precision 0.515 at 0.05 on clean images), so some matches at IoU ≥ 0.5 may be chance overlaps; recall at 0.05 and the recoverable share may be overestimated for this reason.</li>
 <li>Pooled image-level statistics combine 15 conditions of the same 500 images and are descriptive only; no p-values are reported for them.</li>
 </ul></div>
-<div class="keep"><h2>6 Next steps</h2>
-<ul>
-<li>Position-dependent adversarial vulnerability under fisheye geometry: place the same person at the image centre and at the edge, and measure the minimal attack strength that removes the detection.</li>
-<li>An adaptive EOT attack [8] against the flip and rescale signals.</li>
-<li>Larger YOLO models and at least one non-YOLO detector.</li>
-<li>Real overhead fisheye data, for example the datasets used with RAPiD [10].</li>
-</ul></div>
+<div class="keep"><h2>6 Scope of preliminary findings</h2>
+<p>The preliminary COCO study used synthetic shifts and a separate digital PGD comparison. Section 8 reports the later clean evaluation on real overhead fisheye frames. The present image-quality study and the earlier PGD comparison answer different questions.</p></div>
 <div class="keep"><h2>7 Reproducibility</h2>
 <p>Code, all result CSVs and the prediction caches are in a local git repository (results frozen at commit <code>a4e3e1d</code>). <code>reproduce.bat</code> (Windows) and <code>reproduce.sh</code> run all stages and rebuild <code>results/summary.md</code>; rerunning them from the caches reproduced all 100 result CSVs byte-identically. <code>RESEARCH_LOG.md</code> records every problem, fix and design decision. CPU runtimes as measured on the machine that produced the results (from the README):</p></div>
 <table>
@@ -244,6 +244,7 @@ code { font-size: 8.6pt; }
 <div class="keep"><h2>8 Real overhead fisheye evaluation</h2>
 <p><strong>Research question.</strong> Does a fisheye-specific detector improve clean-image person detection on a fixed WEPDTOF sample, and how does recall vary with radial position? The study compares RAPiD at 1024 pixels with YOLO11n at 1024 and 640 pixels on the same 200 ordered frames from 14 scenes and 16 clips [11]. The RAPiD detector predicts rotated boxes. Its locally verified checkpoint is <code>pL1_MWHB1024_Mar11_4000.ckpt</code> from release v0.1, evaluated on CPU using upstream revision <code>3e55294e0e419166bf152a15271c6b2fbd75b5cd</code> [10]. See the <a href="../docs/rapid_protocol_v1.1.md">frozen comparison protocol</a> for the checkpoint and manifest hashes.</p></div>
 <p><strong>Evaluation.</strong> The shared scorer uses clipped upright enclosing boxes, the frozen ROI rules, confidence-ordered one-to-one matching and a 300-detection cap applied before ROI exclusion. Precision and recall use confidence 0.25. The 101-point AP uses a score floor of 0.001. The intervals in brackets are percentile 95% intervals from 1,000 clip bootstrap resamples. The two columns of thresholded counts refer to matched true positives and unmatched false positives.</p>
+<p><em>Table 2. Clean detector comparison on the full frozen sample.</em></p>
 <table>
 <thead>
 <tr>
@@ -322,6 +323,7 @@ code { font-size: 8.6pt; }
 </table>
 <p><strong>Main result.</strong> At IoU 0.30, RAPiD recall exceeded YOLO11n 1024 by 35.51 percentage points (paired 95% interval 27.38 to 44.01). RAPiD met the frozen 50% point-estimate rule (mechanical decision <strong>ACCEPT</strong>). The interval for RAPiD recall spans 50%, so the study does not establish recall above that threshold on unseen clips. The clean logs record 0 failures and 842.08 seconds of summed frame processing, excluding model setup and aggregation.</p>
 <p><strong>Radial position.</strong> On the 172 frames with fixed fisheye circle estimates, RAPiD recall at IoU 0.30 decreased from the inner to the outer band. These are descriptive group differences. Scene composition, person size, pose, and occlusion may vary with position.</p>
+<p><em>Table 3. RAPiD recall at IoU 0.30 within the circle-covered subset.</em></p>
 <table>
 <thead>
 <tr>
@@ -356,10 +358,14 @@ code { font-size: 8.6pt; }
 <p><em>Figure 3. Recall at confidence 0.25 and IoU 0.30. Points are pooled estimates and bars are 95% clip bootstrap intervals. Panel A uses all 200 frames. Panel B uses the 172-frame radial subset.</em></p></div>
 <p><strong>Scope and limitations.</strong> The results cover one frozen sample, one RAPiD checkpoint and CPU inference. Possible training or source-footage overlap has not been ruled out. The comparison is distinct from the published WEPDTOF benchmark. The researcher approved the non-adaptive robustness design on 29 November 2026. Real-data readiness, pilot and full robustness evaluation remain pending because checkpoint usage terms for the exact asset could not be verified. White-box PGD remains a separate unresolved question. The clean comparison establishes no robustness outcome.</p>
 <p><strong>Reproduction from archived outputs.</strong> Run <code>python report/build_report.py --clean-only</code> from the repository root with the existing environment. It reads only committed aggregate and log JSON from <code>53a2ec6</code> and regenerates these tables and the figure. Neither the checkpoint nor dataset files are needed.</p>
+<div class="keep"><h2>9 Discussion and conclusion</h2>
+<p>The COCO study shows why detection confidence alone cannot account for missed people. The completed WEPDTOF comparison shows higher pooled clean recall for RAPiD than for YOLO11n on the same archived sample. The radial differences show where recall varied in this dataset. The models differ in training data, architecture and box representation, so this comparison cannot isolate the contribution of rotation-aware prediction.</p></div>
+<p><strong>Ethics and licensing.</strong> WEPDTOF contains people recorded in overhead views. The published dataset terms limit use to non-commercial research, with attribution. This report reproduces aggregate data only. The exact RAPiD checkpoint terms remain unresolved. See the <a href="../docs/RAPID_ADVERSARIAL_PROTOCOL.md#approval-record">approval record</a> for the evidence and execution decision.</p>
+<p><strong>Future work.</strong> A separately specified YOLO11n benchmark could measure sensitivity to fixed image-quality changes on the same frames. Its outcomes would apply to that detector and protocol. Fit-for-purpose validation on independent cameras and source footage is also needed. The approved RAPiD image-quality study awaits the checkpoint usage terms, and RAPiD white-box PGD remains unresolved.</p>
 <div class="keep"><h2>Acknowledgements</h2>
 <p>All design decisions, analyses and conclusions are the author's; every result was independently re-audited, and all problems found are documented in RESEARCH_LOG.md.</p></div>
-<div class="keep"><h2>References</h2>
-<p>[1] Michaelis et al. Benchmarking Robustness in Object Detection: Autonomous Driving when Winter is Coming. arXiv:1907.07484, 2019.</p></div>
+<h2>References</h2><div class="references">
+<p>[1] Michaelis et al. Benchmarking Robustness in Object Detection: Autonomous Driving when Winter is Coming. arXiv:1907.07484, 2019.</p>
 <p>[2] Küppers et al. Multivariate Confidence Calibration for Object Detection. CVPR Workshops, 2020.</p>
 <p>[3] Huseljic et al. Systematic Evaluation of Uncertainty Calibration in Pretrained Object Detectors. International Journal of Computer Vision, vol. 133, pp. 1033–1047, 2025.</p>
 <p>[4] Park, Sobolewski, Azizan. Quantifying the Reliability of Predictions in Detection Transformers: Object-Level Calibration and Image-Level Uncertainty. arXiv:2412.01782v3, 2024.</p>
@@ -369,4 +375,4 @@ code { font-size: 8.6pt; }
 <p>[8] Athalye et al. Synthesizing Robust Adversarial Examples. ICML, 2018.</p>
 <p>[9] Zhang et al. 360-Attack: Distortion-Aware Perturbations from Perspective-Views. CVPR, 2022.</p>
 <p>[10] Duan et al. RAPiD: Rotation-Aware People Detection in Overhead Fisheye Images. CVPR Workshops, 2020.</p>
-<p>[11] Tezcan, Duan, Cokbas, Ishwar and Konrad. <a href="https://openaccess.thecvf.com/content/WACV2022/html/Tezcan_WEPDTOF_A_Dataset_and_Benchmark_Algorithms_for_In-the-Wild_People_Detection_WACV_2022_paper.html">WEPDTOF: A Dataset and Benchmark Algorithms for In-the-Wild People Detection and Tracking from Overhead Fisheye Cameras</a>. WACV, 2022.</p></body></html>
+<p>[11] Tezcan, Duan, Cokbas, Ishwar and Konrad. <a href="https://openaccess.thecvf.com/content/WACV2022/html/Tezcan_WEPDTOF_A_Dataset_and_Benchmark_Algorithms_for_In-the-Wild_People_Detection_WACV_2022_paper.html">WEPDTOF: A Dataset and Benchmark Algorithms for In-the-Wild People Detection and Tracking from Overhead Fisheye Cameras</a>. WACV, 2022.</p></div></body></html>

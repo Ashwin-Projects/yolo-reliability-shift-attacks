@@ -1,5 +1,7 @@
 # Phase 2 RAPiD checkpoint provenance
 
+**Current verification.** The technical provenance questions below describe the original candidate review. The completed comparison used the source revision and checkpoint SHA-256 pinned in [protocol v1.1](rapid_protocol_v1.1.md), with aggregate results committed at `53a2ec6`. The [current approval record](RAPID_ADVERSARIAL_PROTOCOL.md#approval-record) maintains the separate checkpoint usage limitation and scope of future runs.
+
 ## 1. Purpose and status
 
 **CONDITIONAL TECHNICAL CANDIDATE — NOT YET CLEARED FOR USE**

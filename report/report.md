@@ -1,12 +1,14 @@
-# Does a Person Detector Know What It Misses? A Preliminary Study of Confidence Reliability under Corruptions, Fisheye Distortion and Adversarial Attacks
+# Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion
 
 **Ashwin Lakshminarasimhan**, VIT Vellore
 
-**Preliminary results** · 2026-11-03 · all numbers produced by the code and data of commit `a4e3e1d`
+**Research report** | Preliminary COCO study and completed clean WEPDTOF comparison
 
 ## Abstract
 
 In headcounts and surveillance, a person the detector misses is often the costly error. We ask whether a detector's confidence reveals such misses. We evaluate YOLO11n (CPU, person class only) on 500 COCO val2017 images under 14 synthetic shifts, including a synthetic equidistant fisheye, and on 100 images under a white-box PGD attack with a random-noise control. Under shift, recall at confidence ≥ 0.25 falls from 0.656 to as low as 0.059, while precision stays between 0.747 and 0.873. The detector is underconfident in all 15 clean and shifted conditions; per-detection calibration metrics cannot account for the missed people, because a missed person produces no detection to evaluate. The share of misses recoverable at confidence ≥ 0.05 falls from 0.476 to 0.097. PGD with ε = 4/255 removes all person detections in 96/96 images, random noise of size 8/255 in 0/96. Main limitations: one small model, few images, synthetic fisheye and a non-adaptive attacker.
+
+A separate clean study compares RAPiD and YOLO11n on a frozen WEPDTOF sample. RAPiD had higher pooled recall and recall varied by radial band. The proposed WEPDTOF image-quality benchmark remains unexecuted.
 
 ## 1 Introduction
 
@@ -89,12 +91,9 @@ Adversarial attacks on person detection are well established: Thys et al. [5] hi
 - At low thresholds many boxes are emitted (precision 0.515 at 0.05 on clean images), so some matches at IoU ≥ 0.5 may be chance overlaps; recall at 0.05 and the recoverable share may be overestimated for this reason.
 - Pooled image-level statistics combine 15 conditions of the same 500 images and are descriptive only; no p-values are reported for them.
 
-## 6 Next steps
+## 6 Scope of preliminary findings
 
-- Position-dependent adversarial vulnerability under fisheye geometry: place the same person at the image centre and at the edge, and measure the minimal attack strength that removes the detection.
-- An adaptive EOT attack [8] against the flip and rescale signals.
-- Larger YOLO models and at least one non-YOLO detector.
-- Real overhead fisheye data, for example the datasets used with RAPiD [10].
+The preliminary COCO study used synthetic shifts and a separate digital PGD comparison. Section 8 reports the later clean evaluation on real overhead fisheye frames. The present image-quality study and the earlier PGD comparison answer different questions.
 
 ## 7 Reproducibility
 
@@ -115,6 +114,8 @@ Code, all result CSVs and the prediction caches are in a local git repository (r
 
 **Evaluation.** The shared scorer uses clipped upright enclosing boxes, the frozen ROI rules, confidence-ordered one-to-one matching and a 300-detection cap applied before ROI exclusion. Precision and recall use confidence 0.25. The 101-point AP uses a score floor of 0.001. The intervals in brackets are percentile 95% intervals from 1,000 clip bootstrap resamples. The two columns of thresholded counts refer to matched true positives and unmatched false positives.
 
+*Table 2. Clean detector comparison on the full frozen sample.*
+
 | Model | IoU | Eligible GT | TP | FP | Recall (%) | Precision (%) | AP (%) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | RAPiD 1024 | 0.3 | 1918 | 1038 | 68 | 54.12 [44.43, 65.55] | 93.85 [88.63, 98.36] | 76.66 [68.69, 83.01] |
@@ -127,6 +128,8 @@ Code, all result CSVs and the prediction caches are in a local git repository (r
 **Main result.** At IoU 0.30, RAPiD recall exceeded YOLO11n 1024 by 35.51 percentage points (paired 95% interval 27.38 to 44.01). RAPiD met the frozen 50% point-estimate rule (mechanical decision **ACCEPT**). The interval for RAPiD recall spans 50%, so the study does not establish recall above that threshold on unseen clips. The clean logs record 0 failures and 842.08 seconds of summed frame processing, excluding model setup and aggregation.
 
 **Radial position.** On the 172 frames with fixed fisheye circle estimates, RAPiD recall at IoU 0.30 decreased from the inner to the outer band. These are descriptive group differences. Scene composition, person size, pose, and occlusion may vary with position.
+
+*Table 3. RAPiD recall at IoU 0.30 within the circle-covered subset.*
 
 | Radial band | Eligible GT | TP | Recall (%) |
 |---|---:|---:|---:|
@@ -141,6 +144,14 @@ Code, all result CSVs and the prediction caches are in a local git repository (r
 **Scope and limitations.** The results cover one frozen sample, one RAPiD checkpoint and CPU inference. Possible training or source-footage overlap has not been ruled out. The comparison is distinct from the published WEPDTOF benchmark. The researcher approved the non-adaptive robustness design on 29 November 2026. Real-data readiness, pilot and full robustness evaluation remain pending because checkpoint usage terms for the exact asset could not be verified. White-box PGD remains a separate unresolved question. The clean comparison establishes no robustness outcome.
 
 **Reproduction from archived outputs.** Run `python report/build_report.py --clean-only` from the repository root with the existing environment. It reads only committed aggregate and log JSON from `53a2ec6` and regenerates these tables and the figure. Neither the checkpoint nor dataset files are needed.
+
+## 9 Discussion and conclusion
+
+The COCO study shows why detection confidence alone cannot account for missed people. The completed WEPDTOF comparison shows higher pooled clean recall for RAPiD than for YOLO11n on the same archived sample. The radial differences show where recall varied in this dataset. The models differ in training data, architecture and box representation, so this comparison cannot isolate the contribution of rotation-aware prediction.
+
+**Ethics and licensing.** WEPDTOF contains people recorded in overhead views. The published dataset terms limit use to non-commercial research, with attribution. This report reproduces aggregate data only. The exact RAPiD checkpoint terms remain unresolved. See the [approval record](../docs/RAPID_ADVERSARIAL_PROTOCOL.md#approval-record) for the evidence and execution decision.
+
+**Future work.** A separately specified YOLO11n benchmark could measure sensitivity to fixed image-quality changes on the same frames. Its outcomes would apply to that detector and protocol. Fit-for-purpose validation on independent cameras and source footage is also needed. The approved RAPiD image-quality study awaits the checkpoint usage terms, and RAPiD white-box PGD remains unresolved.
 
 ## Acknowledgements
 
