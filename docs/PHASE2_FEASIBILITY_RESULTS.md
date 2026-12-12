@@ -58,7 +58,7 @@ This section was added after the audit. It is descriptive only, was not pre-regi
 4. **Fallback:** the centre is the image centre and the radius is the median boundary-point distance. It is accepted if the interquartile range is <= 0.16 x radius.
 5. **Otherwise** the clip is excluded.
 
-The thresholds in steps 3-4 were set after visual inspection of all 16 fits. All fits are drawn in [vis/circle_fits.jpg](../results/phase2/vis/circle_fits.jpg), and the parameters are in [circle_by_clip.csv](../results/phase2/circle_by_clip.csv).
+The thresholds in steps 3-4 were set after visual inspection of all 16 fits. The fit montage is not included in the public archive (WEPDTOF footage shows people); the parameters are in [circle_by_clip.csv](../results/phase2/circle_by_clip.csv).
 
 **Circles:** 12 clips use the robust fit and 2 the fallback (repair_store, warehouse). 2 clips have no estimable circle (exhibition_setup, street_grocery): the frame is a crop inside a larger image circle. They are excluded here, leaving 172 frames, 14 clips and 1757 GT (161 GT excluded). Within the included clips, 0 GT and 0 predictions with conf >= 0.25 lie outside their circle (r > 1).
 
@@ -125,9 +125,4 @@ Each image shows 640 on the left and 1024 on the right, with GT enclosing boxes 
 - Prediction alignment was checked numerically instead: re-running YOLO11n on 3 sampled frames reproduced the saved boxes exactly, and the TP counts were recomputed independently.
 - Future visualizations should use distinct clips and include at least one frame with TP detections.
 
-- [vis/center_1_convenience_store_000033.jpg](../results/phase2/vis/center_1_convenience_store_000033.jpg) (center; GT radius range 0.0272-0.4772).
-- [vis/center_2_large_office_000924.jpg](../results/phase2/vis/center_2_large_office_000924.jpg) (center; GT radius range 0.0437-0.4820).
-- [vis/center_3_large_office_000873.jpg](../results/phase2/vis/center_3_large_office_000873.jpg) (center; GT radius range 0.0508-0.4820).
-- [vis/edge_1_street_grocery_000167.jpg](../results/phase2/vis/edge_1_street_grocery_000167.jpg) (edge; GT radius range 0.2412-0.7606).
-- [vis/edge_2_street_grocery_000173.jpg](../results/phase2/vis/edge_2_street_grocery_000173.jpg) (edge; GT radius range 0.2412-0.7603).
-- [vis/edge_3_street_grocery_000186.jpg](../results/phase2/vis/edge_3_street_grocery_000186.jpg) (edge; GT radius range 0.2457-0.7603).
+- The six detection visualizations (3 centre, 3 edge frames) are not included in the public archive, because WEPDTOF footage shows people.

@@ -1,6 +1,8 @@
 > **Reviewers:** this branch is the full working archive. The fisheye study (RAPiD vs YOLO11n on WEPDTOF) is presented at https://github.com/Ashwin-Projects/yolo-fisheye-reliability and the COCO/PGD study at https://github.com/Ashwin-Projects/yolo11n-detector-reliability
 
-# detconf
+# YOLO Detector Reliability: Research Archive
+
+This archive holds the code and records behind two studies: confidence reliability of YOLO11n on COCO person images under synthetic shifts and a white-box PGD attack, and person detection on real overhead fisheye footage (RAPiD vs YOLO11n on WEPDTOF). The curated study pages are linked above.
 
 Does a person detector know what it misses? This repository contains the code,
 result tables and preliminary report of a study of confidence reliability for
@@ -307,7 +309,7 @@ radial tables, runtime and six visualizations are in
 Cite: M. O. Tezcan, Z. Duan, M. Cokbas, P. Ishwar and J. Konrad, "WEPDTOF: A Dataset and
 Benchmark Algorithms for In-the-Wild People Detection and Tracking from Overhead Fisheye
 Cameras", WACV 2022. The dataset and copies of its annotations are not committed.
-The 13 images in `results/phase2/vis/` and `results/phase2/smoke_limit10/vis/` (6 full-run and 6 smoke detection visualizations, plus the circle-fit montage `results/phase2/vis/circle_fits.jpg`): Frames from WEPDTOF (Tezcan et al., WACV 2022), CC BY-NC 4.0, used for non-commercial research.
+WEPDTOF frames and detection visualizations are not included in this public archive, because the footage shows people. Aggregate results are in `results/` and in the reports.
 
 After downloading/extracting the dataset as recorded in
 [docs/PHASE2_DATASETS.md](docs/PHASE2_DATASETS.md):
@@ -346,7 +348,7 @@ Use Python 3.12 in the existing environment or install the repository and report
 | Clean evaluation evidence | [Results and paired exports](results/phase2_rapid/full_v1/aggregate/summary.md), Git commit `53a2ec6` |
 | Frozen design and provenance | [Protocol v1.1](docs/rapid_protocol_v1.1.md), [RAPiD provenance](docs/PHASE2_RAPID_PROVENANCE.md), [dataset requirements](docs/PHASE2_DATASETS.md) |
 | Separate YOLO11n benchmark | [Frozen v1 protocol](docs/YOLO11N_ROBUSTNESS_PROTOCOL.md), [aggregate JSON](report/data/yolo11n_v1.json), [metrics CSV](report/data/yolo11n_v1_metrics.csv), [paired CSV](report/data/yolo11n_v1_comparisons.csv) |
-| Pending RAPiD work | [RAPiD approvals](docs/RAPID_ADVERSARIAL_PROTOCOL.md#approval-record), [alternative model feasibility](docs/ROBUSTNESS_MODEL_FEASIBILITY.md), [project status](docs/PROJECT_COMPLETION_STATUS.md) |
+| Pending RAPiD work | [RAPiD approvals](docs/RAPID_ADVERSARIAL_PROTOCOL.md#approval-record), [alternative model feasibility](docs/ROBUSTNESS_MODEL_FEASIBILITY.md) |
 
 The focused synthetic and regression tests can be run with `python -m unittest discover -s tests -p "test_phase2*.py"`. Leave `RAPID_SOURCE_DIR` and `RAPID_TEST_ONE_FRAME` unset for archive-only work. The original RAPiD robustness execution remains pending checkpoint terms.
 
