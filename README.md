@@ -1,3 +1,5 @@
+> **Reviewers:** this branch is the full working archive. The fisheye study (RAPiD vs YOLO11n on WEPDTOF) is presented at https://github.com/Ashwin-Projects/yolo-fisheye-reliability and the COCO/PGD study at https://github.com/Ashwin-Projects/yolo11n-detector-reliability
+
 # detconf
 
 Does a person detector know what it misses? This repository contains the code,
