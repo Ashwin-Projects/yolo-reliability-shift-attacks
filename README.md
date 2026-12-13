@@ -19,6 +19,8 @@ Images shown in results/vis/ are from COCO val2017 and remain subject to their o
 
 Problems, fixes and design decisions are recorded in [RESEARCH_LOG.md](RESEARCH_LOG.md).
 
+Part of this branch's history was rewritten to remove WEPDTOF annotation files: see [docs/HISTORY_NOTE.md](docs/HISTORY_NOTE.md).
+
 ## Reproduce
 
 Windows (Git Bash or PowerShell), Python 3.12, from this folder:
