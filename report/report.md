@@ -1,3 +1,5 @@
+> Archived build. The current version of this report is in [yolo11n-detector-reliability](https://github.com/Ashwin-Projects/yolo11n-detector-reliability/blob/main/report/report.pdf).
+
 # Person Detection Reliability Under Image Shift and Overhead Fisheye Distortion
 
 **Ashwin Lakshminarasimhan**, VIT Vellore
