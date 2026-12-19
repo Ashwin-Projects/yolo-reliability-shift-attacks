@@ -20,6 +20,8 @@ next steps are in the report: [report/report.pdf](report/report.pdf)
 (source: [report/report.md](report/report.md)). The code is released under the
 [MIT License](LICENSE).
 
+Archived build. The current version of this report is in [yolo11n-detector-reliability](https://github.com/Ashwin-Projects/yolo11n-detector-reliability/blob/main/report/report.pdf).
+
 Images shown in results/vis/ are from COCO val2017 and remain subject to their original licenses; COCO annotations are CC BY 4.0.
 
 Problems, fixes and design decisions are recorded in [RESEARCH_LOG.md](RESEARCH_LOG.md).
@@ -350,7 +352,7 @@ Use Python 3.12 in the existing environment or install the repository and report
 
 | Deliverable | Location |
 |---|---|
-| Final report | [Markdown](report/report.md), [HTML](report/report.html), [PDF](report/report.pdf) |
+| Final report | [Markdown](report/report.md), [HTML](report/report.html), [PDF](report/report.pdf). Archived build. The current version of this report is in [yolo11n-detector-reliability](https://github.com/Ashwin-Projects/yolo11n-detector-reliability/blob/main/report/report.pdf). |
 | Submission review | [Findings, corrections, statistical checks and reproducibility limits](docs/FINAL_RESEARCH_REVIEW.md) |
 | Clean evaluation evidence | [Results and paired exports](results/phase2_rapid/full_v1/aggregate/summary.md), Git commit `53a2ec6` |
 | Frozen design and provenance | [Protocol v1.1](docs/rapid_protocol_v1.1.md), [RAPiD provenance](docs/PHASE2_RAPID_PROVENANCE.md), [dataset requirements](docs/PHASE2_DATASETS.md) |
