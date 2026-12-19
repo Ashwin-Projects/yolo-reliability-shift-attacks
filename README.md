@@ -1,4 +1,9 @@
-> **Reviewers:** this branch is the full working archive. The fisheye study (RAPiD vs YOLO11n on WEPDTOF) is presented at https://github.com/Ashwin-Projects/yolo-fisheye-reliability and the COCO/PGD study at https://github.com/Ashwin-Projects/yolo11n-detector-reliability
+> **Reviewers:** the two papers from this work are:
+>
+> - Paper 1 (preliminary): Does a Person Detector Know What It Misses? → https://github.com/Ashwin-Projects/yolo11n-detector-reliability/blob/main/report/report.pdf
+> - Paper 2 (pre-registered): fisheye distortion and adversarial vulnerability → https://github.com/Ashwin-Projects/yolo-fisheye-reliability/blob/main/paper/paper.pdf
+>
+> This branch is the full working archive. The fisheye study (RAPiD vs YOLO11n on WEPDTOF) is presented at https://github.com/Ashwin-Projects/yolo-fisheye-reliability and the COCO/PGD study at https://github.com/Ashwin-Projects/yolo11n-detector-reliability
 
 # YOLO Detector Reliability: Research Archive
 
